@@ -1,0 +1,807 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>차가 건널 수 있을까? · 중2 트러스교 실험실</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:#f6f4eb;color:#203a31;font:16px/1.72 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}a{color:#205b4c;text-underline-offset:4px}button,input,select,textarea{font:inherit}button,.btn{cursor:pointer;background:#fffdf5;border:1px solid #9aa99c;color:#1d483c;border-radius:6px;font-weight:700;padding:8px 13px;display:inline-block;text-decoration:none}button:hover,.btn:hover{background:#e6efe3}button.primary,.primary{background:#174d3c;color:white;border-color:#174d3c}button:disabled{opacity:.54;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #d97635;outline-offset:3px}.wrap{width:min(1150px,93%);margin:auto}.bar{display:flex;justify-content:space-between;gap:8px;padding:12px 0;align-items:center;font-size:.83rem;font-weight:700}.bar span:last-child{color:#53665c}.hero{background:#193f35;color:#fff}.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:5%;align-items:center;padding:38px 0}.hero h1{font-size:clamp(2.2rem,5.6vw,4.6rem);line-height:1.1;letter-spacing:-.08em;margin:.15em 0 .24em}.hero p{color:#f0f3df;max-width:550px;font-size:1.05rem}.hero small{font-weight:700;color:#e2d595;letter-spacing:.045em}.hero .btn{color:#214b39;background:#f1d887;border-color:#f1d887}.hero-pic{margin:0;position:relative}.hero-pic img{width:100%;height:210px;object-fit:cover;object-position:50% 48%;border-radius:3px}.hero-pic figcaption{font-size:.75rem;color:#d9e3d8}.bodygrid{display:grid;grid-template-columns:165px minmax(0,1fr);gap:4.6%;align-items:start}.toc{position:sticky;top:15px;padding:28px 0;display:grid;gap:1px}.toc a{padding:7px 0;border-bottom:1px solid #d4dbcb;font-size:.91rem;text-decoration:none}.toc a:hover{text-decoration:underline}.toc strong,.tag{font-size:.79rem;letter-spacing:.055em;color:#4e6855;font-weight:800}.toc small{font-size:.77rem;margin-top:15px;color:#59695e}main{min-width:0}section{padding:34px 0;border-bottom:1px solid #c7d1c3}h2,h3,h4{letter-spacing:-.047em;line-height:1.35}h2{font-size:clamp(1.65rem,3.4vw,2.5rem);margin:5px 0 14px}h3{font-size:1.22rem;margin:22px 0 8px}h4{font-size:1rem;margin:4px 0}p{margin:8px 0 13px}ol,ul{padding-left:1.4rem;margin:8px 0}li{margin:5px 0}.small,small,figcaption{font-size:.85rem;color:#52665a}.grid2,.grid3,.choices,.six,.cols4,.results{display:grid;gap:12px}.grid2,.choices{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3,.results{grid-template-columns:repeat(3,minmax(0,1fr))}.six{grid-template-columns:repeat(3,minmax(0,1fr))}.cols4{grid-template-columns:repeat(4,minmax(0,1fr))}.card,.panel,.sheet,.six a{background:#fffcf5;border:1px solid #c7d3c4;border-radius:9px;padding:16px}.six a{text-decoration:none;color:inherit;display:grid;align-content:start}.six a:hover{border-color:#457a60}.six b{font-size:1.1rem}.six small{margin-top:4px}.card p:last-child,.panel p:last-child{margin-bottom:0}.call,.safety{border-left:4px solid #66885e;background:#e7eede;padding:11px 15px;margin:14px 0}.safety{background:#f9ebd7;border-color:#b7673f}.sketch{width:100%;max-height:220px;background:#f2f0e3;border-radius:7px;display:block}.clock{font-size:.83rem;color:#536658;margin-top:-2px}.stage{margin:14px 0}.panel>h3,.card>h3{margin-top:0}.formlab{display:grid;gap:4px;font-weight:700;font-size:.91rem;margin:8px 0}input,select,textarea{border:1px solid #91a394;color:#213c32;background:#fffefa;border-radius:5px;padding:8px 9px;width:100%;min-width:0}textarea{min-height:67px;resize:vertical}.figure{margin:10px 0}.lab{background:#fffdf7;border:1px solid #aebdad;border-radius:12px;overflow:hidden}.labhead{background:#235443;color:white;display:flex;align-items:center;gap:14px;justify-content:space-between;padding:11px 16px}.labhead h3{margin:0}.switch{display:flex;gap:6px}.switch button{font-size:.88rem;padding:5px 10px}.switch button[aria-pressed=true]{background:#edd98c;color:#213c32;border-color:#edd98c}.labbody{padding:15px}.board{background-color:#f2f4e9;background-image:linear-gradient(#dce3d3 1px, transparent 1px),linear-gradient(90deg,#dce3d3 1px,transparent 1px);background-size:18px 18px;border:1px solid #c3cfbf;border-radius:7px}#drawing{width:100%;height:auto;display:block}.legend{display:flex;gap:5px 16px;flex-wrap:wrap;font-size:.86rem;margin:8px 0}.legend i{display:inline-block;height:4px;width:18px;vertical-align:middle;margin:0 3px}.led{padding:8px 12px;border-radius:5px;background:#eff0db;color:#4a492d;margin:10px 0;font-weight:700}.led.good{background:#e2eee0;color:#254936}.toolbar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:10px 0}.toolbar button,.toolbar .btn{font-size:.9rem}.cols4 label,.controls label{margin:0}.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.results>div{background:#eef1e5;border-radius:5px;padding:9px 12px}.results strong{display:block}.strip{display:grid;grid-template-columns:repeat(4,1fr);margin:12px 0;gap:7px}.strip span{background:#e9ecdd;border-radius:4px;text-align:center;padding:4px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:9px 0 15px;font-size:.91rem}th,td{padding:7px 8px;border-bottom:1px solid #c9d3c4;text-align:left}th{background:#e4eada}td input,td select{padding:5px}.tests{min-width:605px}.tests td:first-child{font-weight:700}.tests td:nth-child(2){width:20%}.tests td:nth-child(3){width:25%}.tests td:last-child{width:48%}.saved{background:#e6ecde;border-radius:6px;padding:11px 14px}.notes{margin-top:15px}details{border:1px solid #cad5c5;background:#fffdf6;border-radius:6px;padding:8px 12px;margin:9px 0}summary{cursor:pointer;font-weight:700}figure{margin:0}.photocard{width:100%;height:135px;object-fit:contain;background:white}.muted{color:#657267}.memberlist{max-height:250px;overflow:auto}.spacer{margin-top:16px}.onlyprint,#pattern{display:none}.foot{padding:20px 0 40px;font-size:.81rem;color:#566c5b}.skip{position:absolute;left:-9000px}.skip:focus{left:5px;background:white;z-index:2}.summary-line{font-weight:700}.intro-links{display:flex;gap:12px;align-items:center}.empty{color:#746149}
+@media(max-width:830px){.bodygrid{display:block}.toc{position:static;display:flex;flex-wrap:wrap;gap:6px 13px;padding:12px 0}.toc strong,.toc small{width:100%;margin:0}.toc a{padding:0}.hero .wrap{gap:12px}.hero-pic img{height:180px}}
+@media(max-width:610px){body{font-size:15px}.hero .wrap{grid-template-columns:1fr;padding:20px 0}.hero-pic img{height:130px}.grid2,.grid3,.choices{grid-template-columns:1fr}.six,.cols4{grid-template-columns:repeat(2,minmax(0,1fr))}.results{gap:4px}.results>div{padding:6px;font-size:.82rem}.labbody{padding:9px}.six a,.card,.panel{padding:12px}.hero h1{font-size:2.55rem}.bar{font-size:.75rem}.controls{gap:5px}.toc{font-size:.85rem}.labhead{padding:9px}.cols4 select{padding:7px}.strip{gap:3px}.small,small{font-size:.83rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@page{size:A4;margin:12mm}@page drawingPage{size:A4 landscape;margin:12mm}
+@media print{body{font-size:10pt;background:#fff}body>*{display:none!important}body[data-print=pattern] #pattern{display:block!important;page:drawingPage}#pattern h1{font-size:18pt}#pattern svg{display:block;width:260mm;height:93mm}#pattern p{margin:1mm 0}body:not([data-print=pattern]) #report{display:block!important}#report h1{font-size:18pt;margin:0}#report h2{font-size:12pt;margin:4mm 0 1mm}#report p{margin:1mm 0;white-space:pre-wrap}#report .page{break-after:page}#report .page:last-child{break-after:auto}#report table{font-size:9pt}#report svg{max-height:34mm;max-width:100%}#report tr{break-inside:avoid}}.woodlab{margin:18px 0 22px;scroll-margin-top:12px}.woodlab .tag{color:#566745}.woodlab h3{margin:4px 0 8px}.woodgrid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:center}.woodboard{background:#f1f1e4;border:1px solid #c5d1bd;border-radius:7px;overflow:hidden}.woodboard svg{width:100%;display:block;height:auto}.woodlab [aria-pressed=true]{background:#245442;color:white}.woodcontrols .formlab{margin:6px 0}.woodcontrols input[type=range]{height:28px;padding:0;accent-color:#336445}.woodlab [hidden]{display:none!important}.woodtable{min-width:460px}.woodlab :disabled{cursor:default}.woodlab .legend{font-size:.82rem}.woodlab output{font-weight:400}.woodlab .saved{min-height:2.6em}#joinLab .woodboard text,#loadLab .woodboard text{font-family:inherit}@media(max-width:650px){.woodgrid{grid-template-columns:1fr}.woodcontrols{display:grid;gap:4px}.woodcontrols p{margin:0}.woodlab{padding:11px}.woodlab .toolbar{gap:5px}}
+[hidden]{display:none!important}
+:root{--pine:#163f36;--teal:#236653;--pale:#e4efe4;--edge:#c8d7ca;--paper:#faf9f2;--honey:#ffda78}
+body{background:var(--paper);color:#1c3c34;line-height:1.68;letter-spacing:-.016em}
+.wrap{width:min(1110px,92%)}.bodygrid{display:block}.courseHeader{background:#fffef9;border-bottom:1px solid #c7d4c8}
+.bar{justify-content:flex-start;gap:26px;padding:16px 0;color:#446158}.brand{display:flex;align-items:center;font-size:1.18rem;font-weight:800;gap:9px;text-decoration:none;letter-spacing:-.045em;color:#194e41}
+.brand svg{width:42px}.bar #storeMsg{margin-left:auto;font-weight:500;font-size:.8rem;color:#4a6558}.chapters{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.chapters a{padding:10px 14px 12px;font-weight:700;font-size:.93rem;border-bottom:3px solid transparent;text-decoration:none;color:#476157;transition:background .15s}
+.chapters a:last-child{margin-left:auto}.chapters a[aria-current=page]{color:#134a3e;border-color:#18614d;background:#eef4ea}
+.chapters a:hover{background:#f6f2de}section{padding:29px 0 8px;border:0;max-width:932px;margin:0 auto}#before{max-width:none}
+.startHero{display:grid;grid-template-columns:.9fr 1.26fr;align-items:stretch;border-radius:19px;overflow:hidden;background:#163f36;color:#fffdf2}
+.startHero>div{padding:clamp(22px,3.1vw,42px);align-self:center}.startHero .tag{color:#ffdf90;font-size:.89rem}
+.startHero h1{margin:10px 0 15px;font-size:clamp(2.4rem,4.45vw,3.9rem);letter-spacing:-.07em;line-height:1.13}
+.startHero p{color:#e0eee2;margin:12px 0 21px;line-height:1.6;font-size:1.01rem}.startHero small{display:block;color:#c1d8cc;margin-top:7px;font-size:.78rem}
+.valley{display:block;width:100%;height:100%;background:#addde0;object-fit:cover}
+.startHero .launch{display:inline-flex;align-items:center;color:#1b402e;padding:12px 19px;background:var(--honey);border-radius:8px;font-weight:800;text-decoration:none}
+.launch:hover{background:#ffe6a2}.missionheading,.nextStep{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.missionheading{margin:28px 0 13px}.missionheading h2{font-size:1.65rem;margin:0}.missionheading a{font-size:.88rem}
+.briefs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #b1c3b6;border-bottom:1px solid #b1c3b6;padding:20px 0}
+.briefs article{padding:0 23px;border-left:1px solid #d2dbcf}.briefs article:first-child{padding-left:0;border:0}.briefs article:last-child{padding-right:0}
+.briefs article>b{font-size:.83rem;color:#855419}.briefs h3{margin:6px 0;font-size:1.24rem}.briefs p{margin-bottom:0;font-size:.94rem}.briefs strong{color:#226350}
+.hint{margin:16px 0 22px;padding:13px 15px}.hint svg{max-width:360px;display:block;margin:auto}.tips{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:16px 0 0}.tips p{font-size:.91rem}
+.journal,.tryBox{padding:17px 22px;background:#edf1e6;border-radius:12px;margin:16px 0}.journal h3,.tryBox h3{margin-top:0}.journal label,.formlab{font-size:.96rem}.journal textarea{min-height:58px}
+.answer{font-size:.94rem;color:#245844;font-weight:700;margin:7px 0 0}.nextStep{border-top:1px solid #b9cbbf;margin-top:26px;padding:17px 0 8px}
+.nextStep a:first-child{font-size:.91rem}.nextStep a.primary{background:#1b5946;padding:11px 20px}
+.foot{max-width:932px;margin:0 auto}.foot summary{font-weight:500}.clock{padding:0 0 12px;margin:0 0 15px;border-bottom:1px solid var(--edge)}
+.sectionLead{font-size:1.08rem;color:#294e41}.tag{color:#25614d}.picpair{display:grid;grid-template-columns:1fr 1.25fr;gap:20px;align-items:center}
+#realBridge img{border-radius:7px;width:100%;max-height:220px;object-fit:cover}.picpair figcaption{font-size:.78rem}.frameHead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#hinges{width:100%;max-height:230px;display:block}.frameTools{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:center}
+.frameTools input{padding:0;accent-color:#216a50}.frameTools output{font-size:.89rem}.frameTools button[aria-pressed=true]{background:var(--pine);color:white}
+.frameLegend{font-size:.85rem;margin:0}.stepLine{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:7px 0 14px}.stepLine span{padding:5px 10px;color:#3d5d50;background:#e5ecdf;border-radius:6px;font-size:.88rem;font-weight:700}
+.stepLine .done{background:#cfe5d6;color:#174c39}.stepLine .now{background:#ffdf95;color:#48331c}
+#drawing{touch-action:manipulation}.chordHit{cursor:pointer}.chordHit:hover,.chordHit:focus{fill:#f4c254;fill-opacity:.15}.moveTools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.moveTools p{margin:0;font-size:.85rem}
+#lab .led{padding:9px 11px}.focusMsg{border-left:4px solid #dc9e32;padding:10px 14px;background:#f9efd7;margin:13px 0;font-size:.96rem}
+.smallhelp{line-height:1.65;font-size:.89rem}.trail{white-space:pre-wrap;overflow-wrap:anywhere;background:#eaf0e3;padding:14px 17px;border-radius:7px}.trail:empty{display:none}.formlab textarea{font-weight:400}.compareNotes{font-size:.93rem}.workchecks{display:flex;gap:12px;flex-wrap:wrap}.workchecks label{display:flex;gap:7px;align-items:center}.workchecks input{width:19px;height:19px;accent-color:var(--teal)}
+@media(max-width:990px){.chapters{gap:0}.chapters a{font-size:.84rem;padding:9px 10px}.startHero{grid-template-columns:1fr 1.15fr}.startHero>div{padding:22px}.bar{gap:15px}.briefs article{padding:0 14px}}
+@media(max-width:760px){.bar span{display:none}.bar{padding:10px 0}.chapters{display:grid;grid-template-columns:repeat(4,1fr)}.chapters a,.chapters a:last-child{font-size:.8rem;letter-spacing:-.05em;text-align:center;margin:0;padding:6px 0}.startHero{display:flex;flex-direction:column}.startHero h1{font-size:2.2rem;margin:5px 0}.startHero h1 br{display:none}.startHero h1 br:after{content:' '}.startHero p{font-size:.94rem;margin:9px 0 12px}.startHero .valley{aspect-ratio:604/240;max-height:245px}.startHero>div{padding:18px 21px}.briefs,.tips,.picpair,.frameTools{grid-template-columns:1fr;gap:14px}.briefs article{padding:8px 0 0;border-left:0;border-top:1px solid var(--edge)}.briefs article:first-child{padding:0}.missionheading{margin:20px 0 8px}.missionheading h2{font-size:1.38rem}section{padding-top:17px}.journal,.tryBox{padding:14px}.brand{font-size:1rem;gap:5px}.brand svg{width:32px}.bar #storeMsg{font-size:.7rem;text-align:right}.nextStep{align-items:center}.nextStep a.primary{padding:10px 12px}.frameTools{gap:4px}.toolbar button,.toolbar .btn{min-height:41px}.woodlab .toolbar{gap:8px}}
+@media(max-width:390px){.chapters a{font-size:.73rem}.startHero h1{font-size:1.95rem}.startHero p br{display:none}.brand{font-size:.93rem}.bar{gap:6px}}
+@media print{#report .page{display:block!important}#report .page p{overflow-wrap:anywhere}#report .page h2{break-after:avoid}#report .page table{table-layout:fixed}#report .page td{overflow-wrap:anywhere}}
+
+@media(min-width:761px){.startHero h1{font-size:clamp(34px,4vw,49px)}.startHero>div{padding:clamp(20px,2.5vw,33px)}.startHero p{font-size:.97rem}.startHero{grid-template-columns:42% 58%}}
+@media(max-width:760px){.startHero h1 br{display:block}.startHero .valley{aspect-ratio:604/276}.startHero h1{line-height:1.1}.briefs article p{font-size:1rem}}
+@media print{html,body{background:#fff!important}#report .page{font-weight:400}}
+.trail:not(:empty){margin-bottom:17px}.missionCheck{margin:15px 0;background:#e3eee3;padding:15px 18px;border-radius:8px}.missionCheck h4{margin:0 0 5px}.missionCheck p{margin:5px 0}.missionCheck button[aria-pressed=true]{background:var(--pine);color:white}.missionCheck .toolbar{margin:8px 0}.missionCheck p:empty{display:none}
+#driveText{max-width:100%}.driveReading{margin-top:6px;min-height:24px;font-weight:600;color:#175643}.moveTools{margin:10px 0 14px}.moveTools #driveCar{flex-shrink:0}.moveTools p{flex:1 1 200px}.labbody>.smallhelp{margin-top:0}.board{scroll-margin-top:10px}#rigArt{scroll-margin-top:8px}
+</style></head><body><a class="skip" href="#before">수업 전 미션으로 이동</a><header class="courseHeader"><div class="wrap bar"><a class="brand" href="#before"><svg viewBox="0 0 46 26" aria-hidden="true"><path d="M2 23 12 4l11 19L34 4l10 19M2 23h42M12 4h22" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>트러스교 실험실</a><span>중2 기술·가정　/　건설기술</span><small id="storeMsg" role="status"></small></div>
+<div class="wrap"><nav class="chapters" aria-label="수업 순서"><a href="#before">수업 전 게임</a><a href="#lesson1">1　구조 관찰</a><a href="#lab">2　가상 설계</a><a href="#lesson3">3　목재 접합</a><a href="#lesson4">4　입체 조립</a><a href="#lesson5">5　하중 시험</a><a href="#lesson6">6　발표</a><a href="#plan">전체 순서</a></nav></div></header>
+<div class="wrap bodygrid"><main>
+<section id="before">
+<div class="startHero"><div><span class="tag">수업 전 · 10분 도전</span><h1>차가 끝까지 <br>건널 수 있을까?</h1><p>도로만 놓고 한 번, 나무로 삼각형을 만들어 한 번.<br>차가 지나갈 때 달라진 곳을 찾아보세요.</p>
+<a class="launch" href="https://omnibus.tools/bridge-builder" target="_blank" rel="noopener noreferrer">Bridge Builder 열기　↗</a><small>인터넷 연결 필요 · 새 탭에서 열려요</small></div><svg class="valley" preserveAspectRatio="xMidYMid slice" viewBox="0 0 604 276" role="img" aria-label="계곡을 가로지르는 삼각형 골조의 트러스교 위로 작은 화물차가 지나가는 모습">
+<defs><linearGradient id="air" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#addee0"/><stop offset="1" stop-color="#f4e9b8"/></linearGradient><linearGradient id="river" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#4a9da7"/><stop offset=".75" stop-color="#92d1c6"/><stop offset="1" stop-color="#76bec4"/></linearGradient></defs>
+<rect width="604" height="276" fill="url(#air)"/><circle cx="446" cy="64" r="38" fill="#fff3ba"/>
+<path d="M59 58h135q7-8-13-12-8-14-28-10-16-32-47-7-21-3-24 15-27 1-23 14M265 78h96q-5-12-24-10-9-18-27-11-22-1-23 11-25 0-22 10" fill="#fef8e4" opacity=".9"/>
+<path d="M0 120L73 78 144 110 210 69 260 109 317 83 340 97 415 78 505 108 562 64 604 58V209H0" fill="#93bdac"/>
+<path d="M0 91Q80 96 151 137T313 148T430 122L514 108 604 83V226H0" fill="#5d9a83"/>
+<path d="M0 119Q92 144 196 181T420 153L604 127V232H0" fill="#427563"/>
+<path d="M0 201H604V276H0" fill="url(#river)"/>
+<path d="M146 228h75m13-17h50m96 8h63m-91 32h45m-39 7h14m-137-13h96m-153-8h15m235-2h63" stroke="#dcf0d5" stroke-width="3" stroke-linecap="round"/>
+<path d="M0 161H116L127 211 157 216 189 276H0M604 155H494L475 225 424 244 400 276H604" fill="#465f53"/>
+<path d="M0 184H89L115 237 138 244 148 276H0M604 177H522L515 223 464 252 452 276H604" fill="#254e42"/>
+<g transform="translate(34,171) scale(1.3)"><path d="M0-75L-15-42H-9L-23-18H-14L-28 0H28L14-18H23L9-42H15Z" fill="#184d42"/><path d="M0-75L15-42H9L23-18H14L28 0H0" fill="#356953"/></g><g transform="translate(77,175) scale(0.9)"><path d="M0-75L-15-42H-9L-23-18H-14L-28 0H28L14-18H23L9-42H15Z" fill="#184d42"/><path d="M0-75L15-42H9L23-18H14L28 0H0" fill="#356953"/></g><g transform="translate(537,166) scale(1.2)"><path d="M0-75L-15-42H-9L-23-18H-14L-28 0H28L14-18H23L9-42H15Z" fill="#184d42"/><path d="M0-75L15-42H9L23-18H14L28 0H0" fill="#356953"/></g><g transform="translate(573,168) scale(1.6)"><path d="M0-75L-15-42H-9L-23-18H-14L-28 0H28L14-18H23L9-42H15Z" fill="#184d42"/><path d="M0-75L15-42H9L23-18H14L28 0H0" fill="#356953"/></g><g transform="translate(502,173) scale(0.7)"><path d="M0-75L-15-42H-9L-23-18H-14L-28 0H28L14-18H23L9-42H15Z" fill="#184d42"/><path d="M0-75L15-42H9L23-18H14L28 0H0" fill="#356953"/></g><g transform="translate(14,176) scale(0.7)"><path d="M0-75L-15-42H-9L-23-18H-14L-28 0H28L14-18H23L9-42H15Z" fill="#184d42"/><path d="M0-75L15-42H9L23-18H14L28 0H0" fill="#356953"/></g>
+<g fill="#c9c2a4" stroke="#506456" stroke-width="2"><path d="M87 161h27v55H83zM489 161h28l3 57h-35z"/></g>
+<path d="M95 167H511L459 225H147Z" fill="#326758" opacity=".27"/>
+<path d="M95 171H511L459 216H147ZM95 171L147 216 199 171 251 216 303 171 355 216 407 171 459 216 511 171" fill="none" stroke="#223d3c" stroke-width="10" stroke-linejoin="round"/>
+<path d="M95 171L147 216 199 171 251 216 303 171 355 216 407 171 459 216 511 171M147 216H459" fill="none" stroke="#e9ae54" stroke-width="5" stroke-linejoin="round"/>
+<path d="M0 164H604" stroke="#1a3837" stroke-width="12"/><path d="M0 158H604" stroke="#fcdd8d" stroke-width="3"/>
+<circle cx="95" cy="171" r="4.6" fill="#fdf7d6" stroke="#284442" stroke-width="2.5"/><circle cx="147" cy="216" r="4.6" fill="#fdf7d6" stroke="#284442" stroke-width="2.5"/><circle cx="199" cy="171" r="4.6" fill="#fdf7d6" stroke="#284442" stroke-width="2.5"/><circle cx="251" cy="216" r="4.6" fill="#fdf7d6" stroke="#284442" stroke-width="2.5"/><circle cx="303" cy="171" r="4.6" fill="#fdf7d6" stroke="#284442" stroke-width="2.5"/><circle cx="355" cy="216" r="4.6" fill="#fdf7d6" stroke="#284442" stroke-width="2.5"/><circle cx="407" cy="171" r="4.6" fill="#fdf7d6" stroke="#284442" stroke-width="2.5"/><circle cx="459" cy="216" r="4.6" fill="#fdf7d6" stroke="#284442" stroke-width="2.5"/><circle cx="511" cy="171" r="4.6" fill="#fdf7d6" stroke="#284442" stroke-width="2.5"/>
+<g transform="translate(289 157) scale(1.36)"><g stroke="#203a3c" stroke-width="2" stroke-linejoin="round"><rect x="-35" y="-36" width="44" height="28" rx="4" fill="#ee8e40"/><path d="M9-28H24L35-16V-7H9Z" fill="#df5937"/><path d="M14-24H22L29-16H14Z" fill="#c2e8e7"/><rect x="-37" y="-11" width="73" height="5" rx="2" fill="#2a4647"/><path d="M-28-29h28m-28 5h20" stroke="#ffd9a0"/><circle cx="-22" cy="-6" r="6" fill="#263b40"/><circle cx="22" cy="-6" r="6" fill="#263b40"/><path d="M-24-6h4M20-6h4" stroke="#f3edd6"/></g></g>
+<path d="M389 47q7-6 14 1 7-7 14-2m-46 15q5-5 10 0 4-5 10-2" fill="none" stroke="#35534a" stroke-width="2.4" stroke-linecap="round"/>
+</svg></div>
+<div class="missionheading"><h2>두 번 달리고, 한 가지 발견하기</h2><a href="#frameLab">인터넷이 없으면 네모 틀 실험부터 →</a></div>
+<div class="briefs">
+<article><b>준비 · 2분</b><h3>강 양쪽을 이어요</h3><p><strong>Level 1 · First Crossing</strong>을 고르세요. <b>Road</b>를 선택한 뒤 빨간 점에서 반대편 빨간 점까지 끌어요. <b>Test</b>를 눌러 차를 보내세요.</p></article>
+<article><b>첫 주행 · 3분</b><h3>도로만 놓으면?</h3><p><b>Levels</b>에서 <strong>Level 3 · Triangles</strong>를 여세요. 도로를 2 m씩 세 조각으로 연결해요. <b>Test</b>를 누르고 처음 처지거나 색이 바뀌는 위치를 찾으세요.</p></article>
+<article><b>재도전 · 5분</b><h3>삼각형을 넣어 봐요</h3><p><b>Stop</b> 또는 <b>Back to building</b>으로 돌아가세요. <b>Wood</b>로 도로 위에 삼각형을 만들고 다시 <b>Test</b>! 차가 어디까지 갔나요?</p></article></div>
+<details class="hint"><summary>길이 끊기거나 차가 빠졌나요? 그림 힌트 보기</summary><div class="tips"><div><h4>힌트 1 · 도로 끝에서 시작하기</h4><svg viewBox="0 0 330 90" role="img" aria-label="양쪽 끝점 사이를 길이 2미터 도로 세 개로 연결"><path d="M29 48H301" stroke="#385455" stroke-width="8"/><path d="M31 48H300" stroke="#fff" stroke-width="1.5" stroke-dasharray="7 5"/><circle cx="30" cy="48" r="6" fill="#c34c30" stroke="#233e36" stroke-width="2"/><circle cx="120" cy="48" r="6" fill="#f9f1cc" stroke="#233e36" stroke-width="2"/><circle cx="210" cy="48" r="6" fill="#f9f1cc" stroke="#233e36" stroke-width="2"/><circle cx="300" cy="48" r="6" fill="#c34c30" stroke="#233e36" stroke-width="2"/><g fill="#254a42" text-anchor="middle" font-size="14"><text x="75" y="30">2 m</text><text x="165" y="30">2 m</text><text x="255" y="30">2 m</text></g></svg><p>왼쪽 빨간 점을 누른 뒤 가운데 점 두 곳과 오른쪽 빨간 점을 차례로 눌러도 돼요. 도로 세 조각의 비용은 $900이에요. <b>Undo</b>는 한 번 되돌리기예요.</p></div>
+<div><h4>힌트 2 · 꼭대기끼리 이어 보기</h4><svg viewBox="0 0 330 90" role="img" aria-label="도로 세 조각 위에 삼각형을 세우고 꼭대기 세 곳을 가로로 잇는 예"><path d="M30 69H300" stroke="#385455" stroke-width="8"/><path d="M30 69L75 24L120 69L165 24L210 69L255 24L300 69" fill="none" stroke="#ae6631" stroke-width="5"/><path d="M75 24H255" stroke="#197768" stroke-width="5"/><circle cx="30" cy="69" r="4.5" fill="#fff4cf" stroke="#264b41" stroke-width="2"/><circle cx="75" cy="24" r="4.5" fill="#fff4cf" stroke="#264b41" stroke-width="2"/><circle cx="120" cy="69" r="4.5" fill="#fff4cf" stroke="#264b41" stroke-width="2"/><circle cx="165" cy="24" r="4.5" fill="#fff4cf" stroke="#264b41" stroke-width="2"/><circle cx="210" cy="69" r="4.5" fill="#fff4cf" stroke="#264b41" stroke-width="2"/><circle cx="255" cy="24" r="4.5" fill="#fff4cf" stroke="#264b41" stroke-width="2"/><circle cx="300" cy="69" r="4.5" fill="#fff4cf" stroke="#264b41" stroke-width="2"/></svg><p>각 도로의 가운데에서 위로 1 m 높이에 꼭대기를 만들어 보세요. 세 꼭대기를 나무 두 조각으로 연결하면 빈 곳에도 거꾸로 된 삼각형이 생겨요. 연결을 끊고 다른 점에서 시작할 때는 <b>Esc</b>를 누르세요.</p></div></div></details>
+<div class="journal"><h3>게임 탭에서 돌아와 내 결과 남기기</h3><p>게임 결과는 직접 적어요. 두 번 다 멈췄어도 어디가 달라졌는지 찾았다면 미션 성공!</p><div class="grid2"><label class="formlab">처음 · 도로만 놓았을 때<select data-note id="run0"><option value="">주행 결과 선택</option><option>깃발까지 건넜다</option><option>건너다가 멈췄다</option><option>다리가 끊어지거나 차가 빠졌다</option><option>아직 도로가 이어지지 않았다</option></select></label><label class="formlab">다시 · 나무로 보강했을 때<select data-note id="run1"><option value="">주행 결과 선택</option><option>깃발까지 건넜다</option><option>건너다가 멈췄다</option><option>다리가 끊어지거나 차가 빠졌다</option><option>아직 도로가 이어지지 않았다</option></select></label></div>
+<label class="formlab">어디를 바꾸자 무엇이 달라졌나요?<textarea id="gameNote" data-note placeholder="예) 가운데 도로 위에 삼각형을 놓았더니 차가 …"></textarea></label>
+<p class="answer" id="gameFeedback" role="status"></p></div>
+</section><section id="plan"><span class="tag">한 팀 3명 · 45분씩 6차시</span><h2>24 cm 트러스교 만들기</h2><p>길이 24 cm, 높이 6 cm, 옆면 중심 사이 폭 8 cm인 모형을 만듭니다. 한 팀에서 두 가지 설계를 검토하고 실제 모형은 하나를 완성하세요. 목표는 <b>정해진 하중에서 모양을 유지하고, 관찰한 변화를 설계로 설명하는 것</b>입니다.</p>
+<p><a href="#before">수업 전 10분 · 도로만 놓은 다리와 나무로 보강한 다리 비교하기 →</a></p><div class="six"><a href="#lesson1"><b>1 · 구조 관찰</b><small>사각형이 어떻게 기우는지 예측</small></a><a href="#lab"><b>2 · 가상 설계</b><small>설계 A·B 비교 후 제작안 확정</small></a><a href="#lesson3"><b>3 · 옆면 제작</b><small>가상 접합 후 첫 번째 옆면 제작</small></a><a href="#lesson4"><b>4 · 입체 조립</b><small>같은 옆면 두 장을 가로로 연결</small></a><a href="#lesson5"><b>5 · 하중 시험</b><small>가상 전단·압축 시험 후 실물 관찰</small></a><a href="#lesson6"><b>6 · 결과 발표</b><small>수치·관찰로 개선안 설명</small></a></div>
+<p class="small">이 파일을 같은 기기·브라우저에서 이어 열면 설계와 기록을 불러옵니다. 다른 기기로 옮기거나 공용 기기를 반납하기 전에는 6차시의 ‘설계·시험 기록 인쇄’에서 PDF로 보관하세요.</p></section>
+<section id="lesson1"><span class="tag">1차시 · 45분</span><h2>왜 다리에는 대각선이 있을까?</h2><p class="clock">그림에서 모양 찾기 8분 · 네모 틀 관찰 15분 · 힘의 종류 익히기 12분 · 예측과 역할 정하기 10분</p>
+<div id="gameRecall" class="trail"></div>
+<div class="picpair"><figure id="realBridge"><svg viewBox="0 0 420 232" role="img" aria-label="철도교의 옆모습. 선로 아래 대각선 부재가 연속된 삼각형을 만든다." style="display:block;width:100%;border-radius:10px">
+<rect width="420" height="232" fill="#d9eeea"/><circle cx="352" cy="43" r="28" fill="#ffdc7f"/>
+<path d="M0 85L65 22L134 89L253 28L380 90L420 52V232H0Z" fill="#a1c8af"/>
+<path d="M0 101L82 60L200 126L370 71L420 90V212H0" fill="#66987d"/>
+<path d="M0 178H420V232H0Z" fill="#77b9c6"/><path d="M71 200h102m53 14h73m-31-18h57" stroke="#dbf3ef" stroke-width="3"/>
+<path d="M20 103H54V211H20ZM366 103H400V211H366Z" fill="#53655c"/>
+<path d="M38 108L81 160L124 108L167 160L210 108L253 160L296 108L339 160L382 108M81 160H339" stroke="#153e38" stroke-width="8" fill="none" stroke-linejoin="round"/>
+<path d="M38 108L81 160L124 108Z" fill="#ffcf6377" stroke="#efab3d" stroke-width="6"/>
+<path d="M0 106H420" stroke="#193e39" stroke-width="11"/>
+<g fill="#f7f3e0" stroke="#213e40" stroke-width="2"><rect x="52" y="52" width="122" height="42" rx="7"/><path d="M179 94V52H282Q307 52 333 86V94Z"/></g>
+<path d="M55 83H171M181 83H326" stroke="#d86b39" stroke-width="7"/>
+<path d="M62 67H163M190 67H289" stroke="#2c535c" stroke-width="14" stroke-dasharray="16 6"/>
+<path d="M68 97h88m41 0h105" stroke="#233832" stroke-width="7" stroke-dasharray="19 10"/>
+</svg><figcaption>철도교 옆모습 · 노란 삼각형 옆에도 같은 모양이 보이나요?</figcaption></figure><div><h3>그림에서 세모를 세 개 찾아보세요</h3><p>차나 기차가 다리를 누르면 막대를 따라 힘이 양쪽 받침으로 전해져요. 이렇게 곧은 막대를 삼각형으로 엮은 뼈대를 <b>트러스</b>라고 불러요.</p><p>그런데 왜 사각형을 그대로 두지 않았을까요? 아래 실험에서 두 틀을 똑같이 밀어 보세요.</p></div></div>
+<div class="tryBox" id="frameLab"><div class="frameHead"><h3>손가락 실험 · 네모 틀 밀기</h3><span class="small">막대 길이는 일정해요</span></div>
+<svg viewBox="0 0 660 216" id="hinges" role="img" aria-label="같은 길이의 막대로 만든 두 사각형. 오른쪽 틀에 대각선을 넣고 옆으로 밀어 비교해 봅니다."></svg>
+<div class="frameTools"><label class="formlab">위쪽 모서리를 왼쪽이나 오른쪽으로 밀기<input type="range" id="pushFrame" min="-50" max="50" value="0" aria-label="네모 틀을 옆으로 밀기"></label><button id="braceFrame" aria-pressed="false">오른쪽에 대각선 넣기</button></div>
+<p class="answer" id="pushResult" role="status"></p><p class="small">여기서는 막대가 휘지 않고 연결점이 자유롭게 돌아간다고 가정해요. 종이띠 4개를 할핀으로 연결해서 손으로 움직여 봐도 좋아요.</p></div><div class="grid3"><div class="card"><h4>절점</h4>막대와 막대가 만나는 점. 설계도에 작은 원으로 표시합니다.</div><div class="card"><h4>인장과 압축</h4>양 끝이 서로 멀어지도록 잡아당기면 인장, 서로 가까워지도록 누르면 압축입니다.</div><div class="card"><h4>하중과 받침</h4>다리를 누르는 힘이 하중입니다. 막대를 따라 전달된 힘은 양 끝 받침에 닿습니다.</div></div>
+<label class="formlab">학급 · 팀 이름<input data-note id="team" placeholder="예) 2학년 3반 나무팀"></label><p><b>팀 역할</b>　첫 설계는 조작·기록·질문을 한 사람씩 맡고, B안을 만들 때 역할을 바꾸세요. 제작 때도 도면 대조와 접합을 번갈아 맡습니다.</p>
+<label class="formlab">다음 실험 예측 · 네 칸 중 한 곳만 대각선을 빼면?<textarea id="first" data-note placeholder="가새가 없는 칸을 옆으로 밀면 …할 것 같다. 그 이유는 …이다."></textarea></label></section>
+<section id="lab"><span class="tag">2차시 · 45분</span><h2>같은 차, 다른 다리. 어디가 더 눌릴까?</h2><p class="clock">도구 익히기 7분 · A안 설계 10분 · B안 설계 10분 · 하중 탐구 10분 · 제작안 선택 8분</p>
+<p class="sectionLead">게임에서 차가 지나간 자리에 힘을 줘 봅시다. 이번에는 <b>막대가 어느 방향으로 힘을 받는지</b> 살펴볼 거예요.</p>
+<div class="stepLine" id="guideSteps"><span>A안 만들기</span><span>B안 한 칸 바꾸기</span><span>두 안 비교하기</span><span>제작안 정하기</span></div>
+<p id="coach" class="focusMsg" aria-live="polite"></p>
+<details><summary>조작 순서가 헷갈리면 펼쳐 보세요</summary><ol>
+<li>그림의 네 칸을 하나씩 눌러 대각선을 넣어요. 다시 누르면 ／ → ＼ → X → 빈칸 순서로 바뀌어요. 아래 목록에서 고를 수도 있어요.</li>
+<li>‘A안을 B로 복사’를 누르고 B안의 한 칸만 바꾸세요. 예를 들어 둘째 칸을 X로 바꿀 수 있어요.</li>
+<li>‘차 보내기’를 누르거나 힘을 주는 위치를 직접 고르세요. 힘의 크기를 바꿀 땐 두 안을 같은 위치에서 비교해요. N(뉴턴)은 힘을 나타내는 단위예요.</li>
+<li>아래 표에서 막대 수와 힘의 크기를 읽으세요. 원하는 안의 탭을 고른 다음 ‘이 설계로 제작’을 누르면 도면이 남아요.</li>
+</ol></details><div class="lab"><div class="labhead"><h3>트러스 옆면 설계판</h3><div class="switch" role="group" aria-label="설계안 전환"><button id="tabA" aria-pressed="true">A안</button><button id="tabB" aria-pressed="false">B안</button></div></div><div class="labbody"><p class="smallhelp">게임에서 빨강은 한계에 가까워졌다는 뜻이에요. 이 설계판에서는 <b>주황은 눌림, 파랑은 당김</b>이에요. 같은 순간에 더 굵은 선이 더 큰 힘을 받아요. 가새는 칸을 눌러 바꿀 수 있어요.</p><div class="board"><svg id="drawing" viewBox="0 0 680 229" role="img" aria-label="트러스 옆면과 하중 위치"></svg></div><div class="legend"><span><i style="background:#aa4827"></i>압축 · 눌림</span><span><i style="background:#176696"></i>인장 · 당김</span><span><i style="background:#88958c"></i>계산상 힘이 거의 0 / 계산 전</span></div><div id="stability" class="led" role="status"></div>
+<div class="moveTools"><button id="driveCar" class="primary" disabled>차 보내기</button><p id="driveText"></p></div><h4 class="spacer" id="editTitle">A안의 가새 배치</h4><p class="small">화면 왼쪽부터 1~4번 칸입니다. ／는 오른쪽 위로, ＼는 오른쪽 아래로 이어집니다. X의 두 막대는 교차점에서 연결하지 않습니다.</p><div class="cols4" id="bays"></div><div class="toolbar"><button id="example">삼각형 예제 적용</button><button id="copy">A안을 B로 복사</button><button id="restoreDesign" disabled>배치 한 번 되돌리기</button></div>
+<div class="controls"><label class="formlab">멈춰서 누를 위치<select id="where"><option value="1">왼쪽 · 6 cm</option><option value="2" selected>가운데 · 12 cm</option><option value="3">오른쪽 · 18 cm</option></select></label><label class="formlab">차가 옆면에 주는 힘<select id="force"><option  value="5">5 N</option><option selected value="10">10 N</option><option  value="20">20 N</option><option  value="30">30 N</option></select></label></div>
+<div class="results"><div><small>옆면 가새</small><strong id="diagCount"></strong></div><div><small>가장 큰 압축력</small><strong id="maxC"></strong></div><div><small>가장 큰 인장력</small><strong id="maxT"></strong></div></div>
+<details><summary>어느 막대가 얼마의 힘을 받을까?</summary><p class="small">막대 이름의 번호는 왼쪽부터 셉니다. 가로재와 가새는 칸 번호, 세로재는 기둥 번호(1~5)입니다. 힘의 크기는 절댓값으로 표시합니다.</p><div class="memberlist" id="memberlist"></div></details>
+<h3>차가 멈춘 위치에서 두 안 비교하기</h3><div class="scroll"><table><thead><tr><th>설계</th><th>1~4칸 배치</th><th>가새 수</th><th>최대 압축</th><th>최대 인장</th></tr></thead><tbody id="compare"></tbody></table></div><div class="missionCheck" id="forceQuiz" hidden><h4>표를 읽는 도전 · 가장 큰 압축력은 어느 쪽이 클까요?</h4><div class="toolbar"><button data-answer="A">A안</button><button data-answer="B">B안</button><button data-answer="same">두 안이 같아요</button></div><p id="forceAnswer" role="status"></p></div>
+<div class="toolbar"><button class="primary" id="choose">이 설계로 제작</button><a href="#makePlan" class="btn">3차시 도면으로 →</a></div><p id="choiceText" class="saved" role="status"></p></div></div>
+<details><summary>처음이라면　예제 결과와 내 화면 맞춰 보기</summary><p>하중을 <b>가운데 · 10 N</b>으로 놓으세요. A안은 ‘삼각형 예제 적용’, B안은 A안을 복사한 뒤 둘째 칸만 X로 바꿉니다. ‘어느 막대가 얼마의 힘을 받을까?’를 열고 두 안을 번갈아 보세요.</p><div class="scroll"><table><thead><tr><th>둘째 칸에서 읽을 값</th><th>A안 · ＼</th><th>B안 · X</th></tr></thead><tbody><tr><td>오른쪽 아래로 향한 가새 ＼</td><td>인장 7.07 N</td><td>인장 2.80 N</td></tr><tr><td>새로 놓은 가새 ／</td><td>없음</td><td>압축 4.27 N</td></tr><tr><td>옆면 전체의 최대 압축력</td><td>10 N</td><td>10 N</td></tr></tbody></table></div><p>둘째 칸의 기존 가새는 덜 당겨졌고 새 가새는 눌렸어요. 그런데 옆면 전체에서 가장 크게 눌리는 힘은 그대로예요. ‘최대 압축력’은 주어진 하중에서 막대가 <b>얼마나 눌리는지</b>를 뜻합니다. 우리 다리가 얼마나 더 버틸지는 실제 시험에서 살펴보세요.</p></details><details><summary>주행과 숫자는 어떻게 계산할까요?</summary><p class="small">차의 무게를 한 점에 작용하는 힘으로 보고, 이동 중에는 가까운 두 윗절점에 거리에 따라 나눠 줍니다. 주행할 때는 그림과 바로 아래의 현재 압축력이 변해요. 표는 선택한 정지 위치의 값이에요. 차의 속도나 충격은 계산에 넣지 않았어요.</p><p class="small">　이 모형은 옆면 한 장을 계산합니다. 막대는 곧고 같은 재료·단면이며, 절점은 자유롭게 회전한다고 가정합니다. 왼쪽 받침은 위치를 고정하고 오른쪽은 좌우로 움직일 수 있습니다. 화살표는 한 윗절점에 주는 힘입니다. 계산값은 막대가 받는 축방향 힘이며, 접착 강도·좌굴·뒤틀림·파괴 하중은 실제 시험에서 관찰합니다.</p></details>
+<label class="formlab">A·B 비교와 우리 팀의 선택 근거<textarea id="why" data-note placeholder="예) 같은 위치에 10 N을 주고 둘째 칸만 바꿨다. 가새는 …개, 최대 압축은 … N에서 … N이 되었다. 그래서 …안을 골랐다."></textarea></label></section><section id="lesson3"><span class="tag">3차시 · 45분</span><h2>선택한 도면으로 첫 옆면 만들기</h2><p class="clock">가상 접합 7분 · 도면·재료 확인 8분 · 옆면 배치와 접합 25분 · 정리 5분</p>
+<p class="sectionLead">가상으로 잇는 연습을 한 다음, 아래 도면으로 실제 옆면 한 장을 만들어요. 가상 시편은 5차시에 다시 쓸 거예요.</p><div id="joinLab" class="woodlab panel"><span class="tag">가상 실습 · 목재 접합</span><h3>두 막대를 어떻게 이을까요?</h3><p>시험에 쓸 모형을 <b>시편</b>이라고 불러요. 먼저 <b>겹침 이음 → 중심 일치 → 절반에 바르기</b>로 해 보세요. 위치를 정하고, 접착제를 바르고, 집게로 고정하면 같은 조건의 시편 두 개가 준비돼요.</p>
+<div class="woodgrid"><div class="woodboard"><svg id="jointArt" viewBox="0 0 470 218" role="img" aria-label="고정 막대와 움직이는 막대의 접합 과정"></svg></div>
+<div class="woodcontrols"><label class="formlab">접합법<select id="jointType"><option value="lap">겹침 이음</option><option value="butt">맞댐 이음</option><option value="notch">홈맞춤 이음</option></select></label><p id="jointDesc" class="small"></p>
+<label class="formlab">막대 좌우 위치 <output id="offsetLabel"></output><input id="jointShift" type="range" min="-8" max="8" step="1" aria-label="목재 좌우 정렬"></label>
+<label class="formlab">표시한 접착 자리에 바를 범위<select id="glueCoverage"><option value="0.5">절반에 바르기</option><option value="1">전체에 고르게 바르기</option></select></label></div></div>
+<div class="toolbar"><button class="primary" id="joinNext"></button><button id="joinNew" hidden>조건 바꿔 새로 만들기</button><a id="gotoRig" class="btn" href="#loadLab">5차시 시험대로 →</a></div>
+<p id="joinStatus" class="saved" role="status"></p><p id="jointSource" class="small"></p></div>
+<div class="panel" id="makePlan"><h3>우리 팀 제작 도면</h3><div id="production"></div><div class="toolbar"><button id="printPattern" class="primary" disabled>옆면 본 1:1 인쇄</button><a href="#lab">설계판으로 돌아가기</a></div><p class="small">A4 가로 · 실제 크기 100%로 인쇄하세요. 인쇄물의 5 cm 눈금을 자로 확인한 뒤 사용하세요. 인쇄하기 어려우면 모눈종이에 가로 6 cm 네 칸, 세로 6 cm로 옮기세요.</p></div>
+<h3>준비물</h3><p>팀별 나무 아이스크림 막대, 모눈종이와 자, 연필, 접착용 보호 시트, 집게, 학교에서 정한 접착제와 공예 가위. 시험 때는 보안경, 같은 높이의 받침 두 개, 저울, 가벼운 하중판과 질량을 확인한 작은 추를 씁니다. 재료는 여유분을 준비하고 실제 사용한 양을 기록하세요.</p>
+<div class="grid2"><figure><svg class="sketch" viewBox="0 0 365 165" role="img" aria-label="도면의 절점 중심 위에 막대를 겹쳐 배치"><title>도면의 절점 중심 위에 막대를 겹쳐 배치</title><rect x="19" y="25" width="322" height="105" fill="#fffdf6" stroke="#96aa9e" stroke-dasharray="4 3"/><line x1="43" y1="107" x2="43" y2="50" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="43" y1="107" x2="43" y2="50" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="43" y1="107" x2="109" y2="107" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="43" y1="107" x2="109" y2="107" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="43" y1="50" x2="109" y2="50" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="43" y1="50" x2="109" y2="50" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="43" y1="107" x2="109" y2="50" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="43" y1="107" x2="109" y2="50" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="109" y1="107" x2="109" y2="50" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="109" y1="107" x2="109" y2="50" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="109" y1="107" x2="175" y2="107" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="109" y1="107" x2="175" y2="107" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="109" y1="50" x2="175" y2="50" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="109" y1="50" x2="175" y2="50" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="109" y1="50" x2="175" y2="107" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="109" y1="50" x2="175" y2="107" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="175" y1="107" x2="175" y2="50" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="175" y1="107" x2="175" y2="50" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="175" y1="107" x2="241" y2="107" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="175" y1="107" x2="241" y2="107" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="175" y1="50" x2="241" y2="50" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="175" y1="50" x2="241" y2="50" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="175" y1="50" x2="241" y2="107" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="175" y1="50" x2="241" y2="107" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="241" y1="107" x2="241" y2="50" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="241" y1="107" x2="241" y2="50" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="241" y1="107" x2="307" y2="107" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="241" y1="107" x2="307" y2="107" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="241" y1="50" x2="307" y2="50" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="241" y1="50" x2="307" y2="50" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="241" y1="107" x2="307" y2="50" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="241" y1="107" x2="307" y2="50" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="307" y1="107" x2="307" y2="50" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="307" y1="107" x2="307" y2="50" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><text x="41" y="150" fill="#245b50" font-size="13" font-weight="700">● 절점 중심을 맞추고 이곳에서 겹쳐 붙여요.</text><circle cx="43" cy="50" r="3.1" fill="#75543a"/><circle cx="43" cy="107" r="3.1" fill="#75543a"/><circle cx="109" cy="50" r="3.1" fill="#75543a"/><circle cx="109" cy="107" r="3.1" fill="#75543a"/><circle cx="175" cy="50" r="3.1" fill="#75543a"/><circle cx="175" cy="107" r="3.1" fill="#75543a"/><circle cx="241" cy="50" r="3.1" fill="#75543a"/><circle cx="241" cy="107" r="3.1" fill="#75543a"/><circle cx="307" cy="50" r="3.1" fill="#75543a"/><circle cx="307" cy="107" r="3.1" fill="#75543a"/></svg><figcaption>예시 배치입니다. 우리 팀은 위의 제작 도면에 나온 가새 방향을 따릅니다. 6 cm는 옆면 한 칸의 <b>절점 중심 간격</b>입니다.</figcaption></figure><figure><svg class="sketch" viewBox="0 0 365 165" role="img" aria-label="겹침 접합의 순서"><title>겹침 접합의 순서</title><line x1="25" y1="97" x2="101" y2="97" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="25" y1="97" x2="101" y2="97" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="98" y1="92" x2="150" y2="42" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="98" y1="92" x2="150" y2="42" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><circle cx="99" cy="96" r="3.1" fill="#75543a"/><text x="23" y="140" fill="#245b50" font-size="13" font-weight="700">① 끝을 포개기</text><line x1="210" y1="97" x2="282" y2="97" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="210" y1="97" x2="282" y2="97" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="281" y1="96" x2="329" y2="48" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="281" y1="96" x2="329" y2="48" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><circle cx="281" cy="96" r="3.1" fill="#75543a"/><line x1="279" y1="36" x2="279" y2="75" stroke="#be5738" stroke-width="3" stroke-linecap="round" /><path d="M 274 68 l 5 7 5 -7" fill="none" stroke="#be5738" stroke-width="3"/><text x="204" y="140" fill="#245b50" font-size="13" font-weight="700">② 굳을 때까지 고정</text></svg><figcaption>두 부재의 중심선이 절점에서 만나게 하세요. 글루건과 절단 도구는 선생님이 안내한 자리에서 사용하세요.</figcaption></figure></div>
+<ol><li><b>올려놓기</b>　도면에 보호 시트를 덮고 위·아래 가로재와 세로재부터 놓으세요. 6 cm 간격을 표시하고 실제 막대는 접합부에서 겹칠 길이를 남겨 대어 보세요. 대각선의 중심 간격은 약 8.5 cm입니다.</li><li><b>붙이기</b>　만나는 끝을 포개거나 직선 연결 부위에 짧은 덧댐 조각을 붙이세요. 접착제를 바르기 전 가새 방향과 접촉 면적을 확인하세요.</li><li><b>도면과 맞춰 보기</b>　가새를 도면 방향대로 붙이고 굳을 때까지 평평하게 고정하세요. X를 선택했다면 가운데를 접착하지 않고 네 끝을 절점에 연결하세요.</li></ol><p class="call"><b>다음 차시로 갈 때</b>　양 끝 절점 사이 24 cm, 위·아래 절점 사이 6 cm인지 확인하고 첫 옆면에 팀 이름을 표시하세요.</p></section>
+<section id="lesson4"><span class="tag">4차시 · 45분</span><h2>옆면 두 장을 세워 입체로 조립하기</h2><p class="clock">두 번째 옆면 제작 18분 · 폭 맞추기와 연결 17분 · 접합·수평 확인 7분 · 정리 3분</p>
+<div class="grid2"><figure><svg class="sketch" viewBox="0 0 365 165" role="img" aria-label="옆면 두 장을 가로재로 묶어 입체로 조립"><title>옆면 두 장을 가로재로 묶어 입체로 조립</title><line x1="82" y1="88" x2="82" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="82" y1="88" x2="82" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="82" y1="88" x2="136.75" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="82" y1="88" x2="136.75" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="82" y1="43" x2="136.75" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="82" y1="43" x2="136.75" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="82" y1="88" x2="136.75" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="82" y1="88" x2="136.75" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="136.75" y1="88" x2="136.75" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="136.75" y1="88" x2="136.75" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="136.75" y1="88" x2="191.5" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="136.75" y1="88" x2="191.5" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="136.75" y1="43" x2="191.5" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="136.75" y1="43" x2="191.5" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="136.75" y1="43" x2="191.5" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="136.75" y1="43" x2="191.5" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="191.5" y1="88" x2="191.5" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="191.5" y1="88" x2="191.5" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="191.5" y1="88" x2="246.25" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="191.5" y1="88" x2="246.25" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="191.5" y1="43" x2="246.25" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="191.5" y1="43" x2="246.25" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="191.5" y1="43" x2="246.25" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="191.5" y1="43" x2="246.25" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="246.25" y1="88" x2="246.25" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="246.25" y1="88" x2="246.25" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="246.25" y1="88" x2="301" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="246.25" y1="88" x2="301" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="246.25" y1="43" x2="301" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="246.25" y1="43" x2="301" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="246.25" y1="88" x2="301" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="246.25" y1="88" x2="301" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="301" y1="88" x2="301" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="301" y1="88" x2="301" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="36" y1="114" x2="36" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="36" y1="114" x2="36" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="36" y1="114" x2="90.75" y2="114" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="36" y1="114" x2="90.75" y2="114" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="36" y1="69" x2="90.75" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="36" y1="69" x2="90.75" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="36" y1="114" x2="90.75" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="36" y1="114" x2="90.75" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="90.75" y1="114" x2="90.75" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="90.75" y1="114" x2="90.75" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="90.75" y1="114" x2="145.5" y2="114" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="90.75" y1="114" x2="145.5" y2="114" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="90.75" y1="69" x2="145.5" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="90.75" y1="69" x2="145.5" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="90.75" y1="69" x2="145.5" y2="114" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="90.75" y1="69" x2="145.5" y2="114" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="145.5" y1="114" x2="145.5" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="145.5" y1="114" x2="145.5" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="145.5" y1="114" x2="200.25" y2="114" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="145.5" y1="114" x2="200.25" y2="114" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="145.5" y1="69" x2="200.25" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="145.5" y1="69" x2="200.25" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="145.5" y1="69" x2="200.25" y2="114" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="145.5" y1="69" x2="200.25" y2="114" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="200.25" y1="114" x2="200.25" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="200.25" y1="114" x2="200.25" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="200.25" y1="114" x2="255" y2="114" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="200.25" y1="114" x2="255" y2="114" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="200.25" y1="69" x2="255" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="200.25" y1="69" x2="255" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="200.25" y1="114" x2="255" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="200.25" y1="114" x2="255" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="255" y1="114" x2="255" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="255" y1="114" x2="255" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="36" y1="69" x2="82" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="36" y1="69" x2="82" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="36" y1="114" x2="82" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="36" y1="114" x2="82" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="90.75" y1="69" x2="136.75" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="90.75" y1="69" x2="136.75" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="145.5" y1="69" x2="191.5" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="145.5" y1="69" x2="191.5" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="145.5" y1="114" x2="191.5" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="145.5" y1="114" x2="191.5" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="200.25" y1="69" x2="246.25" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="200.25" y1="69" x2="246.25" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="255" y1="69" x2="301" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="255" y1="69" x2="301" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="255" y1="114" x2="301" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="255" y1="114" x2="301" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="36" y1="69" x2="136.75" y2="43" stroke="#be5738" stroke-width="4" stroke-linecap="round" /><line x1="246.25" y1="43" x2="255" y2="69" stroke="#be5738" stroke-width="4" stroke-linecap="round" /><text x="32" y="150" fill="#245b50" font-size="13" font-weight="700">폭 8 cm · 주황색은 위쪽 가새의 예</text></svg><figcaption>같은 옆면 두 장을 평행하게 세우고 가로재로 묶으세요. 위쪽의 주황색 선은 비틀림을 줄이는 가새 배치 예입니다.</figcaption></figure><div><ol><li>같은 본으로 두 번째 옆면을 만드세요. 두 장을 나란히 놓고 절점 위치가 맞는지 살펴보세요.</li><li>옆면 중심 사이 폭이 8 cm가 되게 임시 받침으로 세우고, 양 끝과 가운데부터 위·아래 가로재로 연결하세요. 선택한 하중 위치의 양쪽 윗절점도 가로재로 이으세요.</li><li>필요한 곳에 위·아래 가새를 넣으세요. 실물에서는 옆면 바깥 방향의 뒤틀림도 생깁니다. 모형을 평면에 올려 네 귀퉁이가 고르게 닿는지 보세요.</li></ol></div></div>
+<div class="tryBox"><h3>친구와 바꿔서 조립 검사하기</h3><div class="workchecks"><label><input type="checkbox" id="check0" data-note>옆면 두 장의 가새 방향이 같아요</label><label><input type="checkbox" id="check1" data-note>폭 8 cm를 맞췄어요</label><label><input type="checkbox" id="check2" data-note>네 모서리가 고르게 닿아요</label></div></div><p class="safety"><b>접착과 시험은 시간 간격을 두세요.</b> 선생님이 알려 준 접착제의 경화 시간이 지난 뒤 시험하세요. 뜨거운 접착면에 손을 대거나 굳기 전 시편에 하중을 올리면 안 됩니다.</p>
+<label class="formlab">제작 기록<textarea id="build" data-note placeholder="실제로 쓴 막대 수, 선택한 이음 방법, 도면과 다르게 만든 곳을 적으세요."></textarea></label></section>
+<section id="lesson5"><span class="tag">5차시 · 45분</span><h2>두 가상 시험을 비교하고 실물에서 관찰하기</h2><p class="clock">가상 전단·압축 시험 10분 · 실물 안전 확인과 예측 7분 · 단계별 실물 시험 20분 · 결과 정리 8분</p>
+<div id="loadLab" class="woodlab panel"><span class="tag">가상 실습 · 하중 시험</span><h3>같은 접합, 다른 시험</h3><p><b>① 전단</b>에서 한쪽만 고정했을 때를 보고, <b>② 압축</b>에서 위아래로 누를 때를 보세요. 두 시험 모두 <b>예측 고르기 → 하중 올리기 → 주황 원 찾기</b> 순서예요. 첫 변화가 나타난 단계가 높을수록 그 조건에서 더 큰 하중을 버틴 거예요.</p>
+<label class="formlab">시험대에 놓을 시편 쌍<select id="rigPair"></select></label><div class="toolbar" role="group" aria-label="시험 방법"><button id="rigShear" aria-pressed="true">① 전단 시험</button><button id="rigComp" aria-pressed="false">② 압축 시험</button></div><p id="rigHow"></p>
+<div class="woodboard"><svg id="rigArt" viewBox="0 0 620 245" role="img" aria-label="시험 지지대, 하중 방향과 시편 변형"></svg></div>
+<div class="legend"><span>점선 · 처음 모양</span><span>실선 · 변형을 확대해 표시</span><span>주황 원 · 첫 변화가 보인 곳</span></div>
+<label class="formlab">이 시험에서 처음 변할 곳은 어디일까요?<select id="rigPrediction"><option value="">예측 선택</option><option value="joint">접합부가 벌어지거나 밀린다</option><option value="buckle">눌린 막대가 옆으로 휜다</option></select></label>
+<div class="toolbar"><button id="rigAdd" class="primary">하중 1단계 추가</button><button id="rigPlay">첫 변화까지 재생</button><a class="btn" href="#joinLab">접합 작업대로 ↑</a></div><p id="rigStatus" class="saved" role="status"></p>
+<div class="missionCheck" id="repeatBox" hidden><h4>다음 도전 · 접착 범위 하나만 바꿔 보세요</h4><p>이번에 끝낸 옆면, 이음 방법, 막대 위치를 그대로 가져가요. 접착 범위만 바꾸고 다시 굳힌 뒤 두 시험을 해 보세요.</p><button id="repeatBond">접착 범위 바꿔 보기 →</button></div><h4>우리 팀 가상 시험 기록</h4><p id="rigInsight" class="answer" aria-live="polite"></p><div class="scroll"><table class="woodtable"><thead><tr><th>시편 쌍 · 도면</th><th>접합 조건</th><th>전단 시험</th><th>압축 시험</th></tr></thead><tbody id="rigRows"></tbody></table></div>
+<label class="formlab">두 시험을 비교한 관찰<textarea data-note id="virtualObservation" placeholder="같은 접합인데 전단에서는 …단계에 …가, 압축에서는 …단계에 …가 먼저 변했다."></textarea></label>
+<details><summary>가상 하중 ‘1단계’는 어떤 뜻인가요?</summary><p>각 단계에서 옆면에 주는 전체 힘을 같은 양씩 늘립니다. 전단 시험은 절반을 고정하고 돌출부에 힘을 주므로 휨도 함께 생깁니다. 압축 시험은 아래 절점들을 받친 상태에서 다섯 윗절점에 힘을 고르게 나눕니다. 막대의 축력은 2차시와 같은 평면 트러스 계산법으로 구합니다.</p><p>계산한 축력을 수업용 접합·목재 한계와 비교해 먼저 한계에 닿는 곳을 표시합니다. 이 모형에서는 넓게 맞닿고 고르게 접착한 자리가 더 큰 힘을 전달하며, 홈을 낸 막대와 긴 압축재는 더 쉽게 휜다고 가정합니다. 여러 부위가 동시에 한계에 닿으면 한 곳을 예로 보여 줍니다. 하중 단계와 화면에서 확대된 변형은 실제 목재의 파괴 질량이나 변형량으로 환산할 수 없습니다.</p></details></div>
+<h3>실물 시험 · 양 끝을 받친 다리</h3><p>이제 우리 팀이 만든 실제 다리를 양 끝에서 받치고 시험합니다. 가상 시험에서 관찰한 접합부나 막대에 표시를 해 두고, 받치는 방식이 달라지면 첫 변화 위치도 달라지는지 살펴보세요.</p>
+<div class="grid2"><figure><svg class="sketch" viewBox="0 0 365 165" role="img" aria-label="양 끝 받침과 윗절점에 가해지는 시험 하중"><title>양 끝 받침과 윗절점에 가해지는 시험 하중</title><path d="M24 118l16 8 59 -32 -15 -8z" fill="#638774"/><path d="M24 118v19l16 7v-18z" fill="#3e6150"/><path d="M243 118l16 8 59 -32 -15 -8z" fill="#638774"/><path d="M243 118v19l16 7v-18z" fill="#3e6150"/><line x1="82" y1="88" x2="82" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="82" y1="88" x2="82" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="82" y1="88" x2="136.75" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="82" y1="88" x2="136.75" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="82" y1="43" x2="136.75" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="82" y1="43" x2="136.75" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="82" y1="88" x2="136.75" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="82" y1="88" x2="136.75" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="136.75" y1="88" x2="136.75" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="136.75" y1="88" x2="136.75" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="136.75" y1="88" x2="191.5" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="136.75" y1="88" x2="191.5" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="136.75" y1="43" x2="191.5" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="136.75" y1="43" x2="191.5" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="136.75" y1="43" x2="191.5" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="136.75" y1="43" x2="191.5" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="191.5" y1="88" x2="191.5" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="191.5" y1="88" x2="191.5" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="191.5" y1="88" x2="246.25" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="191.5" y1="88" x2="246.25" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="191.5" y1="43" x2="246.25" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="191.5" y1="43" x2="246.25" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="191.5" y1="43" x2="246.25" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="191.5" y1="43" x2="246.25" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="246.25" y1="88" x2="246.25" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="246.25" y1="88" x2="246.25" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="246.25" y1="88" x2="301" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="246.25" y1="88" x2="301" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="246.25" y1="43" x2="301" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="246.25" y1="43" x2="301" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="246.25" y1="88" x2="301" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="246.25" y1="88" x2="301" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="301" y1="88" x2="301" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="301" y1="88" x2="301" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="36" y1="114" x2="36" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="36" y1="114" x2="36" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="36" y1="114" x2="90.75" y2="114" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="36" y1="114" x2="90.75" y2="114" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="36" y1="69" x2="90.75" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="36" y1="69" x2="90.75" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="36" y1="114" x2="90.75" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="36" y1="114" x2="90.75" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="90.75" y1="114" x2="90.75" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="90.75" y1="114" x2="90.75" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="90.75" y1="114" x2="145.5" y2="114" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="90.75" y1="114" x2="145.5" y2="114" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="90.75" y1="69" x2="145.5" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="90.75" y1="69" x2="145.5" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="90.75" y1="69" x2="145.5" y2="114" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="90.75" y1="69" x2="145.5" y2="114" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="145.5" y1="114" x2="145.5" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="145.5" y1="114" x2="145.5" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="145.5" y1="114" x2="200.25" y2="114" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="145.5" y1="114" x2="200.25" y2="114" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="145.5" y1="69" x2="200.25" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="145.5" y1="69" x2="200.25" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="145.5" y1="69" x2="200.25" y2="114" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="145.5" y1="69" x2="200.25" y2="114" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="200.25" y1="114" x2="200.25" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="200.25" y1="114" x2="200.25" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="200.25" y1="114" x2="255" y2="114" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="200.25" y1="114" x2="255" y2="114" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="200.25" y1="69" x2="255" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="200.25" y1="69" x2="255" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="200.25" y1="114" x2="255" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="200.25" y1="114" x2="255" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="255" y1="114" x2="255" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="255" y1="114" x2="255" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="36" y1="69" x2="82" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="36" y1="69" x2="82" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="36" y1="114" x2="82" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="36" y1="114" x2="82" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="90.75" y1="69" x2="136.75" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="90.75" y1="69" x2="136.75" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="145.5" y1="69" x2="191.5" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="145.5" y1="69" x2="191.5" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="145.5" y1="114" x2="191.5" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="145.5" y1="114" x2="191.5" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="200.25" y1="69" x2="246.25" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="200.25" y1="69" x2="246.25" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="255" y1="69" x2="301" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="255" y1="69" x2="301" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="255" y1="114" x2="301" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="255" y1="114" x2="301" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><path d="M137.5 56l45 -26 22 6 -45 26z" fill="#e5a248" stroke="#785739"/><rect x="158.5" y="17" width="26" height="19" rx="2" fill="#cc663d"/><line x1="210.5" y1="6" x2="210.5" y2="32" stroke="#be5738" stroke-width="3" stroke-linecap="round" /><path d="M 205.5 25 l 5 7 5 -7" fill="none" stroke="#be5738" stroke-width="3"/><text x="27" y="152" fill="#245b50" font-size="13" font-weight="700">받침은 양 끝 아래에, 추는 양쪽 옆면 사이에</text></svg><figcaption>그림은 가운데에 하중을 올린 예입니다. 우리 팀은 확정한 도면의 화살표 위치에 하중판을 놓으세요. 하중판은 양쪽 윗절점에 걸치고 무게중심은 폭의 가운데에 둡니다.</figcaption></figure><div><h3>시험 전 준비</h3><p id="testTarget" class="saved"></p><p>다리 양 끝의 <b>아래 절점</b>을 같은 높이의 받침 위에 놓으세요. 저울로 모형, 하중판, 추의 질량을 따로 재고, 정면 사진이나 스케치로 처음 모양을 남기세요.</p></div></div>
+<p class="safety"><b>시험 시작은 선생님 신호에 맞춰요.</b> 보안경을 쓰고 손과 발을 낙하 구역 밖에 두세요. 교사가 허용한 최대 질량과 증가 간격을 먼저 적으세요. 접합부가 벌어지거나 막대가 휘고 모형이 기울면 즉시 멈추고 선생님이 하중을 제거합니다. 상한에 도달해도 종료합니다.</p>
+<div class="grid3"><label class="formlab">모형 질량 (g)<input type="number" min="0" step="any" data-note id="mass"></label><label class="formlab">교사가 정한 최대 총질량 (g)<input type="number" min="0" step="any" data-note id="limit"></label><label class="formlab">한 번에 더하는 질량 (g)<input type="number" min="0" step="any" data-note id="increment"></label></div>
+<label class="formlab">실험 전 예측<textarea id="predict" data-note placeholder="먼저 변할 것 같은 칸·막대·접합부와 그 이유를 적으세요. 예측한 곳을 가리키며 팀원에게 설명하세요."></textarea></label>
+<h3>한 단계씩 올리고 기록하세요</h3><ol><li>추를 올리기 전 하중판만 놓은 단계부터 기록하세요. <b>총질량 = 하중판 + 지금까지 올린 추 전체</b>입니다.</li><li>하중판의 무게중심에 맞춰 추를 얹고 손을 뗀 뒤, 같은 관찰 시간 동안 옆면과 접합부를 보세요. 다음 단계의 총질량이 상한을 넘으면 추가하지 마세요.</li><li>각 행에 상태와 본 것을 적으세요. 마지막까지 정상적으로 지지한 단계와 처음 변화가 보인 단계를 구분하세요. 상한까지 변화가 없었다면 그 결과도 유효합니다.</li></ol>
+<div class="scroll"><table class="tests"><thead><tr><th>단계</th><th>총질량 (g)</th><th>상태</th><th>위치 · 관찰 내용</th></tr></thead><tbody id="tests"></tbody></table></div><button id="addRow">기록 행 추가</button><p id="testSummary" class="saved" aria-live="polite"></p>
+<p class="small">시뮬레이션의 N은 옆면 한 장에 준 힘이고, 실험의 g은 양쪽 옆면에 실린 하중판과 추의 총질량입니다. 두 숫자를 그대로 대조하지 마세요. 어느 부위에 큰 힘이 예상됐는지와 실제로 어느 부위가 먼저 변했는지를 비교하세요.</p></section>
+<section id="lesson6"><span class="tag">6차시 · 45분</span><h2>시뮬레이션과 실제 다리 비교하기</h2><p class="clock">기록 읽기 8분 · 증거 고르기 10분 · 개선 설계 12분 · 팀별 공유 12분 · 마무리 3분</p>
+<div id="shareEvidence" class="trail"></div><h3>게임에서 찾은 변화와 실제 다리를 연결해요</h3><p>“처음 게임에서는 ___했어요. 우리 다리에서는 ___을 바꿔 봤고, ___에서 변화를 봤어요.” 한 사람씩 이어 말해 보세요.</p><p>팀 발표는 2분입니다. 확정한 도면을 가리키고, 시험 기록 한 행을 읽은 다음, 다시 만든다면 바꿀 곳 한 군데를 짚어 보세요.</p><div class="grid3"><div class="card"><h4>① 설계 근거</h4>하중 위치와 힘을 붙여 말하세요. A안과 B안에서 비교한 값 한 쌍을 제시하세요.</div><div class="card"><h4>② 실험 증거</h4>몇 g에서 어느 절점이나 막대가 어떻게 달라졌나요? 변화가 없으면 시험한 범위를 말하세요.</div><div class="card"><h4>③ 다음 설계</h4>접합면, 가새, 위·아래 연결 중 하나를 바꾸고 다시 시험할 때 같게 둘 조건을 정하세요.</div></div>
+<label class="formlab">예측과 관찰을 잇는 한 문장<textarea id="conclusion" data-note placeholder="화면에서는 …에 … N의 압축이 예상됐다. 실제로 … g에서 …을 관찰했다. 두 결과가 비슷하거나 다른 이유는 …일 수 있다."></textarea></label>
+<label class="formlab">다음 다리의 개선안<textarea id="improve" data-note placeholder="다음에는 …을 바꾸고, 비교를 위해 …는 그대로 두겠다."></textarea></label>
+<div class="toolbar"><button id="printReport" class="primary">설계·시험 기록 인쇄 / PDF</button><a href="#lab" class="btn">두 설계 다시 보기</a></div><p class="small">인쇄 기록에는 수업 전 주행 결과, 현재 A·B 비교, 확정 당시 도면과 하중 조건, 팀이 작성한 관찰 내용이 함께 들어갑니다.</p></section>
+<footer class="foot"><details><summary>수업 자료와 계산 방법의 출처</summary><p>수업 전에는 <a href="https://omnibus.tools/bridge-builder" target="_blank" rel="noopener noreferrer">omnibus · Bridge Builder</a>의 1·3단계를 이용합니다. 게임과 이 파일은 따로 열리며 주행 기록은 직접 입력합니다.</p><p>교량 모형의 하중을 탐구하는 참고 활동은 아래 원문에서 읽을 수 있어요. 이 수업에서는 팀당 모형 한 개를 양 끝에서 받치고 첫 이상 또는 교사 지정 상한에서 시험을 마칩니다. 6차시 구성, 가상 설계판과 제작 도면은 한국어 수업용으로 제작했습니다. <a href="https://www.teachengineering.org/activities/cub_trusses_lesson01_activity1">Truss Destruction 원문</a></p><p>가상 설계판은 평면 트러스의 직접강성법으로 각 부재의 축력을 계산합니다. <a href="https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_%28Roylance%29/02%3A_Simple_Tensile_and_Shear_Structures/2.01%3A_Trusses">David Roylance, Mechanics of Materials · Trusses</a></p><small>참고 활동 저작권 표기 · Copyright 2013 by Regents of the University of Colorado. The source of this material is the Teach Engineering digital library collection at www.TeachEngineering.org. All rights reserved. 참고 자료의 이용 범위는 원문에서 확인할 수 있어요. <a href="https://www.teachengineering.org/policies/termsofuse">이용 조건</a></small></details></footer></main></div>
+<div id="pattern" aria-hidden="true"></div><div id="report" class="onlyprint" aria-hidden="true"></div><script>const $ = id => document.getElementById(id);
+const modes = ['none','up','down','cross'];
+const signs = {none:'없음',up:'／',down:'＼',cross:'X'};
+const positions = ['','왼쪽 6 cm','가운데 12 cm','오른쪽 18 cm'];
+const storageKey='techclass-m2-truss-design-v1:'+location.pathname;
+const blankRow=()=>({mass:'',status:'',note:''});
+const defaults=()=>({designs:{A:Array(4).fill('none'),B:Array(4).fill('none')},active:'A',where:2,force:10,chosen:null,notes:{},rows:[blankRow(),blankRow(),blankRow(),blankRow()]});
+const validDesign=a=>Array.isArray(a)&&a.length===4&&a.every(x=>modes.includes(x));
+const validLoad=(p,f)=>[1,2,3].includes(p)&&[5,10,20,30].includes(f);
+function readState(){
+ const s=defaults();
+ try{
+  const v=JSON.parse(localStorage.getItem(storageKey)||'null');
+  if(!v)return s;
+  for(const key of ['A','B'])if(validDesign(v.designs?.[key]))s.designs[key]=v.designs[key];
+  if(v.active==='B')s.active='B';
+  if(validLoad(v.where,v.force)){s.where=v.where;s.force=v.force;}
+  if(v.chosen&&['A','B'].includes(v.chosen.key)&&validDesign(v.chosen.bays)&&validLoad(v.chosen.where,v.chosen.force))s.chosen=v.chosen;
+  if(v.notes&&typeof v.notes==='object')s.notes=v.notes;
+  if(Array.isArray(v.rows)&&v.rows.length)s.rows=v.rows.map(row=>({mass:String(row?.mass??''),status:['hold','stop'].includes(row?.status)?row.status:'',note:String(row?.note??'')}));
+ }catch{}
+ return s;
+}
+const state=readState();
+function save(){
+ try{localStorage.setItem(storageKey,JSON.stringify(state));$('storeMsg').textContent='이 브라우저에 자동 저장됨';}
+ catch{$('storeMsg').textContent='이 브라우저에서 저장이 제한됩니다. 기록을 인쇄해 보관하세요.';}
+}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n.toFixed(2)).toLocaleString('ko-KR');
+function geometry(bays){
+ const points=Array.from({length:10},(_,i)=>[(i%5)*60,Math.floor(i/5)*60]);
+ const members=[];
+ const add=(a,b,name)=>members.push({a,b,name});
+ for(let i=0;i<4;i++){add(i,i+1,'아래 가로재 '+(i+1));add(i+5,i+6,'위 가로재 '+(i+1));}
+ for(let i=0;i<5;i++)add(i,i+5,'세로재 '+(i+1));
+ bays.forEach((type,i)=>{
+  if(type==='up'||type==='cross')add(i,i+6,'가새 '+(i+1)+' ／');
+  if(type==='down'||type==='cross')add(i+5,i+1,'가새 '+(i+1)+' ＼');
+ });
+ return {points,members};
+}
+// With common axial rigidity EA the member forces in this force-controlled model
+// are invariant to its common scale. Use EA=1; displacements are not reported.
+function solve(matrix,rhs){
+ const n=rhs.length;
+ const a=matrix.map((r,i)=>[...r,rhs[i]]);
+ for(let c=0;c<n;c++){
+  let pivot=c;
+  for(let r=c+1;r<n;r++)if(Math.abs(a[r][c])>Math.abs(a[pivot][c]))pivot=r;
+  if(Math.abs(a[pivot][c])<1e-11)return null;
+  [a[c],a[pivot]]=[a[pivot],a[c]];
+  for(let r=c+1;r<n;r++){
+   const ratio=a[r][c]/a[c][c];
+   for(let k=c;k<=n;k++)a[r][k]-=ratio*a[c][k];
+  }
+ }
+ const x=Array(n).fill(0);
+ for(let r=n-1;r>=0;r--){let value=a[r][n];for(let k=r+1;k<n;k++)value-=a[r][k]*x[k];x[r]=value/a[r][r];}
+ return x;
+}
+function analyze(bays,where,force,fixture="span"){
+ const {points,members}=geometry(bays);
+ const stiffness=Array.from({length:20},()=>Array(20).fill(0));
+ for(const m of members){
+  const [x,y]=points[m.a], [xx,yy]=points[m.b];
+  const dx=xx-x,dy=yy-y,L=Math.hypot(dx,dy);
+  m.L=L;m.axis=[-dx/L,-dy/L,dx/L,dy/L];m.dof=[2*m.a,2*m.a+1,2*m.b,2*m.b+1];
+  m.dof.forEach((a,i)=>m.dof.forEach((b,j)=>{stiffness[a][b]+=m.axis[i]*m.axis[j]/L;}));
+ }
+ // Both test fixtures use the same member stiffness and solver as the design board.
+ const fixed=fixture==='shear'?[0,1,2,3,4,5,10,11,12,13,14,15]:
+             fixture==='comp'?[0,1,3,5,7,9]:[0,1,9];
+ const free=Array.from({length:20},(_,i)=>i).filter(i=>!fixed.includes(i));
+ const nodalLoad=i=>{
+  if(i<11||i%2===0)return 0;
+  if(fixture==='comp')return -force/5;
+  const distance=Math.abs((i-11)/2-where);
+  return -force*Math.max(0,1-distance);
+ };
+ const u=solve(free.map(i=>free.map(j=>stiffness[i][j])),free.map(nodalLoad));
+ const result={members,points,stable:!!u,count:members.length-13,c:0,t:0};
+ if(!u)return result;
+ const full=Array(20).fill(0);free.forEach((k,i)=>full[k]=u[i]);result.displacements=full;
+ for(const m of members){
+  m.force=m.dof.reduce((s,k,i)=>s+m.axis[i]*full[k],0)/m.L;
+  if(Math.abs(m.force)<1e-7)m.force=0;
+  result.c=Math.max(result.c,-m.force);result.t=Math.max(result.t,m.force);
+ }
+ return result;
+}
+function svgView(result,where,force,moving=false){
+ const px=i=>92+result.points[i][0]*2.05,py=i=>164-result.points[i][1]*1.64;
+ let s='<title>네 칸 트러스의 옆면, 위쪽 하중과 양 끝 아래 받침</title>';
+ for(const m of result.members){
+  const color=!result.stable||!m.force?'#87948c':m.force>0?'#176696':'#aa4827';
+  s+='<line x1="'+px(m.a)+'" y1="'+py(m.a)+'" x2="'+px(m.b)+'" y2="'+py(m.b)+'" stroke="'+color+'" stroke-width="'+(!result.stable?5:3+4*Math.abs(m.force||0)/Math.max(1,result.c,result.t))+'" stroke-linecap="round"><title>'+m.name+(result.stable?' · '+fmt(Math.abs(m.force))+' N':'')+'</title></line>';
+ }
+ for(let i=0;i<10;i++)s+='<circle cx="'+px(i)+'" cy="'+py(i)+'" r="4.7" fill="#fff9e8" stroke="#264236" stroke-width="2"/>';
+ for(let i=0;i<4;i++)s+='<text x="'+(px(i)+62)+'" y="202" text-anchor="middle" fill="#304e40" font-size="15">'+(i+1)+'번 칸</text>';
+ for(const i of [0,4])s+='<path d="M'+px(i)+' 170 l-13 15 h26z" fill="#546f5c"/>';
+ s+='<path d="M77 189h30" stroke="#546f5c" stroke-width="3"/><circle cx="578" cy="190" r="3" fill="#546f5c"/><circle cx="590" cy="190" r="3" fill="#546f5c"/>';
+ if(moving)return s;
+ const x=px(where);s+='<path d="M'+x+' 21V54 m-7 -8 7 8 7 -8" stroke="#72481c" fill="none" stroke-width="4"/><text x="'+(x+12)+'" y="31" fill="#61431d" font-size="16" font-weight="bold">'+force+' N ↓</text>';
+ return s;
+}
+function render(){
+ stopCar();
+ const key=state.active, bays=state.designs[key];
+ const results={A:analyze(state.designs.A,state.where,state.force),B:analyze(state.designs.B,state.where,state.force)};
+ const r=results[key];
+ for(const k of ['A','B'])$('tab'+k).setAttribute('aria-pressed',String(k===key));
+ $('editTitle').textContent=key+'안의 가새 배치';
+ bays.forEach((v,i)=>$('bay'+i).value=v);
+ $('where').value=state.where;$('force').value=state.force;
+ setDesignArt(r);
+ const gaps=bays.flatMap((v,i)=>v==='none'?[i+1]:[]);
+ $('stability').textContent=r.stable?'네 칸이 모두 삼각형으로 나뉘었어요. 차를 보내 볼까요?':'불안정한 틀입니다. '+gaps.join('·')+'번 칸에 가새를 넣어 삼각형을 만들어 보세요.';
+ $('stability').classList.toggle('good',r.stable);
+ $('diagCount').textContent=r.count+'개';$('maxC').textContent=r.stable?fmt(r.c)+' N':'계산 대기';$('maxT').textContent=r.stable?fmt(r.t)+' N':'계산 대기';
+ $('memberlist').innerHTML=r.stable?'<table><thead><tr><th>막대</th><th>상태</th><th>힘 (N)</th></tr></thead><tbody>'+r.members.map(m=>'<tr><td>'+m.name+'</td><td>'+(m.force>0?'인장':m.force<0?'압축':'거의 0')+'</td><td>'+fmt(Math.abs(m.force))+'</td></tr>').join('')+'</tbody></table>':'네 칸을 보강하면 막대별 힘이 표시됩니다.';
+ $('compare').innerHTML=['A','B'].map(k=>{
+ const q=results[k];return '<tr><th>'+k+'안</th><td>'+state.designs[k].map(x=>signs[x]).join(' · ')+'</td><td>'+q.count+'개</td><td>'+(q.stable?fmt(q.c)+' N':'불안정')+'</td><td>'+(q.stable?fmt(q.t)+' N':'불안정')+'</td></tr>';}).join('');
+ $('choose').disabled=!r.stable;
+ updateForceQuestion(results);
+ const fixed=state.chosen;
+ $('printPattern').disabled=!fixed;
+ if(!fixed){
+  $('choiceText').textContent='제작안이 아직 없습니다. 안정한 설계를 만든 뒤 선택하세요.';
+  $('production').textContent='2차시 설계판에서 제작안을 선택하면 우리 팀의 옆면 도면이 여기에 나타나요.';
+  $('testTarget').textContent='2차시에서 제작안을 선택한 뒤, 그 도면의 하중 위치를 확인하세요.';
+ }else{
+  const chosen=analyze(fixed.bays,fixed.where,fixed.force);
+  const description=fixed.key+'안 · 가새 '+fixed.bays.map(x=>signs[x]).join('  ')+' · 하중 위치 '+positions[fixed.where]+' · 가상 하중 '+fixed.force+' N';
+  $('choiceText').textContent='확정된 제작안　'+description+' (변경하려면 다시 선택)';
+  $('production').innerHTML='<p><b>'+description+'</b></p><svg class="board" style="display:block;width:100%;max-height:190px" viewBox="0 0 680 229" role="img" aria-label="확정한 옆면 도면">'+svgView(chosen,fixed.where,fixed.force)+'</svg>';
+  $('testTarget').textContent='우리 팀 하중 위치　왼쪽 끝에서 '+fixed.where*6+' cm. 양쪽 옆면의 같은 윗절점 위에 하중판을 걸치세요.';
+ }
+}
+function updateSummary(){
+ const end=state.rows.findIndex(r=>r.status==='stop');
+ const included=end<0?state.rows:state.rows.slice(0,end+1);
+ const valid=included.filter(r=>r.mass.trim()!==''&&Number.isFinite(+r.mass)&&+r.mass>=0);
+ const held=valid.filter(r=>r.status==='hold').map(r=>+r.mass);
+ const first=valid.find(r=>r.status==='stop');
+ const maximum=held.length?Math.max(...held):null;
+ const limit=Number(state.notes.limit),own=Number(state.notes.mass);
+ const parts=[];
+ if(end>=0&&state.rows.slice(end+1).some(r=>r.status||r.mass))parts.push('중단 이후 행을 확인하세요. 첫 변화가 나타난 행까지 집계했어요.');
+ if(maximum!==null)parts.push('정상 지지한 최대 총질량 '+fmt(maximum)+' g');
+ if(maximum!==null&&own>0)parts.push('모형 질량의 '+fmt(maximum/own)+'배');
+ if(first)parts.push('처음 변화를 기록한 단계 '+fmt(+first.mass)+' g');
+ if(!first&&maximum!==null&&limit>0&&maximum===limit)parts.push('지정 상한까지 변화 없음');
+ if(limit>0&&valid.some(r=>+r.mass>limit))parts.push('상한을 넘는 기록이 있습니다. 값을 확인하고 하중 추가를 멈추세요.');
+ $('testSummary').textContent=parts.length?parts.join('　/　'):'시험 후 총질량과 상태를 입력하면 관찰 결과가 여기에 모입니다.';
+}
+function rowElement(row,i){
+ const tr=document.createElement('tr');
+ tr.innerHTML='<td>'+(i+1)+'</td><td><input type="number" min="0" step="any" aria-label="'+(i+1)+'단계 총질량" data-col="mass"></td><td><select aria-label="'+(i+1)+'단계 상태" data-col="status"><option value="">선택</option><option value="hold">정상 지지</option><option value="stop">첫 변화 · 중단</option></select></td><td><input aria-label="'+(i+1)+'단계 관찰" data-col="note" placeholder="예) 둘째 칸 위쪽 접합부"></td>';
+ for(const el of tr.querySelectorAll('[data-col]')){
+  el.value=row[el.dataset.col];el.addEventListener('input',()=>{row[el.dataset.col]=el.value;updateSummary();save();});
+ }
+ return tr;
+}
+function printPattern(){
+ const chosen=state.chosen;if(!chosen)return;
+ const {points,members}=geometry(chosen.bays);
+ // A 260 mm wide viewport has 260 user units. Coordinates are in real millimetres.
+ const x=i=>10+points[i][0],y=i=>73-points[i][1];
+ let lines='';
+ for(const m of members)lines+='<line x1="'+x(m.a)+'" y1="'+y(m.a)+'" x2="'+x(m.b)+'" y2="'+y(m.b)+'" stroke="#4a6153" stroke-width="0.7"/>';
+ for(let i=0;i<10;i++)lines+='<circle cx="'+x(i)+'" cy="'+y(i)+'" r="1.3" fill="white" stroke="#283b30" stroke-width=".5"/>';
+ const loadX=10+60*chosen.where;
+ lines+='<path d="M'+loadX+' 2v8 m-2 -3 2 3 2 -3" stroke="#6d4a23" stroke-width=".9" fill="none"/><path d="M10 81v3h50v-3" fill="none" stroke="black" stroke-width=".5"/><text x="64" y="85" font-size="4">확인 눈금 50 mm</text>';
+ $('pattern').innerHTML='<h1>트러스교 옆면 제작 본 · '+chosen.key+'안</h1><p>'+esc(state.notes.team)+'　|　절점 중심 길이 240 mm · 높이 60 mm · 하중 위치 '+positions[chosen.where]+'</p><svg viewBox="0 0 260 93" aria-label="실물 크기 옆면 도면">'+lines+'</svg><p>같은 본으로 옆면 두 장을 만드세요. 화살표는 하중을 주는 윗절점입니다. 인쇄 배율 100%에서 아래 눈금이 실제로 5 cm인지 확인하세요.</p>';
+ document.body.dataset.print='pattern';window.print();
+}
+function report(){
+ const note=(key)=>esc(state.notes[key]||'미기록');
+ const fixed=state.chosen;
+ const fixedResult=fixed?analyze(fixed.bays,fixed.where,fixed.force):null;
+ const labels={hold:'정상 지지',stop:'첫 변화 · 중단','':'미기록'};
+ const rows=state.rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r.mass||'—')+'</td><td>'+labels[r.status]+'</td><td>'+esc(r.note||'—')+'</td></tr>').join('');
+ $('report').innerHTML='<div class="page"><h1>우리 팀 트러스교 설계 기록</h1><p>'+note('team')+'</p><h2>처음 예측</h2><p>'+note('first')+'</p><h2>A·B 비교 · 현재 설계판</h2><p>'+positions[state.where]+' · '+state.force+' N</p><table><thead><tr><th>설계</th><th>가새 배치</th><th>가새 수</th><th>최대 압축</th><th>최대 인장</th></tr></thead><tbody>'+$('compare').innerHTML+'</tbody></table><h2>확정 당시 제작안</h2>'+(fixed?'<p>'+fixed.key+'안 · '+positions[fixed.where]+' · '+fixed.force+' N · 최대 압축 '+fmt(fixedResult.c)+' N · 최대 인장 '+fmt(fixedResult.t)+' N</p><svg viewBox="0 0 680 229">'+svgView(fixedResult,fixed.where,fixed.force)+'</svg>':'<p>미선택</p>')+'<h2>선택 근거</h2><p>'+note('why')+'</p><h2>제작 기록</h2><p>'+note('build')+'</p></div><div class="page"><h1>우리 팀 트러스교 실험 기록</h1><p>'+note('team')+'</p><p>모형 '+note('mass')+' g · 시험 상한 '+note('limit')+' g · 증가 간격 '+note('increment')+' g</p><h2>실험 전 예측</h2><p>'+note('predict')+'</p><table><thead><tr><th>단계</th><th>총질량 (g)</th><th>상태</th><th>위치·관찰</th></tr></thead><tbody>'+rows+'</tbody></table><p>'+esc($('testSummary').textContent)+'</p><h2>예측과 실제</h2><p>'+note('conclusion')+'</p><h2>개선안</h2><p>'+note('improve')+'</p></div>'+woodReport();
+ printCleanReport();
+}
+function initialize(){
+ for(let i=0;i<4;i++){
+  const label=document.createElement('label');label.className='formlab';label.textContent=(i+1)+'번 칸';
+  const select=document.createElement('select');select.id='bay'+i;
+  const labels=['가새 없음','오른쪽 위 ／','오른쪽 아래 ＼','교차 X'];
+  for(let j=0;j<modes.length;j++)select.add(new Option(labels[j],modes[j]));
+  select.addEventListener('change',()=>{rememberDesign();state.designs[state.active][i]=select.value;render();save();});
+  label.append(select);$('bays').append(label);
+ }
+ for(const k of ['A','B'])$('tab'+k).onclick=()=>{state.active=k;render();save();};
+ $('example').onclick=()=>{rememberDesign();state.designs[state.active]=['up','down','up','down'];render();save();};
+ $('copy').onclick=()=>{rememberDesign();state.designs.B=[...state.designs.A];state.active='B';render();save();};
+ for(const id of ['where','force'])$(id).onchange=()=>{state[id]=Number($(id).value);render();save();};
+ $('choose').onclick=()=>{
+  const key=state.active,bays=[...state.designs[key]];
+  if(!analyze(bays,state.where,state.force).stable)return;
+  state.chosen={key,bays,where:state.where,force:state.force};render();save();
+ };
+ document.querySelectorAll('[data-note]').forEach(el=>{
+  if(el.type==='checkbox')el.checked=state.notes[el.id]===true;
+  else el.value=state.notes[el.id]??'';
+  el.addEventListener('input',()=>{state.notes[el.id]=el.type==='checkbox'?el.checked:el.value;updateSummary();save();});
+ });
+ state.rows.forEach((row,i)=>$('tests').append(rowElement(row,i)));
+ $('addRow').onclick=()=>{const row=blankRow();state.rows.push(row);const tr=rowElement(row,state.rows.length-1);$('tests').append(tr);tr.querySelector('input').focus();save();};
+ $('printPattern').onclick=printPattern;
+ $('printReport').onclick=()=>{delete document.body.dataset.print;report();window.print();};
+ window.addEventListener('beforeprint',()=>{if(document.body.dataset.print!=='pattern')report();});
+ window.addEventListener('afterprint',()=>{delete document.body.dataset.print;});
+ render();updateSummary();save();
+}
+const jointNames={lap:'겹침',butt:'맞댐',notch:'홈맞춤'};
+const jointDescriptions={lap:'두 막대의 넓은 면을 포갭니다. 포개지는 접착 자리를 확인하세요.',butt:'위 막대의 끝면을 아래 막대의 옆면에 댑니다. 접착할 수 있는 끝면이 좁아요.',notch:'아래 막대의 홈에 위 막대 끝을 맞춥니다. 맞물리는 면과 홈 옆에 남은 나무 두께를 보세요.'};
+const eventNames={joint:'접합부 미끄러짐·벌어짐',buckle:'압축재 휨',wood:'인장재 파단'};
+const sampleBays=['up','down','up','down'];
+const benchKey=storageKey+'/wood-fixtures-v1';
+const freshDraft=()=>({type:'lap',shift:4,coverage:.5,stage:0});
+const validSetup=v=>v&&Object.hasOwn(jointNames,v.type)&&Number.isInteger(v.shift)&&Math.abs(v.shift)<=8&&[0.5,1].includes(v.coverage);
+const validTrial=v=>v&&Number.isInteger(v.level)&&v.level>=0&&v.level<=100&&['','joint','buckle','wood'].includes(v.guess);
+function readBench(){
+ let fallback={draft:freshDraft(),mode:'shear',pairs:[],view:-1};
+ try{
+  const v=JSON.parse(localStorage.getItem(benchKey));
+  if(!v||!validSetup(v.draft)||![0,1,2,3].includes(v.draft.stage)||!Array.isArray(v.pairs))return fallback;
+  if(!v.pairs.every(p=>validSetup(p)&&validDesign(p.bays)&&p.bays.every(b=>b!=='none')&&validTrial(p.shear)&&validTrial(p.comp)&&['예제','A안','B안'].includes(p.source)))return fallback;
+  if(v.draft.stage===3&&!v.pairs.length)return fallback;
+  return {draft:v.draft,mode:v.mode==='comp'?'comp':'shear',pairs:v.pairs,view:Number.isInteger(v.view)&&v.view>=-1&&v.view<v.pairs.length?v.view:(v.draft.stage===3?v.pairs.length-1:-1)};
+ }catch{return fallback;}
+}
+const bench=readBench();let playback=null;
+const currentPair=()=>bench.draft.stage===3?bench.pairs[bench.pairs.length-1]:null;
+function storeBench(){
+ try{localStorage.setItem(benchKey,JSON.stringify(bench));}
+ catch{$('storeMsg').textContent='가상 실습 저장이 제한됩니다. 기록을 인쇄해 보관하세요.';}
+}
+function stopPlayback(){if(playback!==null)clearInterval(playback);playback=null;}
+function jointLabel(p){return jointNames[p.type]+' · 중심 차이 '+Math.abs(p.shift)+'칸 · 접착 '+(p.coverage===1?'전체':'절반');}
+const viewedPair=()=>bench.pairs[bench.view]||null;
+const analysisCache=new WeakMap();
+function benchAnalysis(pair,mode){
+ let cached=analysisCache.get(pair);
+ if(!cached){cached={};analysisCache.set(pair,cached);}
+ if(cached[mode])return cached[mode];
+ const model=analyze(pair.bays,3,1,mode);
+ const alignment=1-Math.abs(pair.shift)/16;
+ const bond={lap:5.2,butt:2.4,notch:4.0}[pair.type]*alignment*pair.coverage;
+ const bearing={lap:0,butt:1.2,notch:1.6}[pair.type]*alignment;
+ let first=null;
+ for(const m of model.members){
+  if(!m.force)continue;
+  const compressed=m.force<0;
+  const jointLimit=bond+(compressed?bearing:0);
+  const woodLimit=compressed?3.4*(60/m.L)**2*(pair.type==='notch'?0.75:1):7.0*(pair.type==='notch'?0.72:1);
+  const kind=jointLimit<=woodLimit?'joint':compressed?'buckle':'wood';
+  const at=Math.min(jointLimit,woodLimit)/Math.abs(m.force);
+  if(!first||at<first.at-1e-8)first={member:m,at,kind};
+ }
+ const answer={model,first,stop:Math.max(1,Math.ceil(first.at-1e-8))};cached[mode]=answer;return answer;
+}
+function obs(pair,mode){
+ const trial=pair[mode],a=benchAnalysis(pair,mode);
+ if(!trial.level)return '시험 전';
+ if(trial.level<a.stop)return trial.level+'단계까지 관찰 중';
+ return a.stop+'단계 · '+a.first.member.name+' · '+eventNames[a.first.kind];
+}
+function woodReport(){
+ if(!bench.pairs.length&&!state.notes.virtualObservation)return '';
+ return '<div class="page"><h1>가상 목재 접합·하중 시험 기록</h1><p>'+esc(state.notes.team||'')+'</p><table><thead><tr><th>시편·옆면</th><th>접합 조건</th><th>전단</th><th>압축</th></tr></thead><tbody>'+historyRows()+'</tbody></table><h2>두 시험 비교</h2><p>'+esc(state.notes.virtualObservation||'미기록')+'</p><p>하중 단계는 수업용 가상 단위입니다.</p></div>';
+}
+function historyRows(){
+ if(!bench.pairs.length)return '<tr><td colspan="4">접합을 완성하면 시편과 두 시험의 기록이 여기에 나타나요.</td></tr>';
+ return bench.pairs.map((p,i)=>'<tr><th>'+ (i+1)+'번 · '+p.source+'<br><small>'+p.bays.map(b=>signs[b]).join(' ')+'</small></th><td>'+jointLabel(p)+'</td>'+['shear','comp'].map(m=>'<td>'+obs(p,m)+(p[m].guess?'<br><small>예측 · '+eventNames[p[m].guess]+'</small>':'')+'</td>').join('')+'</tr>').join('');
+}
+function label(x,y,value,size=15,color='#2b493b',anchor='start'){return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="'+size+'" fill="'+color+'" font-weight="600">'+value+'</text>';}
+function seg(x,y,X,Y,color,width,dash=''){return '<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>';}
+function rect(x,y,w,h,color,stroke='none',rx=3){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+color+'" stroke="'+stroke+'"/>';}
+function arrow(x,y,end){return seg(x,y,x,end,'#ab492a',3)+seg(x-5,end-7,x,end,'#ab492a',3)+seg(x+5,end-7,x,end,'#ab492a',3);}
+function jointPicture(d){
+ const center=224,slot=40,x=center-slot/2+d.shift*2.5;
+ const surface=d.type==='butt'?128:d.type==='notch'?144:151;
+ const end=surface-(d.stage===0?18:0);
+ let art='<title>'+jointNames[d.type]+' 목재의 위치와 접착 상태</title>';
+ art+=label(16,23,['막대 위치 맞추기','접착 자리 확인','접착제 바름','고정·굳힘 완료'][d.stage]);
+ art+=rect(40,128,388,44,'#d8ac6d','#845c35');
+ for(const y of [151,162])art+=seg(52,y,414,y-3,'#ba905c',1.5);
+ if(d.type==='notch')art+='<path d="M204 127v17h40v-17" fill="#f1f1e4" stroke="#805c3a" stroke-width="2"/>';
+ const targetY=d.type==='butt'?124:128, targetH=d.type==='butt'?7:surface-targetY;
+ art+=rect(center-slot/2,targetY,slot,Math.max(targetH,4),'#c8e6d7');
+ art+='<rect x="204" y="'+targetY+'" width="40" height="'+Math.max(targetH,5)+'" fill="none" stroke="#2a7555" stroke-width="2" stroke-dasharray="4 2"/>';
+ art+=rect(x,end-76,slot,76,d.stage===3?'#e7bb7d':'#edc993','#775734');
+ art+=seg(x+11,end-69,x+10,end-5,'#c49b64',1.5);
+ if(d.stage>=2){
+  const left=Math.max(x,204),right=Math.min(x+slot,244);
+  art+=rect(left,surface-5,(right-left)*d.coverage,6,'#367f68');
+ }
+ if(d.stage===3)art+='<path d="M'+(x-8)+' 102h55v8h-8v-3h-39v70h12v7h-20z" fill="#547269"/>';
+ art+=seg(center,34,center,70,'#587361',1.5,'4 4')+label(266,55,'점선 중심에 맞추기',14);
+ art+=label(17,202,'연두색 · 접착 자리',14)+label(255,202,'진한 초록 · 도포한 부분',14);
+ $('jointArt').innerHTML=art;
+}
+function rigPicture(a,mode,level){
+ const m=a.model,failed=level>=a.stop,ratio=Math.min(level/a.first.at,1);
+ const max=Math.max(...m.displacements.map(Math.abs),1e-8);
+ const x0=i=>86+m.points[i][0]*1.78,y0=i=>141-m.points[i][1]*1.18;
+ const X=i=>x0(i)+ratio*13*m.displacements[2*i]/max,Y=i=>y0(i)-ratio*13*m.displacements[2*i+1]/max;
+ let s='<title>'+ (mode==='shear'?'한쪽 고정 전단 시험':'위아래 압축 시험')+' · 하중 '+level+'단계</title>';
+ const nY=mode==='shear'?Y(8):Y(7);
+ if(mode==='shear'){
+  s+=rect(65,145,235,17,'#8ca393')+rect(77,161,12,45,'#a4b8a6')+rect(269,161,12,45,'#a4b8a6');
+  s+=rect(70,57,230,8,'#859d8d')+label(75, 40,'왼쪽 절반 고정',15);
+  const bx=X(8);s+=seg(bx,nY,bx,176,'#86643d',2)+arrow(bx+13,151,173);
+  s+='<path d="M'+(bx-21)+' 177h42l-6 29h-30z" fill="#cd944f" stroke="#8c6536"/>';
+  if(level)s+=rect(bx-14,196-Math.min(level,7),28,Math.min(level,7)+3,'#806d55');
+  s+=label(325,230,'돌출 구간 중간에 양동이 하중',14);
+ }else{
+  s+=rect(64,145,471,15,'#819889')+rect(83,159,28,32,'#a0b4a5')+rect(484,159,28,32,'#a0b4a5');
+  s+=rect(69,nY-13,462,10,'#82988a');
+  for(let i=5;i<10;i++)s+=arrow(X(i),25,Y(i)-16);
+  s+=label(153,211,'아래 판은 받치고 위 판은 고르게 누름',15);
+ }
+ for(const b of m.members)s+=seg(x0(b.a),y0(b.a),x0(b.b),y0(b.b),'#7f887f',1.5,'5 3');
+ const fm=a.first.member;
+ for(const b of m.members){
+  const first=failed&&b===fm, x=X(b.a),y=Y(b.a),xx=X(b.b),yy=Y(b.b);
+  const color=first?'#aa452b':'#896439';
+  if(first&&a.first.kind==='buckle')s+='<path d="M'+x+' '+y+' Q'+((x+xx)/2+15)+' '+((y+yy)/2+7)+' '+xx+' '+yy+'" fill="none" stroke="'+color+'" stroke-width="6"/>';
+  else if(first&&a.first.kind==='wood'){
+   s+=seg(x,y,x+(xx-x)*.46,y+(yy-y)*.46,color,6)+seg(x+(xx-x)*.54,y+(yy-y)*.54,xx,yy,color,6);
+  }else s+=seg(x,y,first&&a.first.kind==='joint'?xx+(x-xx)*.09:xx,first&&a.first.kind==='joint'?yy+(y-yy)*.09:yy,color,6);
+ }
+ for(let i=0;i<10;i++)s+='<circle cx="'+X(i)+'" cy="'+Y(i)+'" r="3.8" stroke="#805c36" fill="#fff5df"/>';
+ if(failed){
+  let sx=a.first.kind==='joint'?X(fm.b):(X(fm.a)+X(fm.b))/2,sy=a.first.kind==='joint'?Y(fm.b):(Y(fm.a)+Y(fm.b))/2;
+  s+='<circle cx="'+sx+'" cy="'+sy+'" r="13" fill="none" stroke="#b74727" stroke-width="3"/>';
+ }
+ $('rigArt').innerHTML=s;
+}
+
+function renderJoint(){
+ const d=bench.draft;
+ $('jointType').value=d.type;$('jointShift').value=d.shift;$('glueCoverage').value=d.coverage;
+ $('jointType').disabled=d.stage!==0;$('jointShift').disabled=d.stage!==0;$('glueCoverage').disabled=d.stage>=2;
+ $('jointDesc').textContent=jointDescriptions[d.type];
+ $('offsetLabel').textContent=d.shift===0?'중심 일치':(d.shift<0?'왼쪽 ':'오른쪽 ')+Math.abs(d.shift)+'칸';
+ const fits=d.type!=='notch'||d.shift===0;
+ $('joinNext').textContent=['① 이 위치에 놓기','② 접착제 바르기','③ 집게로 고정하고 굳히기','접합 완료'][d.stage];
+ $('joinNext').disabled=d.stage===3||(!fits&&d.stage===0);
+ $('joinNew').hidden=d.stage!==3;
+ $('joinStatus').textContent=d.stage===0?(fits?'슬라이더로 막대의 중심을 옮긴 뒤, 사용할 위치를 정하세요.':'홈의 폭과 막대의 폭이 같아요. 중심을 일치시켜야 홈에 들어갑니다.'):d.stage===1?'두 막대가 닿았습니다. 접착 범위를 골라 바르세요.':d.stage===2?'접착제가 묻었습니다. 집게로 고정하고 굳힘을 완료하세요.':'시편 쌍 '+bench.pairs.length+'번 완성. 아래 도면을 보고 옆면을 만드세요. 5차시에는 두 시편을 따로 시험해요.';
+ const pair=currentPair()||bench.pairs[d.prior];
+ const source=pair?pair.source:state.chosen?.key?state.chosen.key+'안':'예제';
+ if(d.stage===1&&pair)$('joinStatus').textContent='앞 시편의 모양과 위치를 불러왔어요. 바뀐 접착 범위를 확인하고 접착제를 바르세요.';
+ $('jointSource').textContent='시편 옆면 · '+source+'　'+(pair?pair.bays:state.chosen?.bays||sampleBays).map(v=>signs[v]).join('  ')+(source==='예제'?'　(2차시 제작안을 선택하면 다음 시편에 그 도면을 사용합니다.)':'');
+ jointPicture(d);
+}
+function renderRig(){
+ const picker=$('rigPair');
+ if(picker.options.length!==bench.pairs.length+1){
+  picker.replaceChildren(new Option('시편 선택','-1'));
+  bench.pairs.forEach((p,i)=>picker.add(new Option((i+1)+'번 · '+p.source+' · '+jointLabel(p),String(i))));
+ }
+ picker.value=bench.view;picker.disabled=bench.pairs.length===0;
+ const mode=bench.mode,pair=viewedPair(),used=pair||{...bench.draft,bays:state.chosen?.bays||sampleBays};
+ const a=benchAnalysis(used,mode),trial=pair?.[mode],level=trial?.level||0,done=level>=a.stop;
+ $('rigShear').setAttribute('aria-pressed',String(mode==='shear'));
+ $('rigComp').setAttribute('aria-pressed',String(mode==='comp'));
+ $('rigHow').textContent=mode==='shear'?'전단용 시편 · 왼쪽 절반을 책상에 고정하고, 튀어나온 절반의 중간에 양동이를 겁니다. 고정한 구간의 끝을 눈여겨보세요.':'압축용 시편 · 아래 판이 옆면 전체를 받치고 위 판이 다섯 윗절점을 누릅니다. 세로 막대와 접합부를 살펴보세요.';
+ const oldGuess=$('rigPrediction').querySelector('option[value=wood]');
+ if(oldGuess)oldGuess.remove();
+ if(trial?.guess==='wood')$('rigPrediction').add(new Option('당겨진 막대가 끊어진다 · 이전 기록','wood'));
+ $('rigPrediction').value=trial?.guess||'';$('rigPrediction').disabled=!pair||level>0;
+ $('rigAdd').disabled=!pair||!trial.guess||done||playback!==null;
+ $('rigPlay').disabled=!pair||!trial.guess||done;
+ $('rigPlay').textContent=playback===null?'첫 변화까지 재생':'재생 잠시 멈춤';
+ $('rigStatus').textContent=!pair?(bench.pairs.length?'새 접합을 완성하거나 위 목록에서 이전 시편 쌍을 선택하세요.':'시험대 미리보기입니다. 3차시 접합 작업대에서 시편을 먼저 완성하세요.'):
+ '시편 '+(bench.view+1)+'번 · '+level+'단계　'+(done?'시험 종료. '+a.first.member.name+'에서 '+eventNames[a.first.kind]+' 현상이 나타났어요. '+(trial.guess===a.first.kind?'첫 변화 유형이 예측과 같아요.':'예측한 유형과 관찰된 첫 변화를 비교하세요.'):
+ !trial.guess?'먼저 한 가지 변화를 예측하세요.':level===0?'준비됐습니다. 하중을 올려 보세요.':'아직 첫 변화 기준에 닿지 않았어요. 변형이 커지는 위치를 보세요.');
+ $('rigRows').innerHTML=historyRows();rigPicture(a,mode,level);comparePairs();
+}
+function advanceBench(){
+ const pair=viewedPair();if(!pair)return;
+ const mode=bench.mode,test=pair[mode],a=benchAnalysis(pair,mode);
+ if(!test.guess||test.level>=a.stop)return;
+ test.level++;if(test.level>=a.stop)stopPlayback();
+ storeBench();renderRig();
+}
+function initializeBench(){
+ for(const [id,key] of [['jointType','type'],['jointShift','shift'],['glueCoverage','coverage']]){
+  $(id).addEventListener('input',()=>{bench.draft[key]=key==='type'?$(id).value:Number($(id).value);storeBench();renderJoint();if(!currentPair())renderRig();});
+ }
+ $('joinNext').onclick=()=>{
+  const d=bench.draft;if(d.stage>=3||(d.stage===0&&d.type==='notch'&&d.shift!==0))return;
+  d.stage++;
+  if(d.stage===3){
+   const chosen=state.chosen;
+   const prior=bench.pairs[d.prior];
+   const source=prior?.source||(chosen?chosen.key+'안':'예제');
+   stopPlayback();bench.pairs.push({type:d.type,shift:d.shift,coverage:d.coverage,bays:[...(prior?.bays||chosen?.bays||sampleBays)],source,shear:{level:0,guess:''},comp:{level:0,guess:''}});
+   bench.mode='shear';bench.view=bench.pairs.length-1;
+  }
+  storeBench();renderJoint();renderRig();
+ };
+ $('joinNew').onclick=()=>{stopPlayback();bench.draft={...bench.draft,stage:0,prior:undefined};bench.view=-1;storeBench();renderJoint();renderRig();};
+ for(const [id,mode] of [['rigShear','shear'],['rigComp','comp']]){
+  $(id).onclick=()=>{stopPlayback();bench.mode=mode;storeBench();renderRig();};
+ }
+ $('rigPair').onchange=()=>{stopPlayback();bench.view=Number($('rigPair').value);storeBench();renderRig();};
+ $('rigPrediction').onchange=()=>{const pair=viewedPair();if(pair&&!pair[bench.mode].level)pair[bench.mode].guess=$('rigPrediction').value;storeBench();renderRig();};
+ $('rigAdd').onclick=advanceBench;
+ $('rigPlay').onclick=()=>{
+  if(playback!==null){stopPlayback();renderRig();return;}
+  $('rigArt').scrollIntoView({block:'center',behavior:'instant'});playback=setInterval(advanceBench,650);advanceBench();
+ };
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&playback!==null){stopPlayback();renderRig();}});
+ $('choose').addEventListener('click',()=>{renderJoint();renderRig();});
+ renderJoint();renderRig();
+}
+
+
+const stepIds=['before','lesson1','lab','lesson3','lesson4','lesson5','lesson6'];
+const stepTitles=['수업 전 게임','구조 관찰','가상 설계','목재 접합','입체 조립','하중 시험','발표'];
+function showSection(){
+ const target=document.getElementById(location.hash.slice(1));
+ const current=target?.closest('main>section')||$('before');
+ for(const section of document.querySelectorAll('main>section'))section.hidden=section!==current;
+ for(const a of document.querySelectorAll('.chapters a')){
+  if(a.hash==='#'+current.id)a.setAttribute('aria-current','page');
+  else a.removeAttribute('aria-current');
+ }
+ if(current.id!=='lesson5'){stopPlayback();renderRig();}
+ if(current.id!=='lab')stopCar();
+ recallNotes();
+ if(target&&current!==target)target.scrollIntoView({behavior:'instant',block:'start'});
+ else window.scrollTo({top:0,behavior:'instant'});
+}
+function initNavigation(){
+ stepIds.forEach((id,i)=>{
+  const nav=document.createElement('div');nav.className='nextStep';
+  const previous=i?'<a href="#'+stepIds[i-1]+'">← '+stepTitles[i-1]+'</a>':'<a href="#plan">45분 × 6차시 한눈에 보기</a>';
+  const next=i<6?'<a class="btn primary" href="#'+stepIds[i+1]+'">'+(i+1)+'차시 '+stepTitles[i+1]+' →</a>':'<a href="#before">첫 미션으로 돌아가기 ↑</a>';
+  nav.innerHTML=previous+next;$(id).append(nav);
+ });
+ window.addEventListener('hashchange',showSection);
+ showSection();
+}
+function recallNotes(){
+ const n=state.notes;
+ const ready=n.run0&&n.run1&&String(n.gameNote||'').trim();
+ $('gameFeedback').textContent=ready?'두 번의 기록이 모였어요. 1차시에서 대각선이 틀의 움직임을 어떻게 바꾸는지 확인하세요.':n.run0&&n.run1?'두 결과가 같아도 괜찮아요. 바꾼 위치와 움직임을 한 줄로 적어 보세요.':'게임에서 본 결과를 골라 두세요. 수업 마지막에 다시 꺼내 볼 거예요.';
+ $('gameRecall').textContent=warmText();
+ $('shareEvidence').textContent=[warmText(),n.why?.trim()?'설계를 고른 이유　'+n.why:'',n.virtualObservation?.trim()?'가상 시험에서 본 것　'+n.virtualObservation:'',state.rows.some(r=>r.status)?$('testSummary').textContent:''].filter(Boolean).join('\n');
+}
+function warmText(){
+ const n=state.notes;
+ return [n.run0?'도로만 놓은 주행　'+n.run0:'',n.run1?'나무로 보강한 주행　'+n.run1:'',n.gameNote?.trim()?'내가 발견한 점　'+n.gameNote:''].filter(Boolean).join('\n');
+}
+function warmReport(){
+ const warm=warmText();
+ return warm?'<h2>수업 전 · 두 번의 주행</h2><p>'+esc(warm)+'</p>':'';
+}
+function frameExperiment(){
+ const pushed=Number($('pushFrame').value);
+ const braced=$('braceFrame').getAttribute('aria-pressed')==='true';
+ const offset=pushed*1.25;
+ let art='';
+ for(const [i,x] of [83,400].entries()){
+  const shift=i&&braced?0:offset,y=166-Math.sqrt(116*116-shift*shift);
+  const corners=[[x,166],[x+116,166],[x+116+shift,y],[x+shift,y]];
+  art+='<rect x="'+x+'" y="50" width="116" height="116" fill="none" stroke="#90a99b" stroke-width="1.6" stroke-dasharray="5 3"/>';
+  corners.forEach(([a,b],j)=>{
+   const [c,d]=corners[(j+1)%4];art+=seg(a,b,c,d,'#784c2f',11)+seg(a,b,c,d,'#dcaa6d',8);
+  });
+  if(i&&braced)art+=seg(x,166,x+116,50,'#be572d',8);
+  for(const [a,b] of corners)art+='<circle cx="'+a+'" cy="'+b+'" r="5" fill="#fff4d2" stroke="#5a4733" stroke-width="2"/>';
+  if(pushed){
+   const origin=x+58+shift,dir=Math.sign(pushed),end=origin+dir*41;
+   art+=seg(origin,y-20,end,y-20,'#22665a',3)+seg(end,y-20,end-dir*8,y-26,'#22665a',3)+seg(end,y-20,end-dir*8,y-14,'#22665a',3);
+  }
+  art+=label(x+58,201,i?(braced?'가새가 있는 틀':'비교할 틀'):'처음 네모 틀',17,'#234b3a','middle');
+ }
+ $('hinges').innerHTML=art;
+ $('braceFrame').textContent=braced?'가새 빼고 다시 밀기':'오른쪽에 대각선 넣기';
+ $('pushResult').textContent=!pushed?'먼저 아래 막대를 잡은 채 위를 민다고 생각하고 슬라이더를 움직여요.':braced?'왼쪽은 기울지만 오른쪽은 모양을 유지해요. 대각선 한 개가 두 삼각형을 만들고, 세 변의 길이가 정해지면 각도도 정해져요.':'두 틀 모두 모서리의 각도가 바뀌어요. 이제 오른쪽에만 대각선을 넣고 다시 밀어 보세요.';
+}
+function showGuide(){
+ const {A,B}=state.designs, a=!A.includes('none'),b=!B.includes('none');
+ const diff=A.filter((v,i)=>B[i]!==v).length;
+ const fixed=state.chosen;
+ const locked=fixed&&fixed.bays.join()===state.designs[fixed.key].join()&&fixed.force===state.force&&fixed.where===state.where;
+ const now=!a?0:!b||diff===0?1:locked?4:2;
+ [...$('guideSteps').children].forEach((el,i)=>{el.className=i<now?'done':i===now?'now':'';});
+ $('coach').textContent=!a?'① A안에서 빈칸을 하나씩 누르세요. 한 칸에 대각선이 하나씩 들어가면 차를 보낼 수 있어요.':
+ !b||!diff?'② A안이 잡혔어요. A안을 B로 복사한 다음, 둘째 칸만 다른 모양으로 바꿔 보세요.':
+ locked?'④ '+fixed.key+'안을 도면으로 남겼어요. 선택한 이유를 한 문장으로 적고 목재 접합으로 가세요.':
+ diff>1?'③ 두 안이 '+diff+'칸 달라요. 한 군데만 달라지도록 바꾸면 그 막대의 효과를 알기 쉬워요.':'③ 같은 힘에서 두 안의 숫자가 어떻게 달라졌나요? 표를 보고 원하는 탭을 선택한 뒤 ‘이 설계로 제작’을 누르세요.';
+}
+
+let lastChange=null;
+let driveHandle=0;
+function rememberDesign(){
+ lastChange={A:[...state.designs.A],B:[...state.designs.B],active:state.active};
+ $('restoreDesign').disabled=false;
+}
+function restoreDesign(){
+ if(!lastChange)return;
+ const old=lastChange;lastChange=null;
+ state.designs={A:old.A,B:old.B};state.active=old.active;
+ $('restoreDesign').disabled=true;render();save();
+}
+function tapBay(index){
+ rememberDesign();
+ const bays=state.designs[state.active];
+ bays[index]=modes[(modes.indexOf(bays[index])+1)%modes.length];
+ render();save();
+}
+function setDesignArt(result){
+ $('drawing').innerHTML=svgView(result,state.where,state.force)+state.designs[state.active].map((v,i)=>
+ '<rect class="chordHit" data-index="'+i+'" x="'+(92+123*i)+'" y="60" width="123" height="129" rx="6" fill="transparent"><title>'+(i+1)+'번 칸 · 누르면 가새 변경</title></rect>').join('');
+ $('driveCar').disabled=!result.stable;
+ $('driveText').textContent=result.stable?'차를 보내고 주황색 막대가 어디에서 굵어지는지 보세요.':'모든 칸에 가새를 넣으면 주행을 시작할 수 있어요.';
+ showGuide();
+}
+function driveSnapshot(position){
+ const bays=state.designs[state.active];
+ const model=analyze(bays,position,state.force);
+ const x=92+123*position;
+ const truck='<g transform="translate('+x+' 57) scale(.86)"><g stroke="#203a3c" stroke-width="2" stroke-linejoin="round"><rect x="-35" y="-36" width="44" height="28" rx="4" fill="#ee8e40"/><path d="M9-28H24L35-16V-7H9Z" fill="#df5937"/><path d="M14-24H22L29-16H14Z" fill="#c2e8e7"/><rect x="-37" y="-11" width="73" height="5" rx="2" fill="#2a4647"/><path d="M-28-29h28m-28 5h20" stroke="#ffd9a0"/><circle cx="-22" cy="-6" r="6" fill="#263b40"/><circle cx="22" cy="-6" r="6" fill="#263b40"/><path d="M-24-6h4M20-6h4" stroke="#f3edd6"/></g></g>';
+ const scene=svgView(model,position,state.force,true);
+ $('drawing').innerHTML=scene+truck;
+ return model;
+}
+function stopCar(){
+ if(!driveHandle)return;
+ cancelAnimationFrame(driveHandle);driveHandle=0;
+ $('driveCar').textContent='차 보내기';
+ $('drawing').setAttribute('aria-label','트러스 옆면과 하중 위치');
+ const model=analyze(state.designs[state.active],state.where,state.force);
+ setDesignArt(model);
+}
+function startCar(){
+ if(driveHandle){stopCar();return;}
+ const bays=state.designs[state.active];
+ if(bays.includes('none'))return;
+ const peaks=[0,1,2,3,4].map(i=>analyze(bays,i,state.force));
+ const peak=peaks.reduce((best,m,i)=>m.c>peaks[best].c+1e-7?i:best,0);
+ $('drawing').scrollIntoView({block:'center',behavior:'instant'});
+ const started=performance.now();
+ let last=-1;
+ $('driveCar').textContent='주행 멈추기';
+ $('drawing').setAttribute('aria-label','왼쪽에서 오른쪽으로 차량 하중이 움직일 때 각 막대가 받는 힘');
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function frame(now){
+  const t=Math.min(1,(now-started)/5500),x=reduced?Math.min(4,Math.floor(t*5)):t*4;
+  if(now-last>50||t===1){
+   const r=driveSnapshot(x);last=now;
+   $('driveText').textContent='차량 위치 '+fmt(x*6)+' cm · 지금 가장 큰 압축력 '+fmt(r.c)+' N';
+  }
+  if(t<1){driveHandle=requestAnimationFrame(frame);return;}
+  stopCar();
+  const locations=peaks.flatMap((p,i)=>Math.abs(p.c-peaks[peak].c)<1e-7?[i*6]:[]);
+  $('driveText').textContent='도착! 주행 중 최대 압축력은 '+fmt(peaks[peak].c)+' N이었어요. '+locations.join('·')+' cm 지점에서 이 값이 나왔어요. 설계판은 처음 위치로 돌아왔어요.';
+ }
+ driveHandle=requestAnimationFrame(frame);
+}
+function printCleanReport(){
+ const header=$('report').querySelector('.page h1');
+ if(header)header.insertAdjacentHTML('afterend',warmReport());
+}
+function updateForceQuestion(results){
+ const show=results.A.stable&&results.B.stable&&state.designs.A.join()!==state.designs.B.join();
+ $('forceQuiz').hidden=!show;
+ $('forceAnswer').textContent='';
+ if(!show)return;
+ const a=fmt(results.A.c),b=fmt(results.B.c);
+ const correct=a===b?'same':results.A.c>results.B.c?'A':'B';
+ const buttons=Array.from($('forceQuiz').querySelectorAll('button'));
+ for(const bttn of buttons){
+  bttn.setAttribute('aria-pressed','false');
+  bttn.onclick=()=>{
+   for(const option of buttons)option.setAttribute('aria-pressed',String(option===bttn));
+   const equal='가새 수나 방향이 달라도 가장 큰 값이 같을 수 있어요. 막대별 표를 열고 둘째 칸의 힘을 비교해 보세요.';
+   const different='가장 많이 눌린 막대의 힘이에요. 그 막대가 실제로 버틸 수 있는 한계는 접합과 재료에 따라 달라요.';
+   $('forceAnswer').textContent=correct===bttn.dataset.answer?'찾았어요! A안은 '+a+' N, B안은 '+b+' N이에요. '+(correct==='same'?equal:different):'표의 ‘최대 압축’ 열에서 위아래 두 숫자만 다시 읽어 보세요. A안 '+a+' N, B안 '+b+' N이에요.';
+  };
+ }
+}
+function initializeCourse(){
+ $('drawing').addEventListener('click',e=>{
+  const target=e.target.closest('[data-index]');
+  if(target)tapBay(Number(target.dataset.index));
+ });
+ $('restoreDesign').onclick=restoreDesign;
+ $('repeatBond').onclick=()=>{
+  const pair=viewedPair();if(!pair)return;
+  stopPlayback();
+  bench.draft={type:pair.type,shift:pair.shift,coverage:pair.coverage===1?0.5:1,stage:1,prior:bench.view};
+  bench.view=-1;storeBench();renderJoint();renderRig();location.hash='joinLab';
+ };
+ $('driveCar').onclick=startCar;
+ $('braceFrame').onclick=()=>{
+  const button=$('braceFrame');
+  button.setAttribute('aria-pressed',String(button.getAttribute('aria-pressed')!=='true'));frameExperiment();
+ };
+ $('pushFrame').oninput=frameExperiment;
+ for(const id of ['run0','run1','gameNote'])$(id).addEventListener('input',recallNotes);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCar();});
+ frameExperiment();initNavigation();
+}
+function comparePairs(){
+ const pair=viewedPair();const target=$('rigInsight');
+ $('repeatBox').hidden=true;
+ target.textContent='';
+ if(!pair)return;
+ const done=(p,mode)=>p[mode].level>=benchAnalysis(p,mode).stop;
+ const complete=p=>done(p,'shear')&&done(p,'comp');
+ if(!complete(pair)){
+  if(done(pair,'shear')||done(pair,'comp'))target.textContent='이제 '+(done(pair,'shear')?'② 압축':'① 전단')+' 시험을 선택해 같은 접합 조건을 한 번 더 살펴보세요.';
+  return;
+ }
+ $('repeatBox').hidden=false;
+ $('repeatBond').textContent='접착을 '+(pair.coverage===1?'절반':'전체')+'으로 바꿔 보기 →';
+ const match=bench.pairs.findIndex(p=>p!==pair&&complete(p)&&p.type===pair.type&&p.shift===pair.shift&&p.bays.join()===pair.bays.join()&&p.coverage!==pair.coverage);
+ if(match===-1){target.textContent='두 시험을 마쳤어요. 같은 모양과 위치에서 접착 범위만 바꾼 시편을 하나 더 만들어 보세요.';return;}
+ const other=bench.pairs[match];
+ const half=pair.coverage===.5?pair:other,whole=pair.coverage===1?pair:other;
+ const description=['shear','comp'].map(mode=>{
+  const a=benchAnalysis(half,mode),b=benchAnalysis(whole,mode);
+  return (mode==='shear'?'전단':'압축')+' '+a.stop+' → '+b.stop+'단계';
+ });
+ target.textContent=(match+1)+'번과 '+(bench.view+1)+'번을 비교해 봐요. 접착을 절반에서 전체로 넓혔을 때 '+description.join(', ')+'였어요. 먼저 변한 것이 접합부였나요, 나무 막대였나요?';
+}
+
+initialize();initializeBench();initializeCourse();</script></body></html>
