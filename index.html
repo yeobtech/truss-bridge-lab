@@ -48,12 +48,105 @@ body{background:var(--paper);color:#1c3c34;line-height:1.68;letter-spacing:-.016
 @media print{html,body{background:#fff!important}#report .page{font-weight:400}}
 .trail:not(:empty){margin-bottom:17px}.missionCheck{margin:15px 0;background:#e3eee3;padding:15px 18px;border-radius:8px}.missionCheck h4{margin:0 0 5px}.missionCheck p{margin:5px 0}.missionCheck button[aria-pressed=true]{background:var(--pine);color:white}.missionCheck .toolbar{margin:8px 0}.missionCheck p:empty{display:none}
 #driveText{max-width:100%}.driveReading{margin-top:6px;min-height:24px;font-weight:600;color:#175643}.moveTools{margin:10px 0 14px}.moveTools #driveCar{flex-shrink:0}.moveTools p{flex:1 1 200px}.labbody>.smallhelp{margin-top:0}.board{scroll-margin-top:10px}#rigArt{scroll-margin-top:8px}
+
+/* 강마을 배달 작전 */
+body.playing .courseHeader,body.playing .foot{display:none}
+body.playing{background:#f5f5ea}
+#delivery{max-width:none;padding:0 0 28px;--dark:#153f38;--cream:#fffef7;--muted:#4c645e;--rim:#c5d2c3}
+#delivery button{line-height:1.35;min-height:44px;border-radius:10px;touch-action:manipulation;letter-spacing:-.03em}
+.dlTop,.dlCaption,.dlGoal,.dlBottom,.dlToolbox,.dlMaterials,.dlEdits,.dlHintButtons,.dlCoachTitle,.dlMove{display:flex;align-items:center;gap:8px}
+.dlTop{padding:17px 0 13px;justify-content:space-between}
+.dlTop h1{margin:0;font-size:clamp(1.25rem,2.6vw,1.85rem);line-height:1.2;color:var(--dark);letter-spacing:-.07em;font-weight:900}
+.dlTop a,.dlBottom a{font-size:.9rem;font-weight:700;text-decoration:none}
+.dlTop a:hover,.dlBottom a:hover{text-decoration:underline}
+.dlStages{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:#e3eade;border-radius:14px;padding:5px;margin-bottom:16px}
+#delivery .dlStages button{display:flex;align-items:center;justify-content:center;gap:10px;background:transparent;border:0;color:#3b574d}
+.dlStages i{font-style:normal;font-size:.86rem;background:#fffef8;border-radius:50%;width:24px;line-height:24px;color:#205749}
+#delivery .dlStages button:hover{background:#f3f6ee}
+#delivery .dlStages [aria-pressed=true]{background:var(--dark);color:white}
+.dlStages [aria-pressed=true] i{background:var(--honey);color:#1e4031}
+.dlLayout{display:grid;grid-template-columns:minmax(0,1fr) 280px;align-items:start;gap:17px}
+.dlWorkshop,.dlGuide{min-width:0}
+.dlWorkshop,.dlPanel,.dlCoach{border:1px solid var(--rim);background:var(--cream);border-radius:16px;overflow:hidden}
+.dlGoal{justify-content:space-between;padding:13px 17px;background:#18483f;color:#fafff3;line-height:1.5;font-size:.96rem}
+#dlLoad{color:#ffdf83;margin-right:8px}
+#dlStock{white-space:nowrap;color:white;font-weight:700;border-left:1px solid #7e9e8e;padding-left:15px;font-size:.95rem}
+#dlBoard{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#dlBoard [data-pin]{touch-action:none;outline:none;cursor:pointer}
+#dlBoard [data-pin]:hover .dlCore,#dlBoard [data-pin]:focus-visible .dlCore{fill:#ffcf46;stroke:#173533;stroke-width:5}
+#dlBoard [data-pin]:focus-visible .dlRing{stroke:#a84707;stroke-width:4;fill:none}
+#dlBoard .dlCue{animation:dlPulse 1.6s infinite ease-in-out;transform-origin:center;transform-box:fill-box}
+@keyframes dlPulse{50%{opacity:.68;transform:scale(1.14)}}
+#dlBoard .dlTwinkle{animation:dlPop 1s infinite alternate ease-in-out}
+@keyframes dlPop{to{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){#dlBoard .dlCue,#dlBoard .dlTwinkle{animation:none}}
+.dlToolbox{padding:14px 16px 8px;justify-content:space-between}
+#delivery .dlToolbox button{display:inline-flex;justify-content:center;align-items:center;gap:6px;background:#fffef8;border:1px solid var(--rim);color:var(--dark);padding:9px 12px;font-size:.96rem}
+#delivery .dlToolbox button:hover{border-color:#236552}
+#delivery .dlToolbox [aria-pressed=true]{background:#dcf1db;border-color:#1c6752;box-shadow:inset 0 0 0 1px #1c6752}
+.dlToolbox svg{width:27px}
+#delivery .dlEdits button{padding:6px 8px;font-size:1.25rem;border-color:transparent;background:transparent}
+.dlEdits span{font-size:.82rem}
+#delivery #dlRun,#delivery #dlNext{font-size:1.06rem;border:1px solid #dc9a24;background:#ffd265;color:#283e28;box-shadow:0 2px #cc902f;padding:11px 21px;min-width:118px;font-weight:900}
+#delivery #dlRun:hover,#delivery #dlNext:hover{background:#ffe192}
+#delivery #dlRun:active,#delivery #dlNext:active{transform:translateY(2px);box-shadow:none}
+#delivery #dlRun[data-driving=yes]{background:#a93d24;color:white;border-color:#89301e;box-shadow:none}
+#dlLine{color:#35574d;min-height:44px;padding:3px 17px 14px;font-size:.94rem;font-weight:600;line-height:1.55}
+#dlLine[data-warn=yes]{color:#a43617}
+.dlGuide{display:grid;gap:13px}
+.dlPanel,.dlCoach{padding:19px 20px}
+.dlPanel[data-result=win]{background:#e2f4d9;border-color:#98bf95}
+.dlCaption{justify-content:space-between;font-size:.82rem;color:#3b6c58;font-weight:700}
+#dlTries{color:var(--muted);font-weight:500}
+#delivery .dlPanel h2{font-size:1.29rem;margin:13px 0 7px;color:var(--dark);letter-spacing:-.055em}
+#delivery .dlPanel[data-result=stop] h2{color:#9c3a1e}
+.dlPanel p,.dlCoach p{line-height:1.62;font-size:.96rem;margin:6px 0 0}
+#delivery #dlNext{margin-top:14px;font-size:.94rem;width:100%}
+.dlCoach{background:#fff5d9;border-color:#e7d5a3;color:#563e1a}
+.dlCoachTitle{font-size:1.03rem;font-weight:800}
+.dlCoachTitle svg{width:24px}
+#dlDots{margin-left:auto;color:#a45811;font-size:.86rem;letter-spacing:.13em}
+.dlCoach p{margin:10px 0 13px}
+#delivery .dlCoach button{background:#fffef6;border-color:#bc8f45;color:#664310;flex:1;font-size:.94rem}
+#delivery .dlCoach button:hover{background:#ffe1a3}
+#delivery #dlHide{flex:0 0 auto}
+.dlBottom{justify-content:space-between;flex-wrap:wrap;padding:18px 0 13px;border-bottom:1px solid var(--rim)}
+.dlLog{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 20px;font-size:.93rem}
+#dlReport{color:#426157}
+.dlMore{padding:13px 0;background:none;border:0;margin:0;font-size:.91rem;color:var(--muted)}
+.dlMove{flex-wrap:wrap}
+#gameJournal{scroll-margin-top:12px}
+@media(max-width:1140px){.dlEdits span{display:none}#delivery .dlEdits button{width:40px;border:1px solid var(--rim)}.dlLayout{grid-template-columns:minmax(0,1fr) 260px;gap:12px}.dlPanel,.dlCoach{padding:16px}#delivery .dlToolbox button{padding:8px 10px}.dlToolbox{padding:12px 12px 8px}}
+@media(max-width:975px){.dlLayout{grid-template-columns:1fr}.dlGuide{grid-template-columns:1fr 1fr}.dlWorkshop{width:100%}.dlEdits span{display:inline}#delivery .dlEdits button{width:auto;border-color:transparent}.dlTop{padding-top:14px}.dlStages{margin-bottom:12px}}
+@media(max-width:760px){.dlEdits span{display:none}#delivery .dlEdits button{width:39px;border-color:var(--rim)}.dlGoal{font-size:.89rem}.dlToolbox,.dlMaterials,.dlEdits{gap:5px}#delivery .dlStages button{gap:6px;font-size:.91rem;padding:7px 3px}.dlGuide{gap:8px}}
+@media(max-width:620px){
+ body.playing>.wrap{width:96%}.dlTop{padding:14px 4px}.dlTop h1{font-size:1.14rem}.dlTop a{font-size:.78rem}
+ .dlGoal{padding:10px 12px;gap:6px;font-size:.84rem}#dlLoad{display:block}#dlStock{font-size:.82rem;padding-left:9px}
+ .dlStages{gap:2px;padding:3px;margin-bottom:8px}#delivery .dlStages button{font-size:clamp(11px,3.35vw,14px);gap:4px;letter-spacing:-.06em}.dlStages i{font-size:.74rem;width:19px;line-height:19px}
+ .dlToolbox{padding:9px 7px 6px;gap:3px}.dlMaterials,.dlEdits{gap:3px}#delivery .dlEdits button{width:34px;padding:5px}
+ #delivery .dlMaterials button{padding:6px 4px;min-width:45px;font-size:.78rem;gap:1px;flex-direction:column}
+ .dlToolbox svg{width:23px}#delivery #dlRun{min-width:0;padding:12px 9px;font-size:.93rem}
+ #dlLine{font-size:.85rem;padding:4px 11px 11px;min-height:35px}
+ .dlLayout,.dlGuide{gap:8px}.dlGuide{grid-template-columns:1fr}.dlPanel,.dlCoach{padding:12px 14px}
+ #delivery .dlPanel h2{font-size:1.08rem;margin:6px 0 3px}.dlPanel p,.dlCoach p{font-size:.9rem;margin-top:4px;line-height:1.52}.dlCoach p{margin-bottom:8px}
+ .dlBottom,.dlMore{margin:0 6px}.dlBottom{padding-top:10px}.dlCaption{font-size:.78rem}
+}
+@media(max-width:356px){#delivery .dlEdits button{width:29px}#delivery .dlMaterials button{min-width:40px;padding:6px 2px}#delivery #dlRun{font-size:.84rem;padding:10px 5px}.dlTop h1{font-size:1rem}}
+
+.dlArt{position:relative}
+#dlMeter{position:absolute;left:50%;top:5%;transform:translateX(-50%);text-align:center;background:#fffcf2eb;border:1px solid #58887970;border-radius:10px;padding:6px 16px 8px;font-size:clamp(.73rem,1.7vw,.91rem);font-weight:800;white-space:nowrap;color:#194b40;pointer-events:none}
+.dlTrack{display:block;background:#d3e1d6;height:6px;border-radius:5px;overflow:hidden;margin-top:3px}
+#dlFill{display:block;background:#23815d;height:100%}
+.dlClass{border-top:1px solid var(--rim)}
+.dlLevels{display:flex;gap:7px;flex-wrap:wrap}.dlLevels a{display:block;font-weight:700;padding:9px 15px;border:1px solid #a8bfad;border-radius:9px;background:white;text-decoration:none}.dlLevels a[aria-current]{color:white;background:#1e5849}
+@media(max-width:620px){#dlMeter{top:4%;padding:2px 9px 4px;line-height:1.45}.dlTrack{height:4px;margin-top:1px}}
+
 </style></head><body><a class="skip" href="#before">수업 전 미션으로 이동</a><header class="courseHeader"><div class="wrap bar"><a class="brand" href="#before"><svg viewBox="0 0 46 26" aria-hidden="true"><path d="M2 23 12 4l11 19L34 4l10 19M2 23h42M12 4h22" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>트러스교 실험실</a><span>중2 기술·가정　/　건설기술</span><small id="storeMsg" role="status"></small></div>
 <div class="wrap"><nav class="chapters" aria-label="수업 순서"><a href="#before">수업 전 게임</a><a href="#lesson1">1　구조 관찰</a><a href="#lab">2　가상 설계</a><a href="#lesson3">3　목재 접합</a><a href="#lesson4">4　입체 조립</a><a href="#lesson5">5　하중 시험</a><a href="#lesson6">6　발표</a><a href="#plan">전체 순서</a></nav></div></header>
 <div class="wrap bodygrid"><main>
 <section id="before">
 <div class="startHero"><div><span class="tag">수업 전 · 10분 도전</span><h1>차가 끝까지 <br>건널 수 있을까?</h1><p>도로만 놓고 한 번, 나무로 삼각형을 만들어 한 번.<br>차가 지나갈 때 달라진 곳을 찾아보세요.</p>
-<a class="launch" href="https://omnibus.tools/bridge-builder" target="_blank" rel="noopener noreferrer">Bridge Builder 열기　↗</a><small>인터넷 연결 필요 · 새 탭에서 열려요</small></div><svg class="valley" preserveAspectRatio="xMidYMid slice" viewBox="0 0 604 276" role="img" aria-label="계곡을 가로지르는 삼각형 골조의 트러스교 위로 작은 화물차가 지나가는 모습">
+<a class="launch" href="#delivery">강마을 배달 작전 시작　→</a><small>미션 3개 · 단계별 힌트 · 이 기기에 자동 저장</small></div><svg class="valley" preserveAspectRatio="xMidYMid slice" viewBox="0 0 604 276" role="img" aria-label="계곡을 가로지르는 삼각형 골조의 트러스교 위로 작은 화물차가 지나가는 모습">
 <defs><linearGradient id="air" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#addee0"/><stop offset="1" stop-color="#f4e9b8"/></linearGradient><linearGradient id="river" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#4a9da7"/><stop offset=".75" stop-color="#92d1c6"/><stop offset="1" stop-color="#76bec4"/></linearGradient></defs>
 <rect width="604" height="276" fill="url(#air)"/><circle cx="446" cy="64" r="38" fill="#fff3ba"/>
 <path d="M59 58h135q7-8-13-12-8-14-28-10-16-32-47-7-21-3-24 15-27 1-23 14M265 78h96q-5-12-24-10-9-18-27-11-22-1-23 11-25 0-22 10" fill="#fef8e4" opacity=".9"/>
@@ -74,17 +167,191 @@ body{background:var(--paper);color:#1c3c34;line-height:1.68;letter-spacing:-.016
 <g transform="translate(289 157) scale(1.36)"><g stroke="#203a3c" stroke-width="2" stroke-linejoin="round"><rect x="-35" y="-36" width="44" height="28" rx="4" fill="#ee8e40"/><path d="M9-28H24L35-16V-7H9Z" fill="#df5937"/><path d="M14-24H22L29-16H14Z" fill="#c2e8e7"/><rect x="-37" y="-11" width="73" height="5" rx="2" fill="#2a4647"/><path d="M-28-29h28m-28 5h20" stroke="#ffd9a0"/><circle cx="-22" cy="-6" r="6" fill="#263b40"/><circle cx="22" cy="-6" r="6" fill="#263b40"/><path d="M-24-6h4M20-6h4" stroke="#f3edd6"/></g></g>
 <path d="M389 47q7-6 14 1 7-7 14-2m-46 15q5-5 10 0 4-5 10-2" fill="none" stroke="#35534a" stroke-width="2.4" stroke-linecap="round"/>
 </svg></div>
-<div class="missionheading"><h2>두 번 달리고, 한 가지 발견하기</h2><a href="#frameLab">인터넷이 없으면 네모 틀 실험부터 →</a></div>
+<div class="missionheading"><h2>강마을 배달 작전</h2><a href="#gameJournal">내 기록장으로 이동 ↓</a></div>
 <div class="briefs">
-<article><b>준비 · 2분</b><h3>강 양쪽을 이어요</h3><p><strong>Level 1 · First Crossing</strong>을 고르세요. <b>Road</b>를 선택한 뒤 빨간 점에서 반대편 빨간 점까지 끌어요. <b>Test</b>를 눌러 차를 보내세요.</p></article>
-<article><b>첫 주행 · 3분</b><h3>도로만 놓으면?</h3><p><b>Levels</b>에서 <strong>Level 3 · Triangles</strong>를 여세요. 도로를 2 m씩 세 조각으로 연결해요. <b>Test</b>를 누르고 처음 처지거나 색이 바뀌는 위치를 찾으세요.</p></article>
-<article><b>재도전 · 5분</b><h3>삼각형을 넣어 봐요</h3><p><b>Stop</b> 또는 <b>Back to building</b>으로 돌아가세요. <b>Wood</b>로 도로 위에 삼각형을 만들고 다시 <b>Test</b>! 차가 어디까지 갔나요?</p></article></div>
-<details class="hint"><summary>길이 끊기거나 차가 빠졌나요? 그림 힌트 보기</summary><div class="tips"><div><h4>힌트 1 · 도로 끝에서 시작하기</h4><svg viewBox="0 0 330 90" role="img" aria-label="양쪽 끝점 사이를 길이 2미터 도로 세 개로 연결"><path d="M29 48H301" stroke="#385455" stroke-width="8"/><path d="M31 48H300" stroke="#fff" stroke-width="1.5" stroke-dasharray="7 5"/><circle cx="30" cy="48" r="6" fill="#c34c30" stroke="#233e36" stroke-width="2"/><circle cx="120" cy="48" r="6" fill="#f9f1cc" stroke="#233e36" stroke-width="2"/><circle cx="210" cy="48" r="6" fill="#f9f1cc" stroke="#233e36" stroke-width="2"/><circle cx="300" cy="48" r="6" fill="#c34c30" stroke="#233e36" stroke-width="2"/><g fill="#254a42" text-anchor="middle" font-size="14"><text x="75" y="30">2 m</text><text x="165" y="30">2 m</text><text x="255" y="30">2 m</text></g></svg><p>왼쪽 빨간 점을 누른 뒤 가운데 점 두 곳과 오른쪽 빨간 점을 차례로 눌러도 돼요. 도로 세 조각의 비용은 $900이에요. <b>Undo</b>는 한 번 되돌리기예요.</p></div>
-<div><h4>힌트 2 · 꼭대기끼리 이어 보기</h4><svg viewBox="0 0 330 90" role="img" aria-label="도로 세 조각 위에 삼각형을 세우고 꼭대기 세 곳을 가로로 잇는 예"><path d="M30 69H300" stroke="#385455" stroke-width="8"/><path d="M30 69L75 24L120 69L165 24L210 69L255 24L300 69" fill="none" stroke="#ae6631" stroke-width="5"/><path d="M75 24H255" stroke="#197768" stroke-width="5"/><circle cx="30" cy="69" r="4.5" fill="#fff4cf" stroke="#264b41" stroke-width="2"/><circle cx="75" cy="24" r="4.5" fill="#fff4cf" stroke="#264b41" stroke-width="2"/><circle cx="120" cy="69" r="4.5" fill="#fff4cf" stroke="#264b41" stroke-width="2"/><circle cx="165" cy="24" r="4.5" fill="#fff4cf" stroke="#264b41" stroke-width="2"/><circle cx="210" cy="69" r="4.5" fill="#fff4cf" stroke="#264b41" stroke-width="2"/><circle cx="255" cy="24" r="4.5" fill="#fff4cf" stroke="#264b41" stroke-width="2"/><circle cx="300" cy="69" r="4.5" fill="#fff4cf" stroke="#264b41" stroke-width="2"/></svg><p>각 도로의 가운데에서 위로 1 m 높이에 꼭대기를 만들어 보세요. 세 꼭대기를 나무 두 조각으로 연결하면 빈 곳에도 거꾸로 된 삼각형이 생겨요. 연결을 끊고 다른 점에서 시작할 때는 <b>Esc</b>를 누르세요.</p></div></div></details>
-<div class="journal"><h3>게임 탭에서 돌아와 내 결과 남기기</h3><p>게임 결과는 직접 적어요. 두 번 다 멈췄어도 어디가 달라졌는지 찾았다면 미션 성공!</p><div class="grid2"><label class="formlab">처음 · 도로만 놓았을 때<select data-note id="run0"><option value="">주행 결과 선택</option><option>깃발까지 건넜다</option><option>건너다가 멈췄다</option><option>다리가 끊어지거나 차가 빠졌다</option><option>아직 도로가 이어지지 않았다</option></select></label><label class="formlab">다시 · 나무로 보강했을 때<select data-note id="run1"><option value="">주행 결과 선택</option><option>깃발까지 건넜다</option><option>건너다가 멈췄다</option><option>다리가 끊어지거나 차가 빠졌다</option><option>아직 도로가 이어지지 않았다</option></select></label></div>
-<label class="formlab">어디를 바꾸자 무엇이 달라졌나요?<textarea id="gameNote" data-note placeholder="예) 가운데 도로 위에 삼각형을 놓았더니 차가 …"></textarea></label>
+<article><b>배달 1 · 2분</b><h3>편지를 전해요</h3><p><strong>도로</strong>를 선택하고 위쪽 점 A와 B를 차례로 눌러요. 빈 길을 마저 잇고 <b>출발!</b>을 누르세요. 바퀴는 어느 선 위로 지나가나요?</p></article>
+<article><b>배달 2 · 5분</b><h3>도로만으로 될까요?</h3><p>나무를 놓기 전, <b>먼저 한 번</b> 출발해요. 멈춘 곳을 살펴보고 <strong>나무</strong>로 보강한 다음 다시 달려요. 막히면 힌트를 한 단계씩 열어 보세요.</p></article>
+<article><b>배달 3 · 3분</b><h3>짐이 무거워졌어요</h3><p>나무를 어디에 더 써야 할까요? 차가 멈춘 곳과 힘이 몰린 곳을 비교해요. 나무가 모자라면 <strong>지우개</strong>로 선의 양 끝을 눌러 돌려받아요.</p></article></div>
+<div class="journal" id="gameJournal"><h3>두 번의 주행을 비교해요</h3><p>2번 미션에서 도로가 이어진 채로 달리면 보강 전과 후의 결과가 기록돼요. 직접 고른 값은 그대로 남아요. 빈칸이 있으면 <a href="#delivery">게임으로 돌아가서</a> 한 번 더 달려 보세요.</p><div class="grid2"><label class="formlab">처음 · 도로만 놓았을 때<select data-note id="run0"><option value="">주행 결과 선택</option><option>깃발까지 건넜다</option><option>건너다가 멈췄다</option><option>다리가 끊어지거나 차가 빠졌다</option><option>아직 도로가 이어지지 않았다</option></select></label><label class="formlab">다시 · 나무로 보강했을 때<select data-note id="run1"><option value="">주행 결과 선택</option><option>깃발까지 건넜다</option><option>건너다가 멈췄다</option><option>다리가 끊어지거나 차가 빠졌다</option><option>아직 도로가 이어지지 않았다</option></select></label></div>
+<label class="formlab">어디를 바꾸자 무엇이 달라졌나요?<textarea id="gameNote" data-note placeholder="예) 기울어진 네모에 나무를 비스듬히 놓았더니 차가 …"></textarea></label>
 <p class="answer" id="gameFeedback" role="status"></p></div>
-</section><section id="plan"><span class="tag">한 팀 3명 · 45분씩 6차시</span><h2>24 cm 트러스교 만들기</h2><p>길이 24 cm, 높이 6 cm, 옆면 중심 사이 폭 8 cm인 모형을 만듭니다. 한 팀에서 두 가지 설계를 검토하고 실제 모형은 하나를 완성하세요. 목표는 <b>정해진 하중에서 모양을 유지하고, 관찰한 변화를 설계로 설명하는 것</b>입니다.</p>
+</section><section id="delivery" aria-label="강마을 배달 작전" hidden>
+<div class="dlTop">
+ <a class="dlBack" href="#before" aria-label="트러스교 실험실로 돌아가기">← 실험실</a>
+ <h1>강마을 배달 작전</h1>
+ <a class="dlJournal" href="#gameJournal">내 기록장 ↗</a>
+</div>
+<div class="dlStages" role="group" aria-label="배달 미션 선택">
+ <button data-stage="0"><i>1</i>끊긴 길 잇기</button>
+ <button data-stage="1"><i>2</i>흔들리는 다리</button>
+ <button data-stage="2"><i>3</i>무거운 짐</button>
+</div>
+<div class="dlLayout">
+ <div class="dlWorkshop">
+  <div class="dlGoal"><div><b id="dlLoad"></b> <span id="dlAim"></span></div><div id="dlStock"></div></div>
+  <div class="dlArt">
+   <svg id="dlBoard" viewBox="0 0 960 390" role="group" aria-label="다리 설계판. 위쪽 A부터 E, 아래쪽 F부터 J. 두 점을 누르거나 끌어서 이으세요.">
+    <g aria-hidden="true"><defs>
+  <linearGradient id="rvSky" gradientUnits="userSpaceOnUse" x2="0" y2="290">
+    <stop stop-color="#BCE5ED"/><stop offset=".52" stop-color="#F4F3DD"/><stop offset="1" stop-color="#FFF2CD"/>
+  </linearGradient>
+  <linearGradient id="rvRiver" gradientUnits="userSpaceOnUse" x1="0" y1="248" x2="0" y2="390">
+    <stop stop-color="#CCE7DC"/><stop offset=".57" stop-color="#A3D9D4"/><stop offset="1" stop-color="#72C2C0"/>
+  </linearGradient>
+  <linearGradient id="rvFog" gradientUnits="userSpaceOnUse" x1="0" y1="95" x2="0" y2="249">
+    <stop stop-color="#B5D7D7"/><stop offset="1" stop-color="#D7E7D7"/>
+  </linearGradient>
+  <linearGradient id="rvBank" gradientUnits="userSpaceOnUse" x1="0" y1="186" x2="0" y2="334">
+    <stop stop-color="#EECA91"/><stop offset=".55" stop-color="#CBA574"/><stop offset="1" stop-color="#A58C66"/>
+  </linearGradient>
+  <radialGradient id="rvSun">
+    <stop stop-color="#FFFBD8" stop-opacity=".94"/><stop offset="1" stop-color="#FFF7C1" stop-opacity="0"/>
+  </radialGradient>
+  <g id="rvCloud" fill="#FFFEF4">
+    <path d="M1 22Q3 14 14 15Q17 5 30 8C35 -5 59 -2 62 13Q79 10 83 20Q95 17 99 23H6Q0 23 1 22Z"/>
+    <path d="M14 28H53M60 28H67" fill="none" stroke="#FFFEF4" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g id="rvPine">
+    <path d="M-2 0V-35H2V0Z" fill="#826644"/>
+    <path d="M0 -76L-13 -50L-8 -51L-19 -32L-11 -32L-23 -12Q-6 -7 0 -9Q12 -8 23 -12L12 -31L19 -31L8 -51L13 -50Z" fill="#458868"/>
+    <path d="M0 -76L0 -9Q12 -8 23 -12L12 -31L19 -31L8 -51L13 -50Z" fill="#266A57"/>
+    <path d="M-14 -28L0 -33L13 -29M-8 -48L0 -51L7 -49" fill="none" stroke="#246750" stroke-width="1.4" opacity=".58"/>
+  </g>
+  <g id="rvTree">
+    <path d="M-2 0V-26H2V0" fill="#766345"/>
+    <path d="M0 -57C-10 -57 -14 -48 -14 -42C-23 -31 -18 -17 -7 -15Q-1 -12 5 -15C17 -15 22 -28 15 -38C15 -47 11 -57 0 -57" fill="#84B46D"/>
+    <path d="M4 -56Q15 -42 6 -27Q0 -18 -14 -20Q-10 -13 1 -14C17 -13 22 -30 15 -38Q15 -53 4 -56" fill="#548F60"/>
+    <path d="M0 -12V-35M0 -21L9 -30M0 -28L-7 -35" fill="none" stroke="#386E4E" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g id="rvCabin">
+    <rect x="-21" y="-31" width="43" height="31" fill="#F1D8AC"/>
+    <path d="M-21 -31L-5 -46L11 -31V0H-21Z" fill="#FFF4D2"/>
+    <path d="M-6 -48H17L31 -30H9Z" fill="#CC6842"/>
+    <path d="M-25 -30L-6 -48L12 -30" fill="none" stroke="#AE4933" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="-7" y="-17" width="8" height="17" rx="1" fill="#4C7768"/>
+    <rect x="-17" y="-18" width="6" height="8" rx=".6" fill="#75A9A5"/>
+    <rect x="14" y="-18" width="5" height="8" rx=".6" fill="#719188"/>
+    <path d="M-18 -9H-10M13 -9H20" stroke="#BC8759" stroke-width="1.5"/>
+    <circle cx="-6" cy="-28" r="3" fill="#488979"/>
+    <path d="M-23 -1H23" stroke="#A88D68" stroke-width="2"/>
+  </g>
+  <g id="rvBluff">
+    <path d="M0 181H199L200 227L189 248L195 273L185 298L200 310L192 327L161 343L124 333L78 354L0 352Z" fill="url(#rvBank)"/>
+    <path d="M0 193L36 208L81 207L107 225L121 258L143 275L131 305L145 328L127 334L68 355L0 352Z" fill="#B89B72"/>
+    <path d="M45 210L83 210L102 228L117 257L87 251L68 232ZM130 260L150 244L169 253L161 276L143 286ZM156 324L145 306L172 283L184 300L193 312Z" fill="#DEC193" opacity=".85"/>
+    <path d="M196 206L177 213L164 237L189 246L200 227V204ZM35 270L68 256L84 275L75 295L56 286ZM99 297L121 282L127 307L108 312Z" fill="#856F55" opacity=".32"/>
+    <path d="M0 213L37 224L55 224M124 223L148 218L170 220M157 248L178 254M94 270L121 272M13 312L49 308L71 317M130 311L145 312" stroke="#886F50" stroke-width="2" stroke-linecap="round" fill="none" opacity=".5"/>
+    <path d="M0 188H200L194 202L164 205L147 198L124 202L109 197L73 204L45 199L0 204Z" fill="#427C54"/>
+    <path d="M0 168Q32 163 54 165T94 163Q126 159 165 165L200 171V193H0Z" fill="#95BE66"/>
+    <path d="M0 172H200V193H0Z" fill="#D8CF9E"/>
+    <path d="M0 174H200V190H0Z" fill="#214D46"/>
+    <path d="M0 182H197" stroke="#F6C866" stroke-width="2.6" stroke-dasharray="17 13"/>
+    <path d="M0 189H199" stroke="#173D36" stroke-width="2"/>
+    <path d="M0 316Q14 306 36 312Q49 297 68 311Q90 291 105 311Q121 311 127 320Q141 309 151 320Q166 320 170 336L133 345L88 363L0 361Z" fill="#64966C"/>
+    <path d="M0 327Q24 313 47 323Q66 310 80 329Q96 313 111 332L142 334L161 343L0 377Z" fill="#39775F"/>
+    <path d="M0 351L54 348L78 337L129 334L155 340L172 334L206 334L217 343L189 351L138 352L109 365L49 371L0 379Z" fill="#CCBB97"/>
+    <path d="M103 343L116 331L134 332L142 343ZM148 347L164 328L183 329L192 344ZM26 354L43 335L69 334L86 350Z" fill="#8B9380"/>
+    <path d="M106 340L116 331L135 332L125 337ZM151 343L164 328L183 329L168 335ZM31 349L43 335L66 334L59 341Z" fill="#B6B6A0"/>
+    <path d="M0 369L37 365L88 353L113 353L151 349L190 347L224 344L193 353L150 355L113 360L67 370L0 387Z" fill="#D0EBDA"/>
+  </g>
+</defs>
+<rect width="960" height="390" fill="url(#rvSky)"/>
+<circle cx="689" cy="46" r="84" fill="url(#rvSun)"/>
+<circle cx="689" cy="46" r="25" fill="#FFF4BF"/>
+<use href="#rvCloud" transform="translate(63 18) scale(1.2)" opacity=".9"/>
+<use href="#rvCloud" transform="translate(286 47) scale(.76)" opacity=".74"/>
+<use href="#rvCloud" transform="translate(577 48) scale(.68)" opacity=".71"/>
+<use href="#rvCloud" transform="translate(769 21) scale(1.15)" opacity=".87"/>
+<path d="M418 34q5 -2 9 4q4 -7 10 -6M455 47q4 -2 7 3q2 -5 7 -5M479 29q5 -1 8 5q3 -6 8 -6" fill="none" stroke="#6E9898" stroke-width="2" stroke-linecap="round"/>
+<path d="M0 124L81 74L136 103L209 84L308 139L389 107L455 143L518 130L583 146L683 103L718 119L783 80L852 111L941 63L960 66V278H0Z" fill="url(#rvFog)"/>
+<path d="M136 103L209 84L163 121L137 119ZM384 111L389 107L455 143L427 139ZM685 104L718 119L699 128L665 126ZM836 105L852 111L903 85L884 108L850 128Z" fill="#D8E8DE" opacity=".8"/>
+<path d="M0 125Q69 94 132 127L175 137Q246 153 342 189Q433 166 529 191Q604 165 670 163Q737 151 777 127Q859 107 960 110V258H0Z" fill="#BEDCD0"/>
+<path d="M0 161Q91 132 150 166Q232 184 350 228Q445 205 552 215Q643 197 750 172Q855 127 960 148V267H0Z" fill="#C6E0D0"/>
+<path d="M0 167Q88 138 158 172Q246 215 334 237Q394 241 493 239Q672 253 777 177Q853 126 960 160V271H0Z" fill="#B4D5BE"/>
+<path d="M0 233Q143 245 200 247Q451 255 619 249L960 237V390H0Z" fill="url(#rvRiver)"/>
+<path d="M0 279Q154 284 220 294T391 278Q482 263 590 274Q742 300 960 251V390H0Z" fill="#A4D8D3" opacity=".28"/>
+<g fill="none" stroke="#EFF7E4" stroke-width="2.4" stroke-linecap="round" opacity=".75">
+  <path d="M203 263h58m12 0h35m334 0h71m11 0h60M291 301h47m27 0h11m177 -21h39m-202 0h27M688 319h39m-190 7h51m-348 -6h28M315 359h66m12 0h28m92 -11h54m15 0h14M194 367h106m-76 9h48m298 0h91m38 -7h83m-21 11h58"/>
+  <path d="M102 380h49m237 -5h123m-62 8h23M594 355h83m118 6h83" opacity=".6"/>
+</g>
+<path d="M0 138Q31 121 54 134Q100 109 137 136Q171 129 184 159L192 175H0ZM960 128Q926 120 894 133T837 143Q793 133 765 168L760 175H960Z" fill="#78A77A"/>
+<use href="#rvPine" transform="translate(22 169) scale(1.4)"/>
+<use href="#rvTree" transform="translate(60 169) scale(1.22)"/>
+<use href="#rvPine" transform="translate(96 170) scale(1.18)"/>
+<use href="#rvPine" transform="translate(128 168) scale(.8)"/>
+<use href="#rvTree" transform="translate(155 171) scale(.78)"/>
+<use href="#rvTree" transform="translate(782 170) scale(.73)"/>
+<use href="#rvCabin" transform="translate(821 166) scale(1.03)"/>
+<use href="#rvPine" transform="translate(861 169) scale(.86)"/>
+<use href="#rvCabin" transform="translate(930 168) scale(1.12)"/>
+<use href="#rvTree" transform="translate(951 170) scale(.77)"/>
+<use href="#rvBluff"/>
+<use href="#rvBluff" transform="translate(960 0) scale(-1 1)"/>
+<path d="M888 173V94" stroke="#244D45" stroke-width="4" stroke-linecap="round"/>
+<path d="M890 98Q902 94 914 100L929 105L915 111Q901 109 890 119Z" fill="#E96340"/>
+<path d="M890 117Q903 107 915 110L929 105L913 114Q903 112 890 119Z" fill="#BC4B34"/>
+<circle cx="888" cy="93" r="4" fill="#F7BE54" stroke="#745B32" stroke-width="1.3"/>
+<path d="M882 173H895" stroke="#305B50" stroke-width="3" stroke-linecap="round"/></g>
+    <g id="dlSpan" pointer-events="none"></g>
+    <g id="dlVan" transform="translate(110 174)" aria-hidden="true">
+     <ellipse cx="-1" cy="1" rx="56" ry="4.5" fill="#142d36" opacity=".22"/>
+     <g stroke="#263c39" stroke-width="3" stroke-linejoin="round">
+      <path d="M-53 -10v-41q0-7 6-7H7q6 0 6 6v40" fill="#ffb83e"/>
+      <path d="M14 -43h18q5 0 9 8l10 15v12H14Z" fill="#f7703d"/>
+      <path d="M21 -37h12l9 14H21Z" fill="#c8eff3"/><path d="M23 -35l8 10" stroke="#fff"/>
+      <path d="M-52 -18H10M-54 -46H9" stroke="#ffe3a1" stroke-width="3"/>
+      <g id="dlParcel" fill="#f68432" stroke-width="2"><path d="M-34 -41h27v19h-27Z" fill="#fff7df"/><path d="M-34 -41l13 11 14-11" fill="none"/></g>
+      <path d="M-56 -13H54V-7H-56Z" fill="#485456"/><path d="M47 -18h5" stroke="#fffac6" stroke-linecap="round" stroke-width="5"/>
+      <g fill="#203947"><circle cx="-33" cy="-10" r="10"/><circle cx="32" cy="-10" r="10"/></g>
+      <g fill="#fff4d9" stroke="none"><circle cx="-33" cy="-10" r="5"/><circle cx="32" cy="-10" r="5"/></g>
+      <path id="dlWheel" d="M-36 -10h6m59 0h6" stroke="#819187" stroke-width="2"/>
+     </g>
+    </g>
+    <g id="dlGlow" aria-hidden="true" pointer-events="none"></g>
+    <g id="dlPins"></g>
+   </svg>
+   <div id="dlMeter" hidden><span id="dlMeterText"></span><span class="dlTrack"><span id="dlFill"></span></span></div>
+  </div>
+  <div class="dlToolbox">
+   <div class="dlMaterials" role="group" aria-label="재료와 도구">
+    <button data-tool="road"><svg viewBox="0 0 32 24" aria-hidden="true"><rect x="1" y="5" rx="2" width="30" height="14" fill="#435762" stroke="#182e34"/><path d="M3 12H30" stroke="#fff1a1" stroke-width="2" stroke-dasharray="5 3"/></svg>도로</button>
+    <button data-tool="wood"><svg viewBox="0 0 32 24" aria-hidden="true"><g transform="rotate(-30 16 12)"><rect x="1" y="7" rx="2" width="30" height="10" fill="#f5b465" stroke="#7f4722" stroke-width="1.6"/><path d="M9 10H24M6 14H19" stroke="#c58240" stroke-width="1.6"/></g></svg>나무</button>
+    <button data-tool="erase"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M4 15L18 2 28 11 17 22H11Z" fill="#fff2d9" stroke="#414e46" stroke-width="2"/><path d="M12 8l6-6 10 9-6 6Z" fill="#f99b7e" stroke="#414e46" stroke-width="2"/></svg>지우개</button>
+   </div>
+   <div class="dlEdits"><button id="dlUndo" aria-label="한 번 되돌리기" title="한 번 되돌리기">↶ <span>한 번 뒤로</span></button><button id="dlReset" aria-label="이 미션의 처음 설계로" title="이 미션의 처음 설계로">↺ <span>처음 설계</span></button></div>
+   <button id="dlRun">▶ 출발!</button>
+  </div>
+  <div id="dlLine" role="status"></div>
+ </div>
+ <aside class="dlGuide">
+  <div class="dlPanel">
+   <div class="dlCaption"><span id="dlPhase"></span><span id="dlTries"></span></div>
+   <div aria-live="polite" aria-atomic="true"><h2 id="dlTitle"></h2><p id="dlHelp"></p></div>
+   <button id="dlNext" hidden></button>
+  </div>
+  <div class="dlCoach">
+   <div class="dlCoachTitle"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M10 20q0-3-3-6a9 9 0 1 1 14 0q-3 3-3 6z" fill="#ffd564" stroke="#704512" stroke-width="2"/><path d="M11 23h6m-5 3h4m-2-7v-6l-3-3m3 3 3-3" stroke="#704512" stroke-width="2" stroke-linecap="round" fill="none"/></svg>작은 힌트<span id="dlDots" aria-hidden="true"></span></div>
+   <p id="dlQ" aria-live="polite"></p>
+   <div class="dlHintButtons"><button id="dlHint">힌트 보기</button><button id="dlHide" hidden>접기</button></div>
+  </div>
+ </aside>
+</div>
+<div class="dlBottom">
+ <div class="dlLog"><b>배달 일지</b><div id="dlReport" aria-live="polite"></div></div>
+ <a href="#gameJournal">두 번의 주행 비교하기 →</a>
+</div>
+<details class="dlMore"><summary>조작법과 게임의 실험 조건</summary>
+<p>먼저 도구를 고르고, 두 점을 차례로 누르거나 한 점에서 다른 점으로 끌어요. 키보드로는 Tab과 Enter로 점을 선택하고 Esc로 취소할 수 있어요. 지우개로 양 끝 점을 누르면 도로나 나무를 돌려받아요. 회색 기둥과 아래 가로대는 고정돼 있어요. 첫 미션에서는 도로만 바꿀 수 있어요.</p>
+<p>나무 한 개를 비스듬히 넣은 것을 가새라고 해요. X는 가새 두 개예요. 가운데 교차점은 서로 묶여 있지 않아요. 차의 위치에 따라 바퀴가 누르는 힘을 가까운 위쪽 두 점에 나눠 주고 2차시 설계판과 같은 평면 트러스 모형으로 계산해요. 짐이 무거워지면 가새가 받는 힘은 어떻게 달라질까요?</p>
+<p>이 게임은 도로의 연결, 틀의 안정성, 가새의 힘만 판정해요. 가상 하중은 1·2번에서 10, 3번에서 16이고 각 가새의 한계는 12예요. 고정 부재와 도로는 충분히 튼튼하다고 가정해요. 붉은색은 주의할 곳을 뜻하고, 처짐과 흔들림은 관찰하기 쉽게 과장했어요. 주행 중에는 그 순간 가장 큰 힘을 받는 나무의 한계 대비 비율을, 도착하면 주행 중 가장 높았던 비율을 보여 줘요. 실제 다리의 안전이나 나무의 강도를 판단할 수 없어요.</p>
+<div class="dlMove"><button id="dlSend">이 모양을 2차시 A안에 넣기 →</button> <small>가새 배치만 바뀌어요. 설계판에서 한 번 되돌릴 수 있어요.</small></div>
+</details>
+<details class="dlMore dlClass"><summary>수업용 링크 · 힌트 범위 정하기</summary>
+<p>모둠에 맞는 링크를 복사해 나눠 주세요. 처음에는 예시까지 열어 두고, 다음 도전에서는 도움을 한 단계씩 줄여 보세요. 어느 링크를 열어도 같은 브라우저에서는 설계와 기록이 이어져요.</p>
+<div class="dlLevels"><a href="#delivery-1">질문만</a><a href="#delivery-2">질문과 위치</a><a href="#delivery">질문과 위치, 한 동작 예시</a></div>
+</details>
+</section>
+<section id="plan"><span class="tag">한 팀 3명 · 45분씩 6차시</span><h2>24 cm 트러스교 만들기</h2><p>길이 24 cm, 높이 6 cm, 옆면 중심 사이 폭 8 cm인 모형을 만듭니다. 한 팀에서 두 가지 설계를 검토하고 실제 모형은 하나를 완성하세요. 목표는 <b>정해진 하중에서 모양을 유지하고, 관찰한 변화를 설계로 설명하는 것</b>입니다.</p>
 <p><a href="#before">수업 전 10분 · 도로만 놓은 다리와 나무로 보강한 다리 비교하기 →</a></p><div class="six"><a href="#lesson1"><b>1 · 구조 관찰</b><small>사각형이 어떻게 기우는지 예측</small></a><a href="#lab"><b>2 · 가상 설계</b><small>설계 A·B 비교 후 제작안 확정</small></a><a href="#lesson3"><b>3 · 옆면 제작</b><small>가상 접합 후 첫 번째 옆면 제작</small></a><a href="#lesson4"><b>4 · 입체 조립</b><small>같은 옆면 두 장을 가로로 연결</small></a><a href="#lesson5"><b>5 · 하중 시험</b><small>가상 전단·압축 시험 후 실물 관찰</small></a><a href="#lesson6"><b>6 · 결과 발표</b><small>수치·관찰로 개선안 설명</small></a></div>
 <p class="small">이 파일을 같은 기기·브라우저에서 이어 열면 설계와 기록을 불러옵니다. 다른 기기로 옮기거나 공용 기기를 반납하기 전에는 6차시의 ‘설계·시험 기록 인쇄’에서 PDF로 보관하세요.</p></section>
 <section id="lesson1"><span class="tag">1차시 · 45분</span><h2>왜 다리에는 대각선이 있을까?</h2><p class="clock">그림에서 모양 찾기 8분 · 네모 틀 관찰 15분 · 힘의 종류 익히기 12분 · 예측과 역할 정하기 10분</p>
@@ -165,7 +432,7 @@ body{background:var(--paper);color:#1c3c34;line-height:1.68;letter-spacing:-.016
 <label class="formlab">예측과 관찰을 잇는 한 문장<textarea id="conclusion" data-note placeholder="화면에서는 …에 … N의 압축이 예상됐다. 실제로 … g에서 …을 관찰했다. 두 결과가 비슷하거나 다른 이유는 …일 수 있다."></textarea></label>
 <label class="formlab">다음 다리의 개선안<textarea id="improve" data-note placeholder="다음에는 …을 바꾸고, 비교를 위해 …는 그대로 두겠다."></textarea></label>
 <div class="toolbar"><button id="printReport" class="primary">설계·시험 기록 인쇄 / PDF</button><a href="#lab" class="btn">두 설계 다시 보기</a></div><p class="small">인쇄 기록에는 수업 전 주행 결과, 현재 A·B 비교, 확정 당시 도면과 하중 조건, 팀이 작성한 관찰 내용이 함께 들어갑니다.</p></section>
-<footer class="foot"><details><summary>수업 자료와 계산 방법의 출처</summary><p>수업 전에는 <a href="https://omnibus.tools/bridge-builder" target="_blank" rel="noopener noreferrer">omnibus · Bridge Builder</a>의 1·3단계를 이용합니다. 게임과 이 파일은 따로 열리며 주행 기록은 직접 입력합니다.</p><p>교량 모형의 하중을 탐구하는 참고 활동은 아래 원문에서 읽을 수 있어요. 이 수업에서는 팀당 모형 한 개를 양 끝에서 받치고 첫 이상 또는 교사 지정 상한에서 시험을 마칩니다. 6차시 구성, 가상 설계판과 제작 도면은 한국어 수업용으로 제작했습니다. <a href="https://www.teachengineering.org/activities/cub_trusses_lesson01_activity1">Truss Destruction 원문</a></p><p>가상 설계판은 평면 트러스의 직접강성법으로 각 부재의 축력을 계산합니다. <a href="https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_%28Roylance%29/02%3A_Simple_Tensile_and_Shear_Structures/2.01%3A_Trusses">David Roylance, Mechanics of Materials · Trusses</a></p><small>참고 활동 저작권 표기 · Copyright 2013 by Regents of the University of Colorado. The source of this material is the Teach Engineering digital library collection at www.TeachEngineering.org. All rights reserved. 참고 자료의 이용 범위는 원문에서 확인할 수 있어요. <a href="https://www.teachengineering.org/policies/termsofuse">이용 조건</a></small></details></footer></main></div>
+<footer class="foot"><details><summary>수업 자료와 계산 방법의 출처</summary><p>수업 전 게임 <a href="#delivery">강마을 배달 작전</a>은 이 수업을 위해 만든 다리 설계 게임입니다. 다른 다리 만들기 활동도 해 보려면 <a href="https://omnibus.tools/bridge-builder" target="_blank" rel="noopener noreferrer">omnibus · Bridge Builder ↗</a>를 열어 보세요.</p><p>교량 모형의 하중을 탐구하는 참고 활동은 아래 원문에서 읽을 수 있어요. 이 수업에서는 팀당 모형 한 개를 양 끝에서 받치고 첫 이상 또는 교사 지정 상한에서 시험을 마칩니다. 6차시 구성, 가상 설계판과 제작 도면은 한국어 수업용으로 제작했습니다. <a href="https://www.teachengineering.org/activities/cub_trusses_lesson01_activity1">Truss Destruction 원문</a></p><p>가상 설계판은 평면 트러스의 직접강성법으로 각 부재의 축력을 계산합니다. <a href="https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_%28Roylance%29/02%3A_Simple_Tensile_and_Shear_Structures/2.01%3A_Trusses">David Roylance, Mechanics of Materials · Trusses</a></p><small>참고 활동 저작권 표기 · Copyright 2013 by Regents of the University of Colorado. The source of this material is the Teach Engineering digital library collection at www.TeachEngineering.org. All rights reserved. 참고 자료의 이용 범위는 원문에서 확인할 수 있어요. <a href="https://www.teachengineering.org/policies/termsofuse">이용 조건</a></small></details></footer></main></div>
 <div id="pattern" aria-hidden="true"></div><div id="report" class="onlyprint" aria-hidden="true"></div><script>const $ = id => document.getElementById(id);
 const modes = ['none','up','down','cross'];
 const signs = {none:'없음',up:'／',down:'＼',cross:'X'};
@@ -594,13 +861,14 @@ function initializeBench(){
 const stepIds=['before','lesson1','lab','lesson3','lesson4','lesson5','lesson6'];
 const stepTitles=['수업 전 게임','구조 관찰','가상 설계','목재 접합','입체 조립','하중 시험','발표'];
 function showSection(){
- const target=document.getElementById(location.hash.slice(1));
+ const target=/^#delivery-[12]$/.test(location.hash)?$('delivery'):document.getElementById(location.hash.slice(1));
  const current=target?.closest('main>section')||$('before');
  for(const section of document.querySelectorAll('main>section'))section.hidden=section!==current;
  for(const a of document.querySelectorAll('.chapters a')){
   if(a.hash==='#'+current.id)a.setAttribute('aria-current','page');
   else a.removeAttribute('aria-current');
  }
+ delivery.visit();
  if(current.id!=='lesson5'){stopPlayback();renderRig();}
  if(current.id!=='lab')stopCar();
  recallNotes();
@@ -803,5 +1071,432 @@ function comparePairs(){
  });
  target.textContent=(match+1)+'번과 '+(bench.view+1)+'번을 비교해 봐요. 접착을 절반에서 전체로 넓혔을 때 '+description.join(', ')+'였어요. 먼저 변한 것이 접합부였나요, 나무 막대였나요?';
 }
+
+
+// 강마을 배달 작전 — the workbook and the game share one physical model.
+const delivery=(()=>{
+ const root=$('delivery'), board=$('dlBoard'), letters='ABCDEFGHIJ';
+ const key=storageKey+':delivery-v1', limit=12;
+ const slots=[0,1,2,3], simple=['down','up','down','up'];
+ const missions=[
+  {load:10,wood:4,cargo:'편지 한 통',goal:'끊긴 두 곳에 도로를 놓아 주세요.',title:'도로를 연결해요',help:'오른쪽 빨간 깃발까지 편지를 배달해요. A를 누르고 옆의 B를 눌러 보세요. 건너편에도 빈 곳이 있나요?'},
+  {load:10,wood:4,cargo:'동화책 한 묶음',goal:'먼저 출발해 보고, 나무로 보강해요.',title:'이대로 건널 수 있을까?',help:'아직 나무를 넣지 말고 출발해 보세요. 차가 움직이면 도로 아래의 네모가 어떻게 변하나요?'},
+  {load:16,wood:6,cargo:'무거운 책 상자',goal:'나무 여섯 개 안에서 배달을 마쳐요.',title:'어느 칸이 힘들까?',help:'짐이 더 무거워졌어요. 먼저 이 다리로 달려 보고, 멈춘 위치와 힘이 몰린 나무의 위치를 비교해 보세요.'}
+ ];
+ const fresh=i=>({road:i===0?[false,true,true,false]:[true,true,true,true],bays:i===1?Array(4).fill('none'):[...simple]});
+ const copy=d=>({road:d.road.slice(),bays:d.bays.slice()});
+ const count=d=>d.bays.reduce((n,b)=>n+(b==='cross'?2:b==='none'?0:1),0);
+ const valid=(d,i)=>validDesign(d?.bays)&&Array.isArray(d.road)&&d.road.length===4&&d.road.every(x=>typeof x==='boolean')&&count(d)<=missions[i].wood;
+ const records=missions.map((m,i)=>({...fresh(i),tries:0,won:false,edited:false,undo:[],initial:fresh(i)}));
+ let stage=0,tool='road',chosen=null,step=0,outcome=null,scene=null,guide=null,drag=null,frame=0,running=false;
+ let tracked={},maxHints=3;
+ try{
+  const data=JSON.parse(localStorage.getItem(key));
+  if(data&&[0,1,2].includes(data.stage)){
+   stage=data.stage;
+   records.forEach((r,i)=>{
+    const v=data.records?.[i];
+    if(!valid(v,i))return;
+    Object.assign(r,copy(v),{won:v.won===true,tries:Number.isSafeInteger(v.tries)?v.tries:0,edited:v.edited===true});
+    if(valid(v.initial,i))r.initial=copy(v.initial);
+    if(Array.isArray(v.undo))r.undo=v.undo.filter(d=>valid(d,i)).slice(-32).map(copy);
+   });
+   for(const k of ['run0','run1'])if(typeof data.tracked?.[k]==='string')tracked[k]=data.tracked[k];
+  }
+ }catch{}
+ function persist(){
+  try{localStorage.setItem(key,JSON.stringify({stage,records,tracked}));}
+  catch{$('storeMsg').textContent='이 기기에서는 게임 기록을 저장할 수 없어요.';}
+ }
+ const d=()=>records[stage], mission=()=>missions[stage];
+ const px=i=>200+i%5*140,py=i=>i<5?182:310;
+ const endpoints=(b,side)=>side==='road'?[b,b+1]:side==='up'?[b+5,b+1]:[b,b+6];
+ const other=side=>side==='up'?'down':'up';
+ function kind(a,b){
+  if(Math.abs(a%5-b%5)!==1||a>=5&&b>=5)return null;
+  if(a%5>b%5)[a,b]=[b,a];
+  return {bay:a%5,side:a>=5?'up':b>=5?'down':'road'};
+ }
+ function exists(b,s){return s==='road'?d().road[b]:[s,'cross'].includes(d().bays[b]);}
+ const bars=b=>b==='cross'?['up','down']:b==='none'?[]:[b];
+ const diagBay=m=>Math.min(m.a%5,m.b%5);
+ const diagSide=m=>m.a<5?'up':'down';
+ // A point load between nodes gives linear interpolation of the two solutions.
+ // Find the first threshold crossing analytically, independent of animation FPS.
+ function inspect(layout,load){
+  const gap=layout.road.indexOf(false);
+  if(gap>=0)return {type:'gap',bay:gap,x:px(gap)-37};
+  const missing=layout.bays.indexOf('none');
+  const first=analyze(layout.bays,0,load);
+  if(!first.stable)return {type:'rack',bay:Math.max(0,missing),x:px(Math.max(0,missing))+54};
+  const samples=[first,...[1,2,3,4].map(i=>analyze(layout.bays,i,load))];
+  let fail=null,peak=0;
+  for(let j=13;j<first.members.length;j++){
+   for(let i=0;i<4;i++){
+    const m=samples[i+1].members[j],a=samples[i].members[j].force,b=m.force;
+    peak=Math.max(peak,Math.abs(a),Math.abs(b));
+    if(Math.abs(b)<=limit+1e-7||Math.abs(a)>limit+1e-7)continue;
+    const x=px(i)+140*(Math.sign(b)*limit-a)/(b-a);
+    if(!fail||x<fail.x)fail={type:'strain',x,bay:diagBay(m),side:diagSide(m),force:Math.sign(b)};
+   }
+  }
+  return {...(fail||{type:'win',x:886}),samples,peak};
+ }
+ // A hint describes one action on this bridge. It never changes the layout.
+ function cue(){
+  const trial=scene;
+  let b=trial.bay,s=trial.type==='gap'?'road':trial.type==='strain'?other(trial.side):b%2?'up':'down';
+  let mode=s==='road'?'road':'wood',type=trial.type;
+  if(type==='win')return {type,b:-1,ids:[],lines:[
+   '출발하기 전에 차가 어디에서 다리를 가장 세게 누를지 예상해 보세요.',
+   '차가 강 한가운데를 지나는 순간과 강둑 가까이에 있을 때를 비교해 보세요.',
+   '출발 버튼을 누른 뒤 가장 많이 처진 곳을 손가락으로 짚어 보세요.']};
+  if(mode==='wood'&&count(d())>=mission().wood){
+   // Test a single removal. Keep crossed bays that need both members for this load.
+   b=slots.find(i=>{
+    if(d().bays[i]!=='cross')return false;
+    const test=copy(d());test.bays[i]='down';
+    test.bays=test.bays.map(v=>v==='none'?'down':v);
+    const solved=inspect(test,mission().load);
+    return solved.samples?.every(r=>r.members.slice(13).every(m=>diagBay(m)!==i||Math.abs(m.force)<=limit+1e-7));
+   });
+   if(b===undefined)b=slots.find(i=>d().bays[i]==='cross');
+   type='stock';s='up';mode='erase';
+  }
+  const ids=endpoints(b,s);
+  const questions={
+   gap:['바퀴가 굴러가는 높이를 따라가 보세요. 길이 끊긴 곳이 있나요?','테두리 안에서 위쪽 두 점 사이를 살펴보세요.'],
+   rack:['네모를 옆으로 밀면 모양이 바뀌어요. 어떤 선 하나를 넣으면 삼각형 두 개가 될까요?','테두리 안의 네모에서 서로 마주 보는 두 모서리를 찾아보세요.'],
+   strain:['힘이 몰리는 나무를 다른 나무가 함께 받쳐 줄 수 있을까요?','테두리 안에 있는 나무와 반대 방향으로 하나 더 놓으면 어떤 모양이 될까요?'],
+   stock:['나무를 모두 썼어요. 두 개를 쓴 칸 중 하나만 있어도 되는 곳이 있을까요?','테두리 안의 X에서 한 개를 빼도 삼각형 두 개가 남아요. 이 나무를 다른 곳에 써 보세요.']
+  };
+  const action=mode==='erase'?'지우개':mode==='road'?'도로':'나무';
+  return {type,b,ids,mode,lines:[...questions[type],action+' 도구를 고르고 '+letters[ids[0]]+' → '+letters[ids[1]]+' 순서로 눌러 보세요. '+(type==='stock'?'한 개를 돌려받아요.':'직접 이은 뒤 달려 보세요!')]};
+ }
+ function line(msg,warn=false){$('dlLine').textContent=msg;$('dlLine').dataset.warn=warn?'yes':'no';}
+ function instruction(){
+  if(chosen!==null)return letters[chosen]+' 선택됨 · 이어 줄 다른 점을 누르세요. 같은 점을 누르면 취소돼요.';
+  if(tool==='erase')return '지울 선의 양 끝 점을 차례로 눌러요. 회색 뼈대는 고정돼요.';
+  if(tool==='road')return '도로 · 위쪽 줄에서 이웃한 두 점을 누르거나 끌어 이어요.';
+  return '나무 · 한 칸 안에서 대각선으로 마주 보는 두 점을 이어요.';
+ }
+ const buttons=sel=>Array.from(root.querySelectorAll(sel));
+ const stageBtns=buttons('[data-stage]'),tools=buttons('[data-tool]');
+ function syncTools(){
+  stageBtns.forEach((btn,i)=>{
+   btn.setAttribute('aria-pressed',String(stage===i));btn.disabled=running;
+   btn.querySelector('i').textContent=records[i].won?'✓':i+1;
+   btn.setAttribute('aria-label',(i+1)+'번 '+btn.lastChild.textContent+(records[i].won?' 완료':''));
+  });
+  for(const btn of tools){
+   btn.setAttribute('aria-pressed',String(tool===btn.dataset.tool));
+   btn.disabled=running||stage===0&&btn.dataset.tool==='wood';
+  }
+  $('dlStock').textContent=stage===0?'도로 '+d().road.filter(Boolean).length+' / 4칸':'남은 나무 '+(mission().wood-count(d()))+'개';
+  $('dlTries').textContent='주행 '+d().tries+'회';
+  $('dlUndo').disabled=running||!d().undo.length;
+  $('dlReset').disabled=running;$('dlSend').disabled=running||d().road.includes(false);
+  $('dlAim').textContent=stage===1&&count(d())?'나무로 보강한 뒤 다시 출발해요.':mission().goal;
+  $('dlRun').textContent=running?'■ 정지':outcome?'▶ 재출발':'▶ 출발!';
+  $('dlRun').dataset.driving=running?'yes':'no';
+  $('dlNext').hidden=outcome!=='win';
+  $('dlNext').textContent=['다음 배달 →','무거운 짐에 도전 →','내 기록장으로 →'][stage];
+  $('dlReport').textContent=[state.notes.run0?'도로만　'+state.notes.run0:'',state.notes.run1?'나무 추가　'+state.notes.run1:''].filter(Boolean).join('　·　')||'2번 미션에서 보강 전과 후의 주행을 비교해요.';
+ }
+ function panel(){
+  const m=mission(),r=d(),won=outcome==='win';
+  let phase='미션 '+(stage+1)+' / 3',title=m.title,explain=m.help;
+  if((r.edited||r.tries)&&!(stage===1&&!count(r)&&!state.notes.run0)){
+   if(stage===0){title=r.road.includes(false)?'남은 길을 찾아봐요':'편지를 보낼 준비 완료!';explain='위쪽 길이 강 양쪽으로 이어졌는지 확인하고 출발해 보세요.';}
+   if(stage===1){title='모양을 지키는 방법';explain='나무를 비스듬히 넣고 다시 출발해요. 앞서 흔들리던 곳을 지나갈 수 있나요?';}
+   if(stage===2){title='한 번에 한 곳씩';explain='어떤 나무에 힘이 몰리는지 확인하고 필요한 곳에 나무를 더 놓으세요. 지우개로 다른 칸에서 가져와도 돼요.';}
+  }
+  if(running){phase='배달 중';title='차를 따라가 보세요';explain='바퀴 아래의 도로와 나무에 어떤 변화가 생기는지 살펴보세요.';}
+  else if(outcome){
+   phase=won?'배달 성공 ✓':'잠깐 관찰해요';
+   const info={
+    gap:['길 앞에서 멈췄어요','앞바퀴가 닿는 높이를 확인해요. 아래에 나무가 있어도 위에 길이 없으면 지나갈 수 없어요.'],
+    rack:['네모가 기울었어요','이음점이 돌아가면서 네모가 옆으로 밀렸어요. 한 칸을 고친 뒤 다시 달려서 멈추는 곳을 비교해요.'],
+    strain:['나무 한 개가 한계에 닿았어요','빨간 나무가 '+(scene.force>0?'양쪽으로 당겨졌어요(인장).':'양끝에서 눌렸어요(압축).')+' 힘을 나눠 받을 방법을 생각해 봐요.'],
+    win:[
+     ['첫 편지가 도착했어요!','바퀴는 도로 위를 달렸고, 아래에는 나무가 받쳐 주고 있었어요. 그 나무가 없어도 될까요?'],
+     ['동화책을 배달했어요!','네모를 삼각형으로 나누니 모양을 잘 지켰어요. 같은 다리에 더 무거운 짐을 실어 볼까요?'],
+     ['책 상자도 도착했어요!','X 모양을 넣은 곳에서 두 나무가 힘을 나눠 받았어요. 같은 나무 여섯 개를 다르게 놓아도 성공할까요?']
+    ][stage]
+   }[outcome];[title,explain]=info;
+  }
+  $('dlPhase').textContent=phase;$('dlTitle').textContent=title;$('dlHelp').textContent=explain;
+  $('dlPhase').closest('.dlPanel').dataset.result=won?'win':outcome?'stop':'edit';
+ }
+ function hints(){
+  const wasWin=outcome==='win',hint=$('dlHint');
+  $('dlDots').textContent='●'.repeat(step)+'○'.repeat(maxHints-step);
+  $('dlQ').textContent=running?'차가 멈추면 그 자리에서 힌트를 열 수 있어요.':wasWin?['이 다리에서 도로와 나무는 각각 어떤 일을 했나요?','나무 한 개를 뺀다면 어느 칸에서 먼저 변화가 생길까요?','어느 칸의 나무 두 개가 힘을 나눠 받았나요?'][stage]:step?guide.lines[step-1]:['','질문을 읽고 스스로 해결해 봐요. 감점은 없어요.','질문을 읽고 필요하면 위치까지 확인해요. 감점은 없어요.','막히면 한 단계씩 열어 보세요. 힌트를 써도 감점은 없어요.'][maxHints];
+  hint.hidden=wasWin||running;hint.textContent=step===maxHints?'힌트 닫기':['1 · 질문 열기',guide?.type==='win'?'2 · 관찰할 곳':'2 · 한 칸 표시','3 · 한 동작 보기'][step];
+  $('dlHide').hidden=!step||step===maxHints||wasWin||running;
+ }
+
+ const pins=Array.from({length:10},(_,i)=>({x:px(i),y:py(i)}));
+ const touch=matchMedia('(max-width:620px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
+ const pinLayer=$('dlPins'),van=$('dlVan'),fx=$('dlGlow');
+ pinLayer.innerHTML=pins.map((p,i)=>'<g data-pin="'+i+'" role="button" tabindex="0" aria-label="'+(i<5?'위':'아래')+'쪽 '+letters[i]+' 점"><circle r="53" fill="transparent"/><circle r="30" class="dlRing" fill="none"/><circle class="dlCore" stroke="#1c4945" stroke-width="4"/><text text-anchor="middle" font-weight="900" font-family="Arial,sans-serif" pointer-events="none">'+letters[i]+'</text></g>').join('');
+ const nodes=[...pinLayer.children];
+ function pinArt(){
+  const size=touch.matches?30:21;
+  nodes.forEach((node,i)=>{
+   const sel=i===chosen, suggested=step===3&&guide?.ids.includes(i);
+   const circle=node.children[2],txt=node.lastElementChild;
+   node.setAttribute('aria-pressed',String(sel));node.setAttribute('tabindex',running?'-1':'0');
+   node.children[1].setAttribute('r',size+6);circle.setAttribute('r',size);
+   circle.setAttribute('fill',sel?'#ffc13d':suggested?'#fff4a0':i<5?'#fffefa':'#d0f1e4');
+   txt.setAttribute('font-size',size*1.18);txt.setAttribute('y',size*.41);txt.setAttribute('fill','#153e36');
+  });
+ }
+ // The movable load is rendered from the nodal displacements at the nearest two joints.
+ // For a mechanism there is no finite elastic solution; show the racking motion schematically.
+ function coordinates(x,amount=0){
+  const samples=scene.samples,t=Math.max(0,Math.min(4,(x-200)/140)),i=Math.min(3,Math.floor(t)),f=t-i;
+  const interp=j=>samples[i].displacements[j]*(1-f)+samples[i+1].displacements[j]*f;
+  return pins.map((p,j)=>{
+   const n=(j+5)%10;
+   if(samples&&x>=200&&x<=760)return {x:p.x+interp(2*n)*.00095,y:p.y-interp(2*n+1)*.00103};
+   if(amount&&scene.type==='rack'){
+    const b=scene.bay,k=j%5;
+    const w=k<=b?k/Math.max(1,b):(5-k)/(4-b);
+    return {x:p.x+(j<5?1:-.3)*amount*23*(k===b||k===b+1?1:.28),y:p.y+amount*(k===b+1?26:w*5)*(j<5?1:.48)};
+   }
+   return p;
+  });
+ }
+ const segment=(p,q,color,width,extra='')=>'<line x1="'+p.x+'" y1="'+p.y+'" x2="'+q.x+'" y2="'+q.y+'" stroke="'+color+'" stroke-width="'+width+'" '+extra+'/>';
+ const glow=(p,r,color)=>'<circle class="dlCue" cx="'+p.x+'" cy="'+p.y+'" r="'+r+'" fill="none" stroke="'+color+'" stroke-width="7"/>';
+ let current=pins;
+ function updateMeter(x){
+  const meter=$('dlMeter'),visible=scene.samples&&(running||outcome);
+  meter.hidden=!visible;
+  if(!visible)return;
+  let load=0;
+  if(outcome)load=outcome==='win'?scene.peak:limit;
+  else if(x>=200&&x<=760){
+   const t=(x-200)/140,i=Math.min(3,Math.floor(t)),f=t-i;
+   const left=scene.samples[i].members,right=scene.samples[i+1].members;
+   for(let j=13;j<left.length;j++)load=Math.max(load,Math.abs(left[j].force*(1-f)+right[j].force*f));
+  }
+  const pct=Math.min(100,Math.round(100*load/limit));
+  $('dlMeterText').textContent=(outcome?'나무에 걸린 최대 힘':'나무에 걸린 힘')+' · 한계의 '+pct+'%';
+  $('dlFill').style.width=pct+'%';$('dlFill').style.background=pct===100?'#b43920':pct>85?'#d7881f':'#23815d';
+ }
+ function draw(x=110,amount=0){
+  updateMeter(x);
+  const ps=current=coordinates(x,amount),r=d(),type=scene.type;
+  let art='',angle=0,dy=0;
+  for(let i=0;i<5;i++){
+   art+=segment(ps[i],ps[i+5],'#496a68',14)+segment(ps[i],ps[i+5],'#90a8a0',6);
+   if(i<4)art+=segment(ps[i+5],ps[i+6],'#405e5c',15)+segment(ps[i+5],ps[i+6],'#94b4a8',6);
+  }
+  for(const b of slots){
+   for(const side of bars(r.bays[b])){
+    const [a,z]=endpoints(b,side),hot=amount&&type==='strain'&&scene.bay===b&&scene.side===side;
+    art+=segment(ps[a],ps[z],hot?'#9b301d':'#824218',19)+segment(ps[a],ps[z],hot?'#ff6341':'#f4ab59',12)+segment(ps[a],ps[z],hot?'#fff3cd':'#ffd493',3,'stroke-dasharray="22 14"');
+   }
+   if(r.road[b])art+=segment(ps[b],ps[b+1],'#213e43',18)+segment(ps[b],ps[b+1],'#40575b',12)+segment(ps[b],ps[b+1],'#ffe18e',3,'stroke-dasharray="15 10"');
+   else art+=segment(ps[b],ps[b+1],'#75968b',2.5,'stroke-dasharray="5 8"');
+   if(x>=ps[b].x&&x<ps[b+1].x){
+    const slope=(ps[b+1].y-ps[b].y)/(ps[b+1].x-ps[b].x);
+    dy=ps[b].y-182+(x-ps[b].x)*slope;angle=Math.atan(slope)*180/Math.PI;
+   }
+  }
+  $('dlSpan').innerHTML=art;
+  van.setAttribute('transform','translate('+x+' '+(174+dy)+') rotate('+angle+')');
+  nodes.forEach((node,i)=>node.setAttribute('transform','translate('+ps[i].x+' '+ps[i].y+')'));
+  pinLayer.style.pointerEvents=running?'none':'';
+  pinLayer.setAttribute('opacity',running?'.16':'1');
+ }
+ function effects(){
+  let g='';
+  if(outcome==='win'){
+   g='<g class="dlTwinkle">'+[[787,88],[846,43],[918,62],[729,49],[807,38]].map(([x,y],i)=>'<path d="M0 -14L4 -4 13 0 4 4 0 14 -4 4 -13 0 -4 -4Z" transform="translate('+x+' '+y+')" fill="'+(i%2?'#ff9a32':'#ffdb4d')+'" stroke="#fff" stroke-width="2"/>').join('')+'</g>';
+  }else if(step>=2&&guide.b>=0){
+   const b=guide.b,road=guide.type==='gap';
+   g='<rect x="'+(px(b)-39)+'" y="138" width="218" height="'+(road?88:222)+'" rx="32" fill="#ffe27a" fill-opacity=".13" stroke="#995012" stroke-width="6" stroke-dasharray="14 7"/>';
+   if(step===3){
+    const [p,q]=guide.ids.map(i=>current[i]),color=guide.mode==='erase'?'#c23030':'#14624c';
+    g+=segment(p,q,'#fff',13)+segment(p,q,color,8,'stroke-dasharray="15 10"')+glow(p,37,color)+glow(q,37,color);
+   }
+  }else if(outcome){
+   const b=scene.bay;
+   if(outcome!=='strain')g+='<rect x="'+(px(b)-29)+'" y="143" width="198" height="'+(outcome==='gap'?78:217)+'" rx="24" fill="#ec6342" fill-opacity=".09" stroke="#c03b20" stroke-width="5" stroke-dasharray="10 8"/>';
+   const x=px(b)+70,y=outcome==='strain'?243:outcome==='gap'?182:255;
+   g+='<circle cx="'+x+'" cy="'+y+'" r="22" fill="#b8341d" stroke="#fffbec" stroke-width="4"/><text x="'+x+'" y="'+(y+11)+'" fill="white" text-anchor="middle" font-size="31" font-weight="900">!</text>';
+  }
+  if(chosen!==null)g+=glow(current[chosen],touch.matches?39:29,'#dd771b');
+  fx.innerHTML=g;
+ }
+ function refresh(){
+  scene=inspect(d(),mission().load);guide=cue();
+  $('dlLoad').textContent=mission().cargo;
+  $('dlParcel').innerHTML=stage===0?'<path d="M-34 -41h27v19h-27Z" fill="#fff7df"/><path d="M-34 -41l13 11 14-11" fill="none"/>':stage===1?'<path d="M-36 -42h27v20h-27Z" fill="#f7f8dc"/><path d="M-22 -41v20" stroke="#237564" stroke-width="4"/>':'<path d="M-35 -43h28v22h-28Z" fill="#ed9654"/><path d="M-22 -43v22" stroke="#ffeca7" stroke-width="7"/>';
+  syncTools();panel();hints();pinArt();draw();effects();line(instruction());
+ }
+ function clearChoice(){chosen=null;step=0;outcome=null;drag=null;}
+ function change(layout,msg){
+  const r=d();r.undo.push(copy(r));if(r.undo.length>32)r.undo.shift();
+  Object.assign(r,copy(layout));r.edited=true;
+  clearChoice();refresh();persist();line(msg);
+ }
+ function connect(a,z){
+  const k=kind(a,z);
+  chosen=null;
+  function no(msg){pinArt();effects();line(msg,true);}
+  if(!k)return no('한 칸 안에서만 이어요. 아래 가로대와 세로 기둥은 고정돼요.');
+  const {bay:b,side:s}=k,has=exists(b,s);
+  if(stage===0&&s!=='road')return no('첫 미션에서는 도로만 바꿀 수 있어요. 위쪽 두 점을 이어요.');
+  if(tool==='road'&&s!=='road')return no('도로는 위쪽 두 점을 이어요. 비스듬한 선은 나무로 만들어요.');
+  if(tool==='wood'&&s==='road')return no('나무는 대각선으로 놓아요. 위쪽 한 점과 비스듬히 마주 보는 아래쪽 점을 이어요.');
+  if(tool==='erase'&&!has)return no('두 점 사이에 지울 선이 없어요. 이미 놓은 선의 양 끝을 누르세요.');
+  if(tool!=='erase'&&has)return no('이미 이은 곳이에요. 바꾸고 싶다면 지우개로 양 끝을 누르세요.');
+  if(tool==='wood'&&count(d())>=mission().wood)return no('남은 나무가 없어요. 지우개로 다른 곳의 나무를 가져오세요.');
+  const next=copy(d());
+  if(s==='road')next.road[b]=!has;
+  else next.bays[b]=has?next.bays[b]==='cross'?other(s):'none':next.bays[b]==='none'?s:'cross';
+  const label=letters[a]+'–'+letters[z];
+  change(next,label+(has?' 지웠어요. ':s==='road'?' 도로를 이었어요. ':' 나무를 놓았어요. ')+(has?'다른 곳에 써 보세요.':!next.road.includes(false)&&s==='road'?'출발해 볼까요?':'이대로 달려 봐도 좋아요.'));
+ }
+ function pick(i){
+  if(running)return;
+  if(chosen!==null&&chosen!==i)return connect(chosen,i);
+  chosen=chosen===i?null:i;pinArt();effects();line(instruction());
+ }
+ function pinAt(e){
+  const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(board.getScreenCTM().inverse());
+  return {pt,i:current.findIndex(p=>Math.hypot(pt.x-p.x,pt.y-p.y)<57)};
+ }
+ board.addEventListener('pointerdown',e=>{
+  const hit=e.target.closest('[data-pin]');
+  if(!hit||running||!e.isPrimary||e.button!==0)return;
+  drag={from:Number(hit.dataset.pin),id:e.pointerId};
+  board.setPointerCapture(e.pointerId);
+ });
+ board.addEventListener('pointermove',e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  const {pt,i}=pinAt(e),p=current[drag.from];
+  if(Math.hypot(pt.x-p.x,pt.y-p.y)<16)return;
+  fx.innerHTML=segment(p,i<0?pt:current[i],tool==='erase'?'#b8341d':'#17694e',8,'stroke-dasharray="12 8"')+glow(p,32,'#f08c27');
+ });
+ board.addEventListener('pointerup',e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  const {i}=pinAt(e),a=drag.from;drag=null;
+  if(i<0){effects();line('끝점을 놓쳤어요. 두 점을 차례로 눌러도 돼요.');}
+  else if(i===a)pick(i);else connect(a,i);
+ });
+ board.addEventListener('pointercancel',()=>{drag=null;effects();});
+ board.addEventListener('click',e=>{
+  const pin=e.target.closest('[data-pin]');
+  if(pin&&e.detail===0)pick(Number(pin.dataset.pin));
+ });
+ board.addEventListener('keydown',e=>{
+  const pin=e.target.closest('[data-pin]');
+  if(pin&&['Enter',' '].includes(e.key)){e.preventDefault();if(!e.repeat)pick(Number(pin.dataset.pin));}
+ });
+ document.addEventListener('keydown',e=>{if(!root.hidden&&!running&&e.key==='Escape'){chosen=null;drag=null;pinArt();effects();line(instruction());}});
+ touch.addEventListener('change',pinArt);
+
+ for(const k of ['run0','run1'])$(k).addEventListener('input',e=>{
+  if(e.isTrusted){delete tracked[k];persist();}
+ });
+ function saveComparison(){
+  if(stage!==1||d().road.includes(false))return;
+  const k=count(d())?'run1':'run0',v=outcome==='win'?'깃발까지 건넜다':'건너다가 멈췄다';
+  // Respect earlier handwritten choices. Only replace an empty or game-managed result.
+  if(!state.notes[k]||state.notes[k]===tracked[k]){
+   tracked[k]=v;$(k).value=v;$(k).dispatchEvent(new Event('input',{bubbles:true}));
+  }
+ }
+ function finish(){
+  running=false;frame=0;outcome=scene.type;
+  const r=d();r.tries++;
+  if(outcome==='win'){
+   r.won=true;
+   if(stage===1&&!records[2].edited&&!records[2].tries){
+    const base=copy(r);
+    Object.assign(records[2],base,{initial:copy(base)});
+   }
+  }
+  saveComparison();persist();syncTools();panel();hints();pinArt();draw(scene.x,1);effects();
+  line(outcome==='win'?'배달 성공! '+(stage===0?'길이 끊김 없이 이어졌어요.':'나무 '+count(r)+'개로 건넜어요.'):
+   outcome==='gap'?'도로가 끊겼어요. 위쪽 길을 연결하고 다시 출발해요.':
+   outcome==='rack'?'표시한 네모가 기울었어요. 두 점을 골라 보강해 보세요.':
+   '빨간 나무에 힘이 몰렸어요. 나무를 어디에 더 놓을까요?',outcome!=='win');
+ }
+ function stop(){
+  if(!running)return;
+  cancelAnimationFrame(frame);running=false;frame=0;clearChoice();refresh();
+ }
+ function drive(){
+  if(running){stop();return;}
+  clearChoice();running=true;syncTools();panel();hints();pinArt();draw();effects();
+  line('배달 중 · 차가 지나가는 곳의 다리 모양을 관찰해요.');
+  const start=performance.now(),duration=reduced.matches?350:Math.max(720,(scene.x-110)*5.2);
+  const endMotion=reduced.matches?0:scene.type==='rack'?500:0;
+  function tick(now){
+   if(!running)return;
+   const t=Math.max(0,now-start),ratio=Math.min(1,t/duration);
+   if(t>=duration+endMotion){finish();return;}
+   const squeeze=endMotion?Math.max(0,(t-duration)/endMotion):0;
+   if(!reduced.matches)draw(110+(scene.x-110)*ratio,Math.sin(squeeze*Math.PI/2));
+   frame=requestAnimationFrame(tick);
+  }
+  frame=requestAnimationFrame(tick);
+ }
+ function enter(i){
+  if(running)return;
+  stage=i;tool=stage===0||d().road.includes(false)?'road':'wood';
+  clearChoice();refresh();persist();
+ }
+ stageBtns.forEach((btn,i)=>btn.onclick=()=>enter(i));
+ tools.forEach(btn=>btn.onclick=()=>{
+  tool=btn.dataset.tool;chosen=null;drag=null;
+  pinArt();effects();syncTools();line(instruction());
+ });
+ $('dlHint').onclick=()=>{
+  step=(step+1)%(maxHints+1);chosen=null;
+  if(step===3&&guide.mode)line('도구를 고른 다음 점선 양 끝을 눌러 보세요.');
+  else line(instruction());
+  hints();pinArt();effects();
+ };
+ $('dlHide').onclick=()=>{step=0;hints();pinArt();effects();line(instruction());};
+ $('dlRun').onclick=drive;
+ $('dlNext').onclick=()=>{
+  if(stage<2){enter(stage+1);root.scrollIntoView({block:'start',behavior:'instant'});}
+  else location.hash='gameJournal';
+ };
+ $('dlUndo').onclick=()=>{
+  const last=d().undo.pop();if(!last)return;
+  Object.assign(d(),last);clearChoice();refresh();persist();line('바로 전 설계로 돌아왔어요. '+instruction());
+ };
+ $('dlReset').onclick=()=>{
+  tool=stage===0?'road':'wood';
+  change(d().initial,'이 미션의 처음 설계예요. 주행 기록은 남아 있어요.');
+ };
+ $('dlSend').onclick=()=>{
+  if(running||d().road.includes(false))return;
+  rememberDesign();state.active='A';state.designs.A=d().bays.slice();render();save();location.hash='lab';
+ };
+ function visit(){
+  const here=!root.hidden;
+  if(here){
+   const next=location.hash==='#delivery-1'?1:location.hash==='#delivery-2'?2:3;
+   if(next!==maxHints){maxHints=next;step=0;chosen=null;hints();pinArt();effects();if(!running)line(instruction());}
+   document.querySelectorAll('#before a[href^="#delivery"]').forEach(a=>a.setAttribute('href',location.hash));
+   buttons('.dlLevels a').forEach(a=>a.hash===location.hash?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  }
+  document.body.classList.toggle('playing',here);
+  if(!here){stop();chosen=null;drag=null;}else{syncTools();pinArt();effects();if(!running&&!outcome)line(instruction());}
+ }
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+ window.addEventListener('pagehide',stop);
+ tool=stage===0||d().road.includes(false)?'road':'wood';refresh();
+ return {visit};
+})();
 
 initialize();initializeBench();initializeCourse();</script></body></html>
