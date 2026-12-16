@@ -93,6 +93,10 @@ body.playing{background:#f5f5ea}
 #delivery #dlRun[data-driving=yes]{background:#a93d24;color:white;border-color:#89301e;box-shadow:none}
 #dlLine{color:#35574d;min-height:44px;padding:3px 17px 14px;font-size:.94rem;font-weight:600;line-height:1.55}
 #dlLine[data-warn=yes]{color:#a43617}
+.dlPlayback{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 14px;background:#edf3e9;color:#234c42;font-size:.88rem;font-weight:700}
+.dlPlayback select{width:auto;padding:5px 8px;font-weight:700}
+.dlPlayback label{display:flex;align-items:center;gap:6px}
+@media(max-width:480px){.dlPlayback{font-size:.8rem;padding:6px 9px;flex-wrap:wrap}}
 .dlGuide{display:grid;gap:13px}
 .dlPanel,.dlCoach{padding:19px 20px}
 .dlPanel[data-result=win]{background:#e2f4d9;border-color:#98bf95}
@@ -304,9 +308,13 @@ body.playing{background:#f5f5ea}
       <path d="M-56 -13H54V-7H-56Z" fill="#485456"/><path d="M47 -18h5" stroke="#fffac6" stroke-linecap="round" stroke-width="5"/>
       <g fill="#203947"><circle cx="-33" cy="-10" r="10"/><circle cx="32" cy="-10" r="10"/></g>
       <g fill="#fff4d9" stroke="none"><circle cx="-33" cy="-10" r="5"/><circle cx="32" cy="-10" r="5"/></g>
-      <path id="dlWheel" d="M-36 -10h6m59 0h6" stroke="#819187" stroke-width="2"/>
+      <g stroke="#384c49" stroke-width="2.5">
+       <path id="dlRear" d="M-33 -17v14m-7 -7h14"/>
+       <path id="dlFront" d="M32 -17v14m-7 -7h14"/>
+      </g>
      </g>
     </g>
+    <g id="dlSplash" aria-hidden="true" pointer-events="none"></g>
     <g id="dlGlow" aria-hidden="true" pointer-events="none"></g>
     <g id="dlPins"></g>
    </svg>
@@ -320,6 +328,10 @@ body.playing{background:#f5f5ea}
    </div>
    <div class="dlEdits"><button id="dlUndo" aria-label="한 번 되돌리기" title="한 번 되돌리기">↶ <span>한 번 뒤로</span></button><button id="dlReset" aria-label="이 미션의 처음 설계로" title="이 미션의 처음 설계로">↺ <span>처음 설계</span></button></div>
    <button id="dlRun">▶ 출발!</button>
+  </div>
+  <div class="dlPlayback">
+   <span id="dlWeight"></span>
+   <label>주행 보기<select id="dlSpeed"><option value="1">보통 속도</option><option value="0.5">천천히</option><option value="0">결과만 보기</option></select></label>
   </div>
   <div id="dlLine" role="status"></div>
  </div>
@@ -343,7 +355,7 @@ body.playing{background:#f5f5ea}
 <details class="dlMore"><summary>조작법과 게임의 실험 조건</summary>
 <p>먼저 도구를 고르고, 두 점을 차례로 누르거나 한 점에서 다른 점으로 끌어요. 키보드로는 Tab과 Enter로 점을 선택하고 Esc로 취소할 수 있어요. 지우개로 양 끝 점을 누르면 도로나 나무를 돌려받아요. 회색 기둥과 아래 가로대는 고정돼 있어요. 첫 미션에서는 도로만 바꿀 수 있어요.</p>
 <p>나무 한 개를 비스듬히 넣은 것을 가새라고 해요. X는 가새 두 개예요. 가운데 교차점은 서로 묶여 있지 않아요. 차의 위치에 따라 바퀴가 누르는 힘을 가까운 위쪽 두 점에 나눠 주고 2차시 설계판과 같은 평면 트러스 모형으로 계산해요. 짐이 무거워지면 가새가 받는 힘은 어떻게 달라질까요?</p>
-<p>이 게임은 도로의 연결, 틀의 안정성, 가새의 힘만 판정해요. 가상 하중은 1·2번에서 10, 3번에서 16이고 각 가새의 한계는 12예요. 고정 부재와 도로는 충분히 튼튼하다고 가정해요. 붉은색은 주의할 곳을 뜻하고, 처짐과 흔들림은 관찰하기 쉽게 과장했어요. 주행 중에는 그 순간 가장 큰 힘을 받는 나무의 한계 대비 비율을, 도착하면 주행 중 가장 높았던 비율을 보여 줘요. 실제 다리의 안전이나 나무의 강도를 판단할 수 없어요.</p>
+<p>이 게임은 도로의 연결, 틀의 안정성, 가새의 힘만 판정해요. 가상 하중은 1·2번에서 10, 3번에서 16이고 각 가새의 한계는 12예요. 고정 부재와 도로는 충분히 튼튼하다고 가정해요. 붉은색은 주의할 곳을 뜻하고, 휘어지는 정도는 관찰하기 쉽게 키웠어요. 무너지는 모습은 원리를 보여 주는 연출이에요. 이후에는 고칠 곳을 찾도록 무너지기 직전으로 돌아가요. 주행 중에는 그 순간 가장 큰 힘을 받는 나무의 한계 대비 비율을, 도착하면 주행 중 가장 높았던 비율을 보여 줘요. 실제 다리의 안전이나 나무의 강도를 판단할 수 없어요.</p>
 <div class="dlMove"><button id="dlSend">이 모양을 2차시 A안에 넣기 →</button> <small>가새 배치만 바뀌어요. 설계판에서 한 번 되돌릴 수 있어요.</small></div>
 </details>
 <details class="dlMore dlClass"><summary>수업용 링크 · 힌트 범위 정하기</summary>
@@ -1199,6 +1211,8 @@ const delivery=(()=>{
   $('dlAim').textContent=stage===1&&count(d())?'나무로 보강한 뒤 다시 출발해요.':mission().goal;
   $('dlRun').textContent=running?'■ 정지':outcome?'▶ 재출발':'▶ 출발!';
   $('dlRun').dataset.driving=running?'yes':'no';
+  $('dlWeight').textContent='차가 누르는 힘 '+mission().load+' N'+(stage===2?' · 1.6배':'');
+  $('dlSpeed').disabled=running;
   $('dlNext').hidden=outcome!=='win';
   $('dlNext').textContent=['다음 배달 →','무거운 짐에 도전 →','내 기록장으로 →'][stage];
   $('dlReport').textContent=[state.notes.run0?'도로만　'+state.notes.run0:'',state.notes.run1?'나무 추가　'+state.notes.run1:''].filter(Boolean).join('　·　')||'2번 미션에서 보강 전과 후의 주행을 비교해요.';
@@ -1216,8 +1230,8 @@ const delivery=(()=>{
    phase=won?'배달 성공 ✓':'잠깐 관찰해요';
    const info={
     gap:['길 앞에서 멈췄어요','앞바퀴가 닿는 높이를 확인해요. 아래에 나무가 있어도 위에 길이 없으면 지나갈 수 없어요.'],
-    rack:['네모가 기울었어요','이음점이 돌아가면서 네모가 옆으로 밀렸어요. 한 칸을 고친 뒤 다시 달려서 멈추는 곳을 비교해요.'],
-    strain:['나무 한 개가 한계에 닿았어요','빨간 나무가 '+(scene.force>0?'양쪽으로 당겨졌어요(인장).':'양끝에서 눌렸어요(압축).')+' 힘을 나눠 받을 방법을 생각해 봐요.'],
+    rack:['네모가 기울며 무너졌어요','이음점이 돌아가면서 네모가 옆으로 밀렸어요. 한 칸을 고친 뒤 다시 달려서 멈추는 곳을 비교해요.'],
+    strain:['나무가 한계를 넘어 부러졌어요','빨간 나무가 '+(scene.force>0?'양쪽으로 당겨졌어요(인장).':'양끝에서 눌렸어요(압축).')+' 힘을 나눠 받을 방법을 생각해 봐요.'],
     win:[
      ['첫 편지가 도착했어요!','바퀴는 도로 위를 달렸고, 아래에는 나무가 받쳐 주고 있었어요. 그 나무가 없어도 될까요?'],
      ['동화책을 배달했어요!','네모를 삼각형으로 나누니 모양을 잘 지켰어요. 같은 다리에 더 무거운 짐을 실어 볼까요?'],
@@ -1237,7 +1251,7 @@ const delivery=(()=>{
  }
 
  const pins=Array.from({length:10},(_,i)=>({x:px(i),y:py(i)}));
- const touch=matchMedia('(max-width:620px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
+ const touch=matchMedia('(max-width:620px)');
  const pinLayer=$('dlPins'),van=$('dlVan'),fx=$('dlGlow');
  pinLayer.innerHTML=pins.map((p,i)=>'<g data-pin="'+i+'" role="button" tabindex="0" aria-label="'+(i<5?'위':'아래')+'쪽 '+letters[i]+' 점"><circle r="53" fill="transparent"/><circle r="30" class="dlRing" fill="none"/><circle class="dlCore" stroke="#1c4945" stroke-width="4"/><text text-anchor="middle" font-weight="900" font-family="Arial,sans-serif" pointer-events="none">'+letters[i]+'</text></g>').join('');
  const nodes=[...pinLayer.children];
@@ -1254,19 +1268,48 @@ const delivery=(()=>{
  }
  // The movable load is rendered from the nodal displacements at the nearest two joints.
  // For a mechanism there is no finite elastic solution; show the racking motion schematically.
- function coordinates(x,amount=0){
-  const samples=scene.samples,t=Math.max(0,Math.min(4,(x-200)/140)),i=Math.min(3,Math.floor(t)),f=t-i;
+ const unit=v=>Math.max(0,Math.min(1,v));
+ const smooth=v=>unit(v)**2*(3-2*unit(v));
+ // Keep both banks fixed. Magnify the solver's displacements by a common
+ // scale so that heavier loads and different layouts remain comparable.
+ function coordinates(x,amount=0,fall=0){
+  const {samples,bay,type}=scene,t=4*unit((x-200)/560),i=Math.min(3,Math.floor(t)),f=t-i;
   const interp=j=>samples[i].displacements[j]*(1-f)+samples[i+1].displacements[j]*f;
+  const contact=smooth((x-170)/60)*smooth((790-x)/60);
   return pins.map((p,j)=>{
-   const n=(j+5)%10;
-   if(samples&&x>=200&&x<=760)return {x:p.x+interp(2*n)*.00095,y:p.y-interp(2*n+1)*.00103};
-   if(amount&&scene.type==='rack'){
-    const b=scene.bay,k=j%5;
-    const w=k<=b?k/Math.max(1,b):(5-k)/(4-b);
-    return {x:p.x+(j<5?1:-.3)*amount*23*(k===b||k===b+1?1:.28),y:p.y+amount*(k===b+1?26:w*5)*(j<5?1:.48)};
+   const n=(j+5)%10,k=j%5;
+   if(k===0||k===4)return p;
+   let dx=0,dy=0;
+   if(samples&&contact){
+    dx=interp(2*n)*.0016*contact;
+    dy=-interp(2*n+1)*.0036*contact;
    }
-   return p;
+   if(type==='rack'||type==='strain'){
+    const hinge=bay===3?3:bay+1;
+    const w=k<=hinge?k/hinge:(4-k)/(4-hinge);
+    const lean=type==='rack'?amount:amount*.23;
+    dx+=(bay===3?-1:1)*(j<5?24:-10)*lean*w;
+    dy+=(j<5?40:23)*lean*w;
+    dy+=fall*(j<5?110:94)*w;
+   }
+   return {x:p.x+dx,y:p.y+dy};
   });
+ }
+ function deckHeight(ps,x){
+  for(const b of slots){
+   const l=ps[b],r=ps[b+1];
+   if(x>=l.x&&x<=r.x)return l.y+(r.y-l.y)*(x-l.x)/(r.x-l.x);
+  }
+  return 182;
+ }
+ function splash(x,t){
+  if(t<=0||t>=1)return '';
+  let spray='<ellipse cx="0" cy="0" rx="'+(28+92*t)+'" ry="'+(5+14*t)+'" fill="none" stroke="#fff" stroke-width="5"/>';
+  for(let i=-5;i<=5;i++){
+   const h=58+26*Math.cos(i*4);
+   spray+='<circle cx="'+i*(5+15*t)+'" cy="'+(-4*h*t*(1-t))+'" r="'+(6+4*Math.cos(i*2))+'" fill="'+(i%2?'#defcff':'#fff')+'"/>';
+  }
+  return '<g transform="translate('+x+' 349)" opacity="'+(1-t*t)+'">'+spray+'</g>';
  }
  const segment=(p,q,color,width,extra='')=>'<line x1="'+p.x+'" y1="'+p.y+'" x2="'+q.x+'" y2="'+q.y+'" stroke="'+color+'" stroke-width="'+width+'" '+extra+'/>';
  const glow=(p,r,color)=>'<circle class="dlCue" cx="'+p.x+'" cy="'+p.y+'" r="'+r+'" fill="none" stroke="'+color+'" stroke-width="7"/>';
@@ -1286,31 +1329,52 @@ const delivery=(()=>{
   $('dlMeterText').textContent=(outcome?'나무에 걸린 최대 힘':'나무에 걸린 힘')+' · 한계의 '+pct+'%';
   $('dlFill').style.width=pct+'%';$('dlFill').style.background=pct===100?'#b43920':pct>85?'#d7881f':'#23815d';
  }
- function draw(x=110,amount=0){
+ function draw(x=110,amount=0,elapsed=0){
   updateMeter(x);
-  const ps=current=coordinates(x,amount),r=d(),type=scene.type;
-  let art='',angle=0,dy=0;
+  const fall=smooth(elapsed/860),crack=smooth(elapsed/460);
+  const ps=current=coordinates(x,amount,fall),r=d(),type=scene.type;
+  let art='';
+  // Split a failed span into two pieces rotating about their surviving ends.
+  function beam(p,q,paint,broken){
+   if(!broken||!crack)return paint(p,q);
+   const half=Math.hypot(q.x-p.x,q.y-p.y)/2;
+   function tip(a,b,sign){
+    const rad=Math.atan2(b.y-a.y,b.x-a.x)+sign*crack*1.32;
+    return {x:a.x+half*Math.cos(rad),y:a.y+half*Math.sin(rad)};
+   }
+   return paint(p,tip(p,q,1))+paint(q,tip(q,p,-1));
+  }
+  const rail=(p,q)=>segment(p,q,'#405e5c',15)+segment(p,q,'#94b4a8',6);
+  const road=(p,q)=>segment(p,q,'#213e43',18)+segment(p,q,'#40575b',12)+segment(p,q,'#ffe18e',3,'stroke-dasharray="15 10"');
   for(let i=0;i<5;i++){
    art+=segment(ps[i],ps[i+5],'#496a68',14)+segment(ps[i],ps[i+5],'#90a8a0',6);
-   if(i<4)art+=segment(ps[i+5],ps[i+6],'#405e5c',15)+segment(ps[i+5],ps[i+6],'#94b4a8',6);
+   if(i<4)art+=beam(ps[i+5],ps[i+6],rail,i===scene.bay);
   }
   for(const b of slots){
    for(const side of bars(r.bays[b])){
     const [a,z]=endpoints(b,side),hot=amount&&type==='strain'&&scene.bay===b&&scene.side===side;
-    art+=segment(ps[a],ps[z],hot?'#9b301d':'#824218',19)+segment(ps[a],ps[z],hot?'#ff6341':'#f4ab59',12)+segment(ps[a],ps[z],hot?'#fff3cd':'#ffd493',3,'stroke-dasharray="22 14"');
+    const wood=(p,q)=>segment(p,q,hot?'#9b301d':'#824218',19)+segment(p,q,hot?'#ff6341':'#f4ab59',12)+segment(p,q,hot?'#fff3cd':'#ffd493',3,'stroke-dasharray="22 14"');
+    art+=beam(ps[a],ps[z],wood,hot);
    }
-   if(r.road[b])art+=segment(ps[b],ps[b+1],'#213e43',18)+segment(ps[b],ps[b+1],'#40575b',12)+segment(ps[b],ps[b+1],'#ffe18e',3,'stroke-dasharray="15 10"');
+   if(r.road[b])art+=beam(ps[b],ps[b+1],road,b===scene.bay);
    else art+=segment(ps[b],ps[b+1],'#75968b',2.5,'stroke-dasharray="5 8"');
-   if(x>=ps[b].x&&x<ps[b+1].x){
-    const slope=(ps[b+1].y-ps[b].y)/(ps[b+1].x-ps[b].x);
-    dy=ps[b].y-182+(x-ps[b].x)*slope;angle=Math.atan(slope)*180/Math.PI;
-   }
   }
   $('dlSpan').innerHTML=art;
-  van.setAttribute('transform','translate('+x+' '+(174+dy)+') rotate('+angle+')');
+  // Both axles follow the road, even when they straddle a joint.
+  const rear=deckHeight(ps,x-33),front=deckHeight(ps,x+32);
+  const turn=(x-110)*180/(10*Math.PI);
+  $('dlRear').setAttribute('transform','rotate('+turn+' -33 -10)');
+  $('dlFront').setAttribute('transform','rotate('+turn+' 32 -10)');
+  const pitch=Math.atan2(front-rear,65)*180/Math.PI;
+  const drop=unit(elapsed/850),landing=x+Math.min(26,750-x)*drop;
+  const y=(rear+front)/2-9;
+  const sink=unit((elapsed-680)/480);
+  van.setAttribute('transform','translate('+landing+' '+(y+(373-y)*drop*drop+sink*47)+') rotate('+(pitch*(1-drop)+drop*46)+')');
+  van.setAttribute('opacity',1-sink);
+  $('dlSplash').innerHTML=splash(landing,(elapsed-690)/770);
   nodes.forEach((node,i)=>node.setAttribute('transform','translate('+ps[i].x+' '+ps[i].y+')'));
   pinLayer.style.pointerEvents=running?'none':'';
-  pinLayer.setAttribute('opacity',running?'.16':'1');
+  pinLayer.setAttribute('opacity',running?'0':'1');
  }
  function effects(){
   let g='';
@@ -1406,7 +1470,7 @@ const delivery=(()=>{
  });
  function saveComparison(){
   if(stage!==1||d().road.includes(false))return;
-  const k=count(d())?'run1':'run0',v=outcome==='win'?'깃발까지 건넜다':'건너다가 멈췄다';
+  const k=count(d())?'run1':'run0',v=outcome==='win'?'깃발까지 건넜다':'다리가 끊어지거나 차가 빠졌다';
   // Respect earlier handwritten choices. Only replace an empty or game-managed result.
   if(!state.notes[k]||state.notes[k]===tracked[k]){
    tracked[k]=v;$(k).value=v;$(k).dispatchEvent(new Event('input',{bubbles:true}));
@@ -1435,15 +1499,32 @@ const delivery=(()=>{
  function drive(){
   if(running){stop();return;}
   clearChoice();running=true;syncTools();panel();hints();pinArt();draw();effects();
-  line('배달 중 · 차가 지나가는 곳의 다리 모양을 관찰해요.');
-  const start=performance.now(),duration=reduced.matches?350:Math.max(720,(scene.x-110)*5.2);
-  const endMotion=reduced.matches?0:scene.type==='rack'?500:0;
+  const speed=Number($('dlSpeed').value);
+  if(!speed){finish();return;}
+  line('바퀴 아래를 보세요. 차가 지나가면 다리가 얼마나 휘나요?');
+  const collapse=scene.type==='rack'||scene.type==='strain';
+  const distance=scene.x-110, ramp=Math.min(64,distance/2);
+  const brake=collapse?0:ramp, duration=(distance+ramp+brake)*6.5;
+  let start,phase=0;
   function tick(now){
    if(!running)return;
-   const t=Math.max(0,now-start),ratio=Math.min(1,t/duration);
-   if(t>=duration+endMotion){finish();return;}
-   const squeeze=endMotion?Math.max(0,(t-duration)/endMotion):0;
-   if(!reduced.matches)draw(110+(scene.x-110)*ratio,Math.sin(squeeze*Math.PI/2));
+   if(start===undefined)start=now;
+   const t=(now-start)*speed;
+   if(t<duration){
+    // Constant acceleration, cruising, then braking at the flag or a gap.
+    const u=t/6.5,left=(duration-t)/6.5;
+    const travel=u<2*ramp?u*u/(4*ramp):left<2*brake?distance-left*left/(4*brake):u-ramp;
+    const approach=smooth((travel-distance+85)/85);
+    draw(110+travel,collapse?approach*.45:0);
+   }else if(collapse&&t<duration+2110){
+    const since=t-duration;
+    if(phase===0){
+     phase=1;
+     line(scene.type==='rack'?'네모가 기울고 있어요. 어느 칸인지 살펴보세요.':'빨간 나무가 버틸 수 있는 힘에 도달했어요.',true);
+    }
+    if(since>=650&&phase===1){phase=2;line('다리가 무너졌어요! 잠시 뒤 무너지기 직전 모습을 보여 줄게요.',true);}
+    draw(scene.x,.45+.55*smooth(since/550),Math.max(0,since-650));
+   }else{finish();return;}
    frame=requestAnimationFrame(tick);
   }
   frame=requestAnimationFrame(tick);
