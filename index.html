@@ -204,6 +204,7 @@ main .clock p{margin:4px 0}main .clock summary{font-weight:500}
 @media(max-width:410px){.asTray{padding:7px 4px;gap:4px}#asStick .stickBar{width:64px}#asCount{font-size:.8rem}#asHint,#asUndo{padding:7px 5px;font-size:.78rem}#asReset{font-size:.75rem}}
 
 .assembly{user-select:none;-webkit-user-select:none}.asCamera{align-items:center}.asCamera small{font-size:.79rem}.asCamera button{white-space:nowrap}.asTray #asStick:disabled{border-style:solid;cursor:default}.asTray #asStick:disabled .stickBar{display:none}@media(max-width:590px){.asCamera small{display:none}.asCamera{gap:4px}.asCamera button{padding:5px 10px}}
+#rigLocked{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;background:#eef4e8;padding:10px 12px;border-radius:9px;margin:12px 0}#rigQuestion select{border:2px solid #33745f;background:#fffdf4;min-height:46px;font-weight:700}#rigStatus{font-weight:bold;color:#1e5645}#rigPair{font-size:.94rem}#rigQuestion{margin:12px 0}
 </style></head><body><a class="skip" href="#before">수업 전 미션으로 이동</a><header class="courseHeader"><div class="wrap bar"><a class="brand" href="#before"><svg viewBox="0 0 46 26" aria-hidden="true"><path d="M2 23 12 4l11 19L34 4l10 19M2 23h42M12 4h22" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>트러스교 실험실</a><span>중2 기술·가정　/　건설기술</span><small id="storeMsg" role="status"></small></div>
 <div class="wrap"><nav class="chapters" aria-label="수업 순서"><a href="#before">수업 전 게임</a><a href="#lesson1">1　구조 관찰</a><a href="#lab">2　가상 설계</a><a href="#lesson3">3　목재 접합</a><a href="#lesson4">4　다리 조립</a><a href="#lesson5">5　하중 시험</a><a href="#lesson6">6　발표</a><a href="#plan">전체 순서</a></nav></div></header>
 <div class="wrap bodygrid"><main>
@@ -534,11 +535,12 @@ main .clock p{margin:4px 0}main .clock summary{font-weight:500}
 <div class="tryBox"><h3>친구와 확인해요</h3><div class="workchecks"><label><input type="checkbox" id="check0" data-note>빗금 방향이 같아요</label><label><input type="checkbox" id="check1" data-note>폭 8 cm를 맞췄어요</label><label><input type="checkbox" id="check2" data-note>네 귀퉁이가 바닥에 닿아요</label></div></div><p class="safety">뜨거운 접착면에 손대지 마세요. 선생님이 정한 시간만큼 굳힌 뒤 시험해요.</p>
 <label class="formlab">제작 기록<textarea id="build" data-note placeholder="실제로 쓴 막대 수, 선택한 이음 방법, 도면과 다르게 만든 곳을 적으세요."></textarea></label></section>
 <section id="lesson5"><span class="tag">5차시 · 45분</span><h2>두 가상 시험을 비교하고 실물에서 관찰하기</h2><details class="clock"><summary>시간 배분 보기</summary><p>가상 전단·압축 시험 10분 · 실물 안전 확인과 예측 7분 · 단계별 실물 시험 20분 · 결과 정리 8분</p></details>
-<div id="loadLab" class="woodlab panel"><span class="tag">가상 실습 · 하중 시험</span><h3>같은 접합, 다른 시험</h3><p>전단은 한쪽을 고정하고, 압축은 위아래로 눌러요. 처음 변한 곳을 찾아요.</p>
-<label class="formlab">시험대에 놓을 시편 쌍<select id="rigPair"></select></label><div class="toolbar" role="group" aria-label="시험 방법"><button id="rigShear" aria-pressed="true">① 전단 시험</button><button id="rigComp" aria-pressed="false">② 압축 시험</button></div><p id="rigHow"></p>
+<div id="loadLab" class="woodlab panel"><span class="tag">가상 실습 · 하중 시험</span><h3>같은 접합, 다른 시험</h3><p>예측을 고른 뒤 하중을 올려요. 주황색 원이 첫 변화예요.</p>
+<label class="formlab">시험할 모형<select id="rigPair"></select></label><div class="toolbar" role="group" aria-label="시험 방법"><button id="rigShear" aria-pressed="true">① 전단 시험</button><button id="rigComp" aria-pressed="false">② 압축 시험</button></div><p id="rigHow"></p>
 <div class="woodboard"><svg id="rigArt" viewBox="0 0 620 245" role="img" aria-label="시험 지지대, 하중 방향과 시편 변형"></svg></div>
 <div class="legend"><span>점선 · 처음 모양</span><span>실선 · 변형을 확대해 표시</span><span>주황 원 · 첫 변화가 보인 곳</span></div>
-<label class="formlab">이 시험에서 처음 변할 곳은 어디일까요?<select id="rigPrediction"><option value="">예측 선택</option><option value="joint">접합부가 벌어지거나 밀린다</option><option value="buckle">눌린 막대가 옆으로 휜다</option></select></label>
+<label class="formlab" id="rigQuestion">어디가 먼저 변할까요?<select id="rigPrediction"><option value="">예측 선택</option><option value="joint">접합부가 벌어지거나 밀린다</option><option value="buckle">눌린 막대가 옆으로 휜다</option></select></label>
+<div id="rigLocked" hidden><b id="rigGuess"></b><button id="rigRetry">같은 조건으로 다시 예측</button></div>
 <div class="toolbar"><button id="rigAdd" class="primary">하중 1단계 추가</button><button id="rigPlay">첫 변화까지 재생</button><a class="btn" href="#joinLab">접합 작업대로 ↑</a></div><p id="rigStatus" class="saved" role="status"></p>
 <div class="missionCheck" id="repeatBox" hidden><h4>다음 도전 · 접착 범위 하나만 바꿔 보세요</h4><p>이번에 끝낸 옆면, 이음 방법, 막대 위치를 그대로 가져가요. 접착 범위만 바꾸고 다시 굳힌 뒤 두 시험을 해 보세요.</p><button id="repeatBond">접착 범위 바꿔 보기 →</button></div><h4>우리 팀 가상 시험 기록</h4><p id="rigInsight" class="answer" aria-live="polite"></p><div class="scroll"><table class="woodtable"><thead><tr><th>시편 쌍 · 도면</th><th>접합 조건</th><th>전단 시험</th><th>압축 시험</th></tr></thead><tbody id="rigRows"></tbody></table></div>
 <label class="formlab">두 시험을 비교한 관찰<textarea data-note id="virtualObservation" placeholder="같은 접합인데 전단에서는 …단계에 …가, 압축에서는 …단계에 …가 먼저 변했다."></textarea></label>
@@ -793,7 +795,17 @@ function readBench(){
  }catch{return fallback;}
 }
 const bench=readBench();let playback=null;
-const currentPair=()=>bench.draft.stage===3?bench.pairs[bench.pairs.length-1]:null;
+// A trial started on the test screen must not replace the student's glued specimen.
+const lastGlued=()=>bench.pairs.findLastIndex(p=>!p.fromRig);
+const currentPair=()=>bench.draft.stage===3?bench.pairs[lastGlued()]:null;
+function freshTests(p){
+ return {source:p.source,bays:p.bays.slice(),type:p.type,shift:p.shift,coverage:p.coverage,
+  fromRig:true,practice:!!p.practice,shear:{level:0,guess:''},comp:{level:0,guess:''}};
+}
+const practicePair=freshTests({source:'예제',bays:sampleBays,type:'lap',shift:0,coverage:.5,practice:true});
+let retryBase=null;
+function previewPair(){return retryBase||practicePair;}
+function pairName(p){return p.practice?'연습용':p.source;}
 function storeBench(){
  try{localStorage.setItem(benchKey,JSON.stringify(bench));}
  catch{$('storeMsg').textContent='가상 실습 저장이 제한됩니다. 기록을 인쇄해 보관하세요.';}
@@ -833,8 +845,8 @@ function woodReport(){
  return '<div class="page"><h1>가상 목재 접합·하중 시험 기록</h1><p>'+esc(state.notes.team||'')+'</p><table><thead><tr><th>시편·옆면</th><th>접합 조건</th><th>전단</th><th>압축</th></tr></thead><tbody>'+historyRows()+'</tbody></table><h2>두 시험 비교</h2><p>'+esc(state.notes.virtualObservation||'미기록')+'</p><p>하중 단계는 수업용 가상 단위입니다.</p></div>';
 }
 function historyRows(){
- if(!bench.pairs.length)return '<tr><td colspan="4">접합을 완성하면 시편과 두 시험의 기록이 여기에 나타나요.</td></tr>';
- return bench.pairs.map((p,i)=>'<tr><th>'+ (i+1)+'번 · '+p.source+'<br><small>'+p.bays.map(b=>signs[b]).join(' ')+'</small></th><td>'+jointLabel(p)+'</td>'+['shear','comp'].map(m=>'<td>'+obs(p,m)+(p[m].guess?'<br><small>예측 · '+eventNames[p[m].guess]+'</small>':'')+'</td>').join('')+'</tr>').join('');
+ if(!bench.pairs.length)return '<tr><td colspan="4">예측을 고르면 기록이 시작돼요.</td></tr>';
+ return bench.pairs.map((p,i)=>'<tr><th>'+ (i+1)+'번 · '+pairName(p)+'<br><small>'+p.bays.map(b=>signs[b]).join(' ')+'</small></th><td>'+jointLabel(p)+'</td>'+['shear','comp'].map(m=>'<td>'+obs(p,m)+(p[m].guess?'<br><small>예측 · '+eventNames[p[m].guess]+'</small>':'')+'</td>').join('')+'</tr>').join('');
 }
 function label(x,y,value,size=15,color='#2b493b',anchor='start'){return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="'+size+'" fill="'+color+'" font-weight="600">'+value+'</text>';}
 function seg(x,y,X,Y,color,width,dash=''){return '<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>';}
@@ -911,7 +923,7 @@ function renderJoint(){
  $('joinNext').textContent=['① 이 위치에 놓기','② 접착제 바르기','③ 집게로 고정하고 굳히기','접합 완료'][d.stage];
  $('joinNext').disabled=d.stage===3||(!fits&&d.stage===0);
  $('joinNew').hidden=d.stage!==3;
- $('joinStatus').textContent=d.stage===0?(fits?'슬라이더로 막대의 중심을 옮긴 뒤, 사용할 위치를 정하세요.':'홈의 폭과 막대의 폭이 같아요. 중심을 일치시켜야 홈에 들어갑니다.'):d.stage===1?'두 막대가 닿았습니다. 접착 범위를 골라 바르세요.':d.stage===2?'접착제가 묻었습니다. 집게로 고정하고 굳힘을 완료하세요.':'시편 쌍 '+bench.pairs.length+'번 완성. ② 실제 옆면 만들기를 눌러요. 5차시에는 두 시편을 따로 시험해요.';
+ $('joinStatus').textContent=d.stage===0?(fits?'슬라이더로 막대의 중심을 옮긴 뒤, 사용할 위치를 정하세요.':'홈의 폭과 막대의 폭이 같아요. 중심을 일치시켜야 홈에 들어갑니다.'):d.stage===1?'두 막대가 닿았습니다. 접착 범위를 골라 바르세요.':d.stage===2?'접착제가 묻었습니다. 집게로 고정하고 굳힘을 완료하세요.':'시편 쌍 '+(lastGlued()+1)+'번 완성. ② 실제 옆면 만들기를 눌러요. 5차시에는 두 시편을 따로 시험해요.';
  const pair=currentPair()||bench.pairs[d.prior];
  const source=pair?pair.source:state.chosen?.key?state.chosen.key+'안':'예제';
  if(d.stage===1&&pair)$('joinStatus').textContent='앞 시편의 모양과 위치를 불러왔어요. 바뀐 접착 범위를 확인하고 접착제를 바르세요.';
@@ -920,26 +932,32 @@ function renderJoint(){
 }
 function renderRig(){
  const picker=$('rigPair');
- if(picker.options.length!==bench.pairs.length+1){
-  picker.replaceChildren(new Option('시편 선택','-1'));
-  bench.pairs.forEach((p,i)=>picker.add(new Option((i+1)+'번 · '+p.source+' · '+jointLabel(p),String(i))));
+ const mode=bench.mode,pair=viewedPair(),used=pair||previewPair();
+ const firstOption=retryBase?'다시 시험 · '+pairName(retryBase)+' · '+jointLabel(retryBase):'연습용 모형 · 겹침 · 접착 절반';
+ if(picker.options.length!==bench.pairs.length+1||picker.options[0]?.text!==firstOption){
+  picker.replaceChildren(new Option(firstOption,'-1'));
+  bench.pairs.forEach((p,i)=>picker.add(new Option((i+1)+'번 · '+pairName(p)+' · '+jointLabel(p),String(i))));
  }
- picker.value=bench.view;picker.disabled=bench.pairs.length===0;
- const mode=bench.mode,pair=viewedPair(),used=pair||{...bench.draft,bays:state.chosen?.bays||sampleBays};
+ picker.value=String(bench.view);picker.disabled=false;
  const a=benchAnalysis(used,mode),trial=pair?.[mode],level=trial?.level||0,done=level>=a.stop;
  $('rigShear').setAttribute('aria-pressed',String(mode==='shear'));
  $('rigComp').setAttribute('aria-pressed',String(mode==='comp'));
- $('rigHow').textContent=mode==='shear'?'전단용 시편 · 왼쪽 절반을 책상에 고정하고, 튀어나온 절반의 중간에 양동이를 겁니다. 고정한 구간의 끝을 눈여겨보세요.':'압축용 시편 · 아래 판이 옆면 전체를 받치고 위 판이 다섯 윗절점을 누릅니다. 세로 막대와 접합부를 살펴보세요.';
+ $('rigHow').textContent=mode==='shear'?'왼쪽을 고정하고 오른쪽에 추를 걸어요.':'아래를 받치고 위에서 고르게 눌러요.';
  const oldGuess=$('rigPrediction').querySelector('option[value=wood]');
  if(oldGuess)oldGuess.remove();
  if(trial?.guess==='wood')$('rigPrediction').add(new Option('당겨진 막대가 끊어진다 · 이전 기록','wood'));
- $('rigPrediction').value=trial?.guess||'';$('rigPrediction').disabled=!pair||level>0;
+ $('rigPrediction').value=trial?.guess||'';
+ $('rigQuestion').hidden=level>0;
+ $('rigPrediction').disabled=level>0;
+ $('rigLocked').hidden=!level;
+ $('rigGuess').textContent=level?'내 예측 · '+eventNames[trial.guess]:'';
+ $('rigRetry').disabled=playback!==null;
  $('rigAdd').disabled=!pair||!trial.guess||done||playback!==null;
  $('rigPlay').disabled=!pair||!trial.guess||done;
  $('rigPlay').textContent=playback===null?'첫 변화까지 재생':'재생 잠시 멈춤';
- $('rigStatus').textContent=!pair?(bench.pairs.length?'새 접합을 완성하거나 위 목록에서 이전 시편 쌍을 선택하세요.':'시험대 미리보기입니다. 3차시 접합 작업대에서 시편을 먼저 완성하세요.'):
- '시편 '+(bench.view+1)+'번 · '+level+'단계　'+(done?'시험 종료. '+a.first.member.name+'에서 '+eventNames[a.first.kind]+' 현상이 나타났어요. '+(trial.guess===a.first.kind?'첫 변화 유형이 예측과 같아요.':'예측한 유형과 관찰된 첫 변화를 비교하세요.'):
- !trial.guess?'먼저 한 가지 변화를 예측하세요.':level===0?'준비됐습니다. 하중을 올려 보세요.':'아직 첫 변화 기준에 닿지 않았어요. 변형이 커지는 위치를 보세요.');
+ $('rigStatus').textContent=!pair?(retryBase?'이전 기록은 남아요. 새 예측을 고르세요.':'연습용 모형으로 바로 시작할 수 있어요. 예측을 골라요.'):
+ '모형 '+(bench.view+1)+'번 · '+level+'단계　'+(done?a.first.member.name+'에서 '+eventNames[a.first.kind]+'. '+(trial.guess===a.first.kind?'예측과 같아요.':'예측과 달라요.'):
+ !trial.guess?'예측을 골라요.':level===0?'하중을 올려 보세요.':playback!==null?'변화를 살펴보세요.':'계속 하중을 올려 보세요.');
  $('rigRows').innerHTML=historyRows();rigPicture(a,mode,level);comparePairs();
 }
 function advanceBench(){
@@ -969,8 +987,21 @@ function initializeBench(){
  for(const [id,mode] of [['rigShear','shear'],['rigComp','comp']]){
   $(id).onclick=()=>{stopPlayback();bench.mode=mode;storeBench();renderRig();};
  }
- $('rigPair').onchange=()=>{stopPlayback();bench.view=Number($('rigPair').value);storeBench();renderRig();};
- $('rigPrediction').onchange=()=>{const pair=viewedPair();if(pair&&!pair[bench.mode].level)pair[bench.mode].guess=$('rigPrediction').value;storeBench();renderRig();};
+ $('rigPair').onchange=()=>{stopPlayback();retryBase=null;bench.view=Number($('rigPair').value);storeBench();renderRig();};
+ $('rigRetry').onclick=()=>{
+  stopPlayback();retryBase=viewedPair();bench.view=-1;
+  renderRig();$('rigPrediction').focus();
+ };
+ $('rigPrediction').onchange=()=>{
+  const guess=$('rigPrediction').value;
+  let pair=viewedPair();
+  if(!pair&&guess){
+   pair=freshTests(previewPair());bench.pairs.push(pair);
+   bench.view=bench.pairs.length-1;retryBase=null;
+  }
+  if(pair&&!pair[bench.mode].level)pair[bench.mode].guess=guess;
+  storeBench();renderRig();
+ };
  $('rigAdd').onclick=advanceBench;
  $('rigPlay').onclick=()=>{
   if(playback!==null){stopPlayback();renderRig();return;}
@@ -993,7 +1024,7 @@ function showSection(){
   else a.removeAttribute('aria-current');
  }
  delivery.visit();
- if(current.id!=='lesson5'){stopPlayback();renderRig();}
+ if(current.id!=='lesson5'){stopPlayback();retryBase=null;renderRig();}
  if(current.id!=='lab')stopCar();
  recallNotes();
  if(target&&current!==target)target.scrollIntoView({behavior:'instant',block:'start'});
@@ -2034,7 +2065,7 @@ loadProgress();show(step,false);
  const next=document.createElement('button');next.className='primary goPart';next.textContent='② '+b+' →';
  first.after(next);one.push(next);
  const choose=(flag,focus=false)=>{
-  if(flag&&id==='lesson5')stopPlayback();
+  if(flag&&id==='lesson5'){stopPlayback();renderRig();}
   one.forEach(el=>el.hidden=flag);two.forEach(el=>el.hidden=!flag);
   [...nav.children].forEach((el,i)=>el.setAttribute('aria-pressed',String(Boolean(i)===flag)));
   if(focus)nav.scrollIntoView({block:'start',behavior:'instant'});
