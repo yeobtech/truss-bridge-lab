@@ -183,6 +183,27 @@ main .clock p{margin:4px 0}main .clock summary{font-weight:500}
 @media(max-width:620px){#asTabs{gap:2px;padding:4px}#asTabs button{font-size:.74rem;padding:5px 1px;letter-spacing:-.04em}.asTask{display:block;padding:12px}.asTask h3{font-size:1.04rem}.asTask p{font-size:.9rem}.asTask small{font-size:.76rem}.asControls{padding:7px;gap:1px}.asControls button,.asControls #asAgain{font-size:.83rem;padding:6px}.asCamera button{font-size:.8rem}.asScene{padding-top:10px}#asModel{max-height:none}}
 
 .workTabs{display:flex;background:#e7eee5;padding:5px;border-radius:10px;gap:6px;margin:12px 0}.workTabs button{flex:1;border:none;background:transparent;padding:10px 3px;font-size:.93rem}.workTabs [aria-pressed=true]{background:#195044;color:white}.goPart{display:block;margin:10px auto;padding:12px 25px}.asTask p{margin-top:4px}
+
+.asTray{display:flex;align-items:center;gap:12px;background:#fffdf6;border-block:1px solid #c9dace;padding:10px 16px}
+.asTray #asStick{background:#fff2d1;border:2px dashed #c38536;display:flex;gap:12px;align-items:center;cursor:grab;touch-action:none;user-select:none;padding:12px 14px;min-height:56px;color:#7c401b}
+.stickBar{display:block;box-sizing:border-box;width:115px;height:19px;border:2px solid #975524;border-radius:30px;background:linear-gradient(177deg,transparent 45%,#c78840aa 48%,transparent 54%),linear-gradient(#ffe4a9,#eca252);box-shadow:inset 0 3px #fff5,0 3px #a65f2833}
+#asGhost{position:fixed;z-index:90;pointer-events:none;margin:0;opacity:.94;box-shadow:0 6px 12px #45250438}
+#asStick[aria-pressed=true]{background:#ffdf90;border-style:solid;border-color:#95511e}
+#asCount{display:flex;gap:9px;align-items:center;white-space:nowrap;font-size:.93rem;margin-right:auto}
+#asMeter{display:flex;gap:4px}#asMeter i{width:10px;height:23px;transform:skew(-14deg);border-radius:3px;background:#dfe8de}#asMeter .on{background:#1c7764}
+#asHint{color:#654116;background:#ffe398;border:1px solid #d7a44a;padding-inline:18px}
+#asUndo{border:1px solid #b4cbbd}
+#asAdvice{display:flex;align-items:center;justify-content:space-between;gap:5px;background:#fff0c2;padding:4px 18px;color:#5f4015;font-size:.95rem;font-weight:bold}
+#asAdvice button{flex-shrink:0;font-size:.82rem;color:#6b471d;text-decoration:underline}
+#asSource{text-align:right}#asAction{line-height:1.45}
+#asModel.placing{cursor:crosshair}
+#asReset{font-size:.83rem;padding:5px 8px;color:#48675a;margin-right:auto}
+.assembly button:disabled{opacity:.48}
+#asModel{max-height:39vh}
+@media(max-width:765px){.asTray{gap:6px;padding:9px}.asTray #asStick{flex-flow:column;padding:8px;gap:5px;font-size:.83rem}.stickBar{width:94px;height:16px}#asMeter{display:none}#asHint,#asUndo{padding:8px;font-size:.84rem}#asAdvice{padding:4px 10px;font-size:.85rem}#asSource{text-align:left}#asModel{max-height:none}}
+@media(max-width:410px){.asTray{padding:7px 4px;gap:4px}#asStick .stickBar{width:64px}#asCount{font-size:.8rem}#asHint,#asUndo{padding:7px 5px;font-size:.78rem}#asReset{font-size:.75rem}}
+
+.assembly{user-select:none;-webkit-user-select:none}.asCamera{align-items:center}.asCamera small{font-size:.79rem}.asCamera button{white-space:nowrap}.asTray #asStick:disabled{border-style:solid;cursor:default}.asTray #asStick:disabled .stickBar{display:none}@media(max-width:590px){.asCamera small{display:none}.asCamera{gap:4px}.asCamera button{padding:5px 10px}}
 </style></head><body><a class="skip" href="#before">수업 전 미션으로 이동</a><header class="courseHeader"><div class="wrap bar"><a class="brand" href="#before"><svg viewBox="0 0 46 26" aria-hidden="true"><path d="M2 23 12 4l11 19L34 4l10 19M2 23h42M12 4h22" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>트러스교 실험실</a><span>중2 기술·가정　/　건설기술</span><small id="storeMsg" role="status"></small></div>
 <div class="wrap"><nav class="chapters" aria-label="수업 순서"><a href="#before">수업 전 게임</a><a href="#lesson1">1　구조 관찰</a><a href="#lab">2　가상 설계</a><a href="#lesson3">3　목재 접합</a><a href="#lesson4">4　다리 조립</a><a href="#lesson5">5　하중 시험</a><a href="#lesson6">6　발표</a><a href="#plan">전체 순서</a></nav></div></header>
 <div class="wrap bodygrid"><main>
@@ -498,10 +519,17 @@ main .clock p{margin:4px 0}main .clock summary{font-weight:500}
 <div id="asTabs" aria-label="조립 순서"></div>
 <div class="asTask"><div aria-live="polite"><h3 id="asTitle"></h3><p id="asAction"></p></div><small id="asSource"></small></div>
 <div class="asScene">
-<svg id="asModel" viewBox="0 0 800 395" role="img" aria-label="조립할 다리 모형"></svg>
-<div class="asCamera"><button data-cam="0">비스듬히</button><button data-cam="1">위에서</button><button data-cam="2">끝에서</button></div>
+<svg id="asModel" viewBox="0 0 800 395" role="img" aria-label="다리 모형 · 끌어서 회전"></svg>
+<div class="asCamera"><small>모형을 끌면 회전해요</small><button data-cam="0">비스듬히</button><button data-cam="1">위에서</button><button data-cam="2">끝에서</button></div>
 </div>
-<div class="asControls"><button id="asBack">← 이전</button><button id="asAgain">↻ 다시 보기</button><button class="primary" id="asNext"></button></div>
+<div class="asTray" id="asTray">
+<button id="asStick" aria-pressed="false"><span class="stickBar"></span><span id="asPick">막대 끌기</span></button>
+<div id="asCount"><span id="asMeter"></span><b id="asQty"></b></div>
+<button id="asUndo">↶ 한 개 빼기</button><button id="asHint">힌트 1</button>
+</div>
+<div id="asAdvice" aria-live="polite" hidden><span></span><button aria-label="안내 닫기">닫기</button></div>
+<div id="asGhost" class="stickBar" hidden></div>
+<div class="asControls"><button id="asReset" hidden>처음부터</button><button id="asBack">← 이전</button><button id="asAgain">↻ 다시 보기</button><button class="primary" id="asNext"></button></div>
 </div>
 <div class="tryBox"><h3>친구와 확인해요</h3><div class="workchecks"><label><input type="checkbox" id="check0" data-note>빗금 방향이 같아요</label><label><input type="checkbox" id="check1" data-note>폭 8 cm를 맞췄어요</label><label><input type="checkbox" id="check2" data-note>네 귀퉁이가 바닥에 닿아요</label></div></div><p class="safety">뜨거운 접착면에 손대지 마세요. 선생님이 정한 시간만큼 굳힌 뒤 시험해요.</p>
 <label class="formlab">제작 기록<textarea id="build" data-note placeholder="실제로 쓴 막대 수, 선택한 이음 방법, 도면과 다르게 만든 곳을 적으세요."></textarea></label></section>
@@ -1715,14 +1743,112 @@ document.querySelectorAll('.wOriginal img').forEach(img=>img.parentElement.oncli
 (()=>{
 const svg=$('asModel'),tau=Math.PI/2;
 const labels=['두 장','세우기','아래 잇기','위 잇기','보강'];
-const titles=['같은 옆면을 두 장 만들어요','두 장을 세워요','바닥에 막대 3개를 붙여요','위쪽도 서로 이어요','윗면에 대각선을 더해요'];
+const titles=['같은 옆면을 두 장 만들어요','두 장을 세워요','바닥을 막대 3개로 이어요','위쪽에 막대를 붙여요','윗면에 대각선을 더해요'];
 const jobs=['같은 도면으로 한 장 더 만들어요. 두 장의 밑변을 마주 놓아요.','임시 받침으로 고정해요. 양쪽 막대의 중심끼리 8 cm예요.','주황색처럼 양 끝과 가운데를 가로질러 붙여요.','','주황색처럼 양 끝 칸에 막대를 비스듬히 붙여요.'];
 let step=0,cam=0,yaw=-.48,tilt=.42,raf=0,t=1,drag;
 const buttons=[...document.querySelectorAll('[data-cam]')];
 $('asTabs').innerHTML=labels.map((s,i)=>'<button>'+(i+1)+' '+s+'</button>').join('');
 const tabs=[...$('asTabs').children];
+const stick=$('asStick'),ghost=$('asGhost'),advice=$('asAdvice');
+let paths=[],pieces=[],key='',tip=0,held=false,grab=null,hover=null,resetCopy=null,keyboard=-1;
+const loadAt=()=>state.chosen?.where||2;
+const slots=n=>n===2?[0,4,2]:n===3?[...new Set([0,4,2,loadAt()])]:n===4?[0,3]:[];
+const placed=(n,i)=>pieces.find(m=>m.n===n&&m.i===i);
+const left=n=>slots(n).filter(i=>!placed(n,i));
+const ready=()=>[2,3,4].find(n=>left(n).length)||4;
+const done=()=>!left(4).length&&ready()===4;
+const active=()=>step>=2&&!!left(step).length;
+const total=()=>5+slots(3).length;
+function writeProgress(){
+ try{localStorage.setItem(key,JSON.stringify(pieces));}catch{message('이 기기에서는 창을 닫으면 조립 기록이 사라져요.');}
+}
+function loadProgress(){
+ const next=storageKey+':assembly:v1:'+JSON.stringify([state.chosen?.key,state.chosen?.bays,loadAt()]);
+ if(next===key)return;
+ key=next;pieces=[];resetCopy=null;
+ try{
+ for(const m of JSON.parse(localStorage.getItem(key)||'[]')){
+ if(m.n===ready()&&left(m.n).includes(m.i))pieces.push({n:m.n,i:m.i,reverse:!!m.reverse});
+ }
+ }catch{}
+ step=ready();
+}
+function message(text=''){
+ advice.hidden=!text;advice.firstElementChild.textContent=text;
+}
+function hand(on){
+ held=on;stick.setAttribute('aria-pressed',String(on));svg.classList.toggle('placing',on);
+ $('asPick').textContent=on?'자리 누르기':'막대 끌기';
+}
+function cancel(){
+ drag=grab=hover=null;keyboard=-1;ghost.hidden=true;hand(false);
+}
+function prompt(){
+ const i=left(step)[0],pos=['맨 왼쪽','왼쪽에서 두 번째','한가운데','오른쪽에서 두 번째','맨 오른쪽'][i];
+ if(!active())return;
+ const q=step===2?(i===2?'양 끝을 묶은 뒤에도 벌어질 수 있는 곳은 어디일까요?':'양쪽 끝을 살펴보세요. 아직 따로 움직일 곳이 있나요?'):step===3?'무게를 올릴 때 양쪽 윗부분이 함께 버티려면 어디를 이어야 할까요?':'윗면의 네모가 찌그러지지 않게 하려면 어떤 모양이 필요할까요?';
+ if(tip===1)message(q);
+ if(tip===2)message(step===4?(i===0?'왼쪽':'오른쪽')+' 끝 칸에서 서로 마주 보는 모서리를 찾아요.':(step===2?'아래쪽 ':'위쪽 ')+pos+'의 두 점을 찾아요.');
+ if(tip===3)message('막대를 끌어 노란 두 점 사이의 점선 위에 놓아요.');
+}
+function controls(){
+ const pending=left(step).length,count=slots(step).length;
+ const where=loadAt();
+ $('asSource').textContent=(state.chosen?'우리 팀 '+state.chosen.key+'안':'예시 모형')+' · '+pieces.length+' / '+total()+'개';
+ $('asTitle').textContent=step===4&&done()?'다리를 완성했어요!':step>=2&&!pending?labels[step]+' 완료':titles[step];
+ jobs[2]='나무 막대를 끌어 양쪽의 흰 점을 이어요.';
+ jobs[3]=where===2?'바닥에 붙인 막대 바로 위에 놓아요.':'바닥 막대 위와 왼쪽에서 '+where*6+' cm인 곳도 이어요.';
+ jobs[4]='서로 떨어진 두 칸에 빗금을 하나씩 넣어요.';
+ $('asAction').textContent=active()?jobs[step]:step<2?jobs[step]:step===4?'다리를 돌려 보며 빠진 막대가 없는지 확인해요.':'다음 단계로 넘어가세요.';
+ svg.setAttribute('aria-label',$('asTitle').textContent+' '+$('asAction').textContent);
+ $('asTray').hidden=step<2;
+ stick.disabled=!active();asPick.textContent=active()?'막대 끌기':'붙이기 완료';$('asHint').disabled=!active();
+ $('asHint').textContent=tip===3?'힌트 닫기':'힌트 '+(tip+1);
+ $('asUndo').disabled=!pieces.length||step!==pieces[pieces.length-1]?.n;
+ $('asReset').hidden=step<2||(!pieces.length&&!resetCopy);
+ $('asReset').textContent=resetCopy?'초기화 취소':'처음부터';
+ $('asQty').textContent=(count-pending)+' / '+count+'개';
+ $('asMeter').innerHTML=slots(step).map((_,i)=>'<i class="'+(i<count-pending?'on':'')+'"></i>').join('');
+ tabs.forEach((b,i)=>{b.disabled=i>ready();b.setAttribute('aria-pressed',String(i===step));});
+ $('asBack').disabled=!step;$('asAgain').hidden=step!==1;
+ $('asNext').disabled=!!pending;
+ $('asNext').textContent=step===4?'완성 검사 ↓':labels[step+1]+' →';
+}
+function paintTargets(xy,project,joint,line){
+ paths=[];
+ if(!active())return '';
+ const h=step===2?0:6;
+ const pos=(i,side)=>xy(project(joint(6*i-12,side,h)));
+ const circle=(p,r,fill,c)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" stroke="'+c+'" stroke-width="4" fill="'+fill+'"/>';
+ let layer='';
+ for(let i=0;i<5;i++)for(const s of [-1,1])layer+=circle(pos(i,s),10,'#fffef0','#235c51');
+ for(const i of slots(step))for(const reverse of step===4?[false,true]:[false]){
+ const a=pos(i,reverse?1:-1),b=pos(i+(step===4?1:0),reverse?-1:1);
+ paths.push({a,b,i,reverse,used:!!placed(step,i)});
+ }
+ const goal=paths.find(p=>!p.used),mark=hover&&paths.find(p=>p.i===hover.i&&p.reverse===hover.reverse);
+ if(tip>=2&&goal){
+ const {a,b}=goal;
+ if(tip===2){
+ const mid=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+ layer+=circle(mid,Math.max(50,Math.hypot(a[0]-b[0],a[1]-b[1])/2+17),'#ffe65a33','#d48320');
+ }else{
+ layer+=line(a,b,'#fffbee',15)+line(a,b,'#a3560c',8).replace('/>',' stroke-dasharray="10 13"/>');
+ layer+=circle(a,17,'#ffde62','#8e4c17')+circle(b,17,'#ffde62','#8e4c17');
+ }
+ }
+ if(mark){
+ const {a,b}=mark;
+ layer+=line(a,b,'#0b6756',24)+line(a,b,'#ffcf65',16)+circle(a,13,'#fbfcde','#0b6756')+circle(b,13,'#fbfcde','#0b6756');
+ }
+ return layer;
+}
+
+
+
+
 function view(i){
- cam=i;yaw=[-.48,0,-tau][i];tilt=[step===0?.98:step===4?.86:.43,tau,0][i];
+ cam=i;yaw=[-.48,0,-tau][i];tilt=[step===0?.98:step===4?.92:step>=2?.65:.43,tau,0][i];
  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
 }
 function draw(){
@@ -1735,7 +1861,7 @@ function draw(){
  };
  const rod=(p,q,kind=0,n=0)=>{
   const hot=step===kind&&kind>1;
-  const f=hot?Math.min(1,Math.max(0,t*1.7-n*.2)):1;
+  const f=1;
   const b=q.map((u,i)=>p[i]+(u-p[i])*f);
   all.push(project(p),project(q));
   if(f)parts.push([project(p),project(b),hot?'#f4882a':kind===0?'#e2b16b':kind===1?'#71b6a0':'#389588',hot]);
@@ -1751,9 +1877,11 @@ function draw(){
    if(['down','cross'].includes(bays[i]))rod(node(i,6),node(i+1,0),1);
   }
  }
- if(step>=2)[-12,12,0].forEach((x,i)=>rod(joint(x,-1,0),joint(x,1,0),2,i));
- if(step>=3)[...new Set([-12,12,0,where*6-12])].forEach((x,i)=>rod(joint(x,-1,6),joint(x,1,6),3,i));
- if(step===4)for(const x of [-12,12])rod(joint(x,-1,6),joint(x/2,1,6),4,x>0?1:0);
+ for(const m of pieces){
+  if(m.n>step)continue;
+  const x=m.i*6-12,h=m.n===2?0:6;
+  rod(joint(x,m.reverse?1:-1,h),joint(x+(m.n===4?6:0),m.reverse?-1:1,h),m.n);
+ }
  const range=i=>[Math.min(...all.map(p=>p[i])),Math.max(...all.map(p=>p[i]))];
  const [l,r]=range(0),[u,b]=range(1),scale=Math.min(680/(r-l),298/(b-u),40);
  const xy=p=>[400+(p[0]-(l+r)/2)*scale,194+(p[1]-(u+b)/2)*scale];
@@ -1772,32 +1900,118 @@ function draw(){
  const dx=cam===0?37:0,dy=cam===0?17:cam===2?38:0;
  html+=line([x,y],[x+dx,y+dy],'#174e42',2)+line([xx,yy],[xx+dx,yy+dy],'#174e42',2)+line([x+dx,y+dy],[xx+dx,yy+dy],'#174e42',4)+tag(Math.min(738,(x+xx)/2+dx),Math.min(373,(y+yy)/2+dy),'8 cm');
  }
- svg.innerHTML=html;
+ svg.innerHTML=html+paintTargets(xy,project,joint,line);
 }
 function show(n,animate=true){
- cancelAnimationFrame(raf);step=n;view(0);
- const w=state.chosen?.where||2;
- jobs[3]=w===2?'아래와 같은 세 곳에 붙여요. 가운데 막대 위에 하중판을 놓을 거예요.':'아래와 같은 세 곳에 붙이고 왼쪽에서 '+w*6+' cm인 곳도 이어요.';
- $('asSource').textContent=(state.chosen?'우리 팀 '+state.chosen.key+'안':'예시 모형')+' · 끌어서 회전';
- $('asTitle').textContent=titles[n];$('asAction').textContent=jobs[n];
- svg.setAttribute('aria-label',titles[n]+'. '+jobs[n]);
- tabs.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(n===i)));
- $('asBack').disabled=!n;$('asAgain').hidden=n===0;
- $('asNext').textContent=n===4?'완성 검사 ↓':labels[n+1]+' →';
+ cancelAnimationFrame(raf);cancel();tip=0;message();step=n;view(0);controls();
  const start=performance.now();
  function tick(now){const f=Math.min(1,Math.max(0,(now-start)/1350));t=f*f*(3-2*f);draw();if(f<1)raf=requestAnimationFrame(tick);}
- if(animate&&n&&(animate==='replay'||!matchMedia('(prefers-reduced-motion: reduce)').matches))tick(start);else{t=1;draw();}
+ if(animate&&n===1&&(animate==='replay'||!matchMedia('(prefers-reduced-motion: reduce)').matches))tick(start);else{t=1;draw();}
 }
+function restoreAngle(){
+ if(Math.abs(Math.cos(yaw))<.45||Math.abs(tilt)<.22||Math.abs(Math.sin(yaw))<.1&&step===4){view(0);draw();}
+}
+function place(path){
+ cancel();
+ if(!path||path.used){
+ message(path?.used?'이미 붙인 곳이에요. 다른 자리를 찾아요.':'여기는 붙지 않아요. 막대를 다시 끌거나 힌트를 열어 보세요.');
+ draw();return;
+ }
+ pieces.push({n:step,i:path.i,reverse:path.reverse});resetCopy=null;tip=0;
+ message();controls();draw();writeProgress();
+}
+function closest(x,y){
+ const pt=new DOMPoint(x,y).matrixTransform(svg.getScreenCTM().inverse());
+ let best=null,min=Infinity;
+ for(const path of paths){
+ const {a,b}=path,dx=b[0]-a[0],dy=b[1]-a[1];
+ const k=Math.max(0,Math.min(1,((pt.x-a[0])*dx+(pt.y-a[1])*dy)/(dx*dx+dy*dy||1)));
+ const distance=Math.hypot(pt.x-a[0]-dx*k,pt.y-a[1]-dy*k);
+ if(distance<min){min=distance;best=path;}
+ }
+ return min<=Math.min(48,Math.max(24,21/svg.getScreenCTM().a))?best:null;
+}
+function highlight(p){
+ hover=p&&!p.used?p:null;draw();
+}
+function arm(){
+ restoreAngle();hand(true);
+ if(tip)prompt();else message('놓을 곳을 눌러요. 방향키와 Enter도 쓸 수 있어요.');
+}
+function toggle(){
+ if(held){cancel();message();draw();}else arm();
+}
+stick.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0||!active())return;
+ e.preventDefault();stick.focus({preventScroll:true});restoreAngle();grab={id:e.pointerId,x:e.clientX,y:e.clientY,moving:false};
+ stick.setPointerCapture(e.pointerId);
+};
+stick.onpointermove=e=>{
+ if(!grab||grab.id!==e.pointerId)return;
+ if(!grab.moving&&Math.hypot(e.clientX-grab.x,e.clientY-grab.y)<5)return;
+ grab.moving=true;hand(true);
+ const p=closest(e.clientX,e.clientY);
+ highlight(p);
+ ghost.hidden=!!hover;
+ if(!hover){
+ ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';
+ ghost.style.transform='translate(-50%,-50%) rotate('+(step===4?-24:-40)+'deg)';
+ }
+};
+stick.onpointerup=e=>{
+ if(!grab||grab.id!==e.pointerId)return;
+ const moving=grab.moving;grab=null;
+ if(moving)place(closest(e.clientX,e.clientY));else toggle();
+};
+stick.onlostpointercapture=()=>{if(grab){cancel();draw();}};
+stick.onclick=e=>{if(e.detail===0)toggle();};
+stick.onkeydown=e=>{
+ if(!active())return;
+ if(e.key==='Escape'){cancel();message();draw();return;}
+ if(e.key==='Enter'&&hover){e.preventDefault();place(hover);return;}
+ if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
+ e.preventDefault();if(!held)arm();
+ const targets=paths.filter(p=>!p.used);
+ const next=['ArrowRight','ArrowDown'].includes(e.key);
+ keyboard=keyboard<0?(next?0:targets.length-1):(keyboard+(next?1:-1)+targets.length)%targets.length;
+ highlight(targets[keyboard]);
+};
+svg.onpointerdown=e=>{
+ if(!e.isPrimary||grab)return;e.preventDefault();
+ if(held){place(closest(e.clientX,e.clientY));return;}
+ svg.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,tilt];
+};
+svg.onpointermove=e=>{
+ if(held&&!grab){highlight(closest(e.clientX,e.clientY));return;}
+ if(!drag)return;cam=-1;buttons.forEach(b=>b.setAttribute('aria-pressed','false'));
+ yaw=drag[2]+(e.clientX-drag[0])*.012;tilt=Math.min(tau,Math.max(-1,drag[3]-(e.clientY-drag[1])*.01));draw();
+};
+svg.onpointerleave=()=>{if(held&&!grab&&hover)highlight(null);};
+svg.onlostpointercapture=()=>drag=null;
+$('asHint').onclick=()=>{
+ cancel();tip=(tip+1)%4;if(tip>=2)view(0);
+ message();prompt();controls();draw();if(tip)advice.scrollIntoView({block:"nearest",behavior:"instant"});
+};
+advice.lastElementChild.onclick=()=>{cancel();tip=0;message();controls();draw();};
+$('asUndo').onclick=()=>{
+ if(!pieces.length)return;
+ const last=pieces.pop();show(last.n,false);writeProgress();
+};
+$('asReset').onclick=()=>{
+ if(resetCopy){pieces=resetCopy;resetCopy=null;show(ready(),false);}
+ else{resetCopy=pieces.slice();pieces=[];show(2,false);}
+ writeProgress();
+};
 tabs.forEach((btn,i)=>btn.onclick=()=>show(i));
-buttons.forEach((btn,i)=>btn.onclick=()=>{view(i);draw();});
-$('asAgain').onclick=()=>show(step,'replay');
+buttons.forEach((btn,i)=>btn.onclick=()=>{cancel();view(i);draw();if(i===2&&active())message("끝에서 폭을 확인해요. 막대를 집으면 붙이기 좋은 각도로 돌아가요.");else if(tip)prompt();else message();});
+$('asAgain').onclick=()=>show(1,'replay');
 $('asNext').onclick=()=>step<4?show(step+1):$('check0').closest('.tryBox').scrollIntoView({block:'center'});
 $('asBack').onclick=()=>show(step-1);
-svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,tilt];};
-svg.onpointermove=e=>{if(!drag)return;cam=-1;buttons.forEach(b=>b.setAttribute('aria-pressed','false'));yaw=drag[2]+(e.clientX-drag[0])*.012;tilt=Math.min(tau,Math.max(-1,drag[3]-(e.clientY-drag[1])*.01));draw();};
-svg.onlostpointercapture=()=>drag=null;
-window.addEventListener('hashchange',()=>{if(!$('lesson4').hidden)show(step,false);});
-show(0,false);
+window.addEventListener('hashchange',()=>{cancel();if(!$('lesson4').hidden){loadProgress();show(step,false);}});
+loadProgress();show(step,false);
+
+
+
 })();
 
 
