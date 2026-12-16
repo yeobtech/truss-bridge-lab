@@ -162,8 +162,29 @@ body.playing{background:#f5f5ea}
 #woodZoom{max-width:94vw;border:none;padding:12px;border-radius:15px;background:#fffef6}#woodZoom::backdrop{background:#102822d9}#woodZoom img{display:block;max-width:88vw;max-height:76vh;margin-top:8px}
 @media(max-width:750px){.wGrid{display:block}.wIntro summary span{display:block}.wBody{padding:10px}.wExplain h3{margin-top:12px;font-size:1.08rem}.wTabs,.wTypes{gap:4px}.wTabs button,.wTypes button{padding:6px 3px;font-size:.81rem}.wEnd span{display:none}.wEnd button{width:100%}.wPhoto,.wSource{max-width:390px;margin:auto}.wExplain p{font-size:.92rem}}
 
-.wTeach{margin:10px 0;background:#f4f3e9;padding:10px 13px}.wTeach summary{padding:0;background:none}.wLinks,.wOriginal{display:flex;gap:12px;flex-wrap:wrap}.wLinks a{font-weight:700}.wOriginal button{width:calc(50% - 6px)}.wOriginal img{width:100%;max-height:240px;object-fit:contain}#dlBoard [data-pin]:focus .dlCore{stroke:#b95500;fill:#ffda78;stroke-width:6}</style></head><body><a class="skip" href="#before">수업 전 미션으로 이동</a><header class="courseHeader"><div class="wrap bar"><a class="brand" href="#before"><svg viewBox="0 0 46 26" aria-hidden="true"><path d="M2 23 12 4l11 19L34 4l10 19M2 23h42M12 4h22" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>트러스교 실험실</a><span>중2 기술·가정　/　건설기술</span><small id="storeMsg" role="status"></small></div>
-<div class="wrap"><nav class="chapters" aria-label="수업 순서"><a href="#before">수업 전 게임</a><a href="#lesson1">1　구조 관찰</a><a href="#lab">2　가상 설계</a><a href="#lesson3">3　목재 접합</a><a href="#lesson4">4　입체 조립</a><a href="#lesson5">5　하중 시험</a><a href="#lesson6">6　발표</a><a href="#plan">전체 순서</a></nav></div></header>
+.wTeach{margin:10px 0;background:#f4f3e9;padding:10px 13px}.wTeach summary{padding:0;background:none}.wLinks,.wOriginal{display:flex;gap:12px;flex-wrap:wrap}.wLinks a{font-weight:700}.wOriginal button{width:calc(50% - 6px)}.wOriginal img{width:100%;max-height:240px;object-fit:contain}#dlBoard [data-pin]:focus .dlCore{stroke:#b95500;fill:#ffda78;stroke-width:6}.assembly{background:#fffefa;border:1px solid #c7d6c9;border-radius:17px;overflow:hidden;margin:14px 0}
+#asTabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;background:#e5eee5;padding:6px}
+.assembly button{border:0;padding:10px 8px;min-height:42px;border-radius:9px;background:transparent}
+.assembly button:hover{background:#f0ebd9}
+.assembly [aria-pressed=true],.assembly .primary{background:#154c40;color:white}
+.assembly [aria-pressed=true]:hover,.assembly .primary:hover{background:#246651}
+.asTask,.asControls{display:flex;gap:8px;align-items:center;padding:13px 20px;justify-content:space-between}
+.asTask h3,.asTask p{margin:0}.asTask h3{font-size:1.23rem}.asTask small{color:#275c50;font-weight:bold}
+.asScene{background:radial-gradient(#b9d0c765 1px,transparent 1.4px) 0 0/18px 18px,#edf4ef}
+#asModel{display:block;width:100%;max-height:43vh;touch-action:none;cursor:grab;user-select:none}
+#asModel:active{cursor:grabbing}
+.asCamera{display:flex;justify-content:center;gap:6px;padding:0 4px 10px}
+.asCamera button{background:white;font-size:.86rem;padding:5px 13px;min-height:36px}
+.asControls{padding:10px 15px}.asControls button{padding:10px 18px}
+.asControls .primary{background:#ffd36b;color:#1e3d35}.asControls .primary:hover{background:#ffdf91}
+.asControls #asAgain{font-size:.9rem;margin-right:auto;color:#49615c}
+main .clock{margin:0 0 10px;padding:0;border:0;font-size:.83rem;color:#536b61}
+main .clock p{margin:4px 0}main .clock summary{font-weight:500}
+@media(max-width:620px){#asTabs{gap:2px;padding:4px}#asTabs button{font-size:.74rem;padding:5px 1px;letter-spacing:-.04em}.asTask{display:block;padding:12px}.asTask h3{font-size:1.04rem}.asTask p{font-size:.9rem}.asTask small{font-size:.76rem}.asControls{padding:7px;gap:1px}.asControls button,.asControls #asAgain{font-size:.83rem;padding:6px}.asCamera button{font-size:.8rem}.asScene{padding-top:10px}#asModel{max-height:none}}
+
+.workTabs{display:flex;background:#e7eee5;padding:5px;border-radius:10px;gap:6px;margin:12px 0}.workTabs button{flex:1;border:none;background:transparent;padding:10px 3px;font-size:.93rem}.workTabs [aria-pressed=true]{background:#195044;color:white}.goPart{display:block;margin:10px auto;padding:12px 25px}.asTask p{margin-top:4px}
+</style></head><body><a class="skip" href="#before">수업 전 미션으로 이동</a><header class="courseHeader"><div class="wrap bar"><a class="brand" href="#before"><svg viewBox="0 0 46 26" aria-hidden="true"><path d="M2 23 12 4l11 19L34 4l10 19M2 23h42M12 4h22" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>트러스교 실험실</a><span>중2 기술·가정　/　건설기술</span><small id="storeMsg" role="status"></small></div>
+<div class="wrap"><nav class="chapters" aria-label="수업 순서"><a href="#before">수업 전 게임</a><a href="#lesson1">1　구조 관찰</a><a href="#lab">2　가상 설계</a><a href="#lesson3">3　목재 접합</a><a href="#lesson4">4　다리 조립</a><a href="#lesson5">5　하중 시험</a><a href="#lesson6">6　발표</a><a href="#plan">전체 순서</a></nav></div></header>
 <div class="wrap bodygrid"><main>
 <section id="before">
 <div class="startHero"><div><span class="tag">수업 전 · 10분 도전</span><h1>차가 끝까지 <br>건널 수 있을까?</h1><p>도로만 놓고 한 번, 나무로 삼각형을 만들어 한 번.<br>차가 지나갈 때 달라진 곳을 찾아보세요.</p>
@@ -189,11 +210,8 @@ body.playing{background:#f5f5ea}
 <path d="M389 47q7-6 14 1 7-7 14-2m-46 15q5-5 10 0 4-5 10-2" fill="none" stroke="#35534a" stroke-width="2.4" stroke-linecap="round"/>
 </svg></div>
 <div class="missionheading"><h2>강마을 배달 작전</h2><a href="#gameJournal">내 기록장으로 이동 ↓</a></div>
-<div class="briefs">
-<article><b>배달 1 · 2분</b><h3>편지를 전해요</h3><p><strong>도로</strong>를 선택하고 위쪽 점 A와 B를 차례로 눌러요. 빈 길을 마저 잇고 <b>출발!</b>을 누르세요. 바퀴는 어느 선 위로 지나가나요?</p></article>
-<article><b>배달 2 · 5분</b><h3>도로만으로 될까요?</h3><p>나무를 놓기 전, <b>먼저 한 번</b> 출발해요. 멈춘 곳을 살펴보고 <strong>나무</strong>로 보강한 다음 다시 달려요. 막히면 힌트를 한 단계씩 열어 보세요.</p></article>
-<article><b>배달 3 · 3분</b><h3>짐이 무거워졌어요</h3><p>나무를 어디에 더 써야 할까요? 차가 멈춘 곳과 힘이 몰린 곳을 비교해요. 나무가 모자라면 <strong>지우개</strong>로 선의 양 끝을 눌러 돌려받아요.</p></article></div>
-<div class="journal" id="gameJournal"><h3>두 번의 주행을 비교해요</h3><p>2번 미션에서 도로가 이어진 채로 달리면 보강 전과 후의 결과가 기록돼요. 직접 고른 값은 그대로 남아요. 빈칸이 있으면 <a href="#delivery">게임으로 돌아가서</a> 한 번 더 달려 보세요.</p><div class="grid2"><label class="formlab">처음 · 도로만 놓았을 때<select data-note id="run0"><option value="">주행 결과 선택</option><option>깃발까지 건넜다</option><option>건너다가 멈췄다</option><option>다리가 끊어지거나 차가 빠졌다</option><option>아직 도로가 이어지지 않았다</option></select></label><label class="formlab">다시 · 나무로 보강했을 때<select data-note id="run1"><option value="">주행 결과 선택</option><option>깃발까지 건넜다</option><option>건너다가 멈췄다</option><option>다리가 끊어지거나 차가 빠졌다</option><option>아직 도로가 이어지지 않았다</option></select></label></div>
+<div class="briefs"><article><b>2분</b><h3>① 도로 잇기</h3>위쪽 A와 B를 눌러요.</article><article><b>5분</b><h3>② 나무로 보강하기</h3>나무를 놓기 전과 후에 달려요.</article><article><b>3분</b><h3>③ 무거운 짐 보내기</h3>나무 두 개를 어디에 더 쓸까요?</article></div>
+<div class="journal" id="gameJournal"><h3>두 번의 주행을 비교해요</h3><p>2번 미션 결과가 여기에 남아요. <a href="#delivery">다시 달리기 →</a></p><div class="grid2"><label class="formlab">처음 · 도로만 놓았을 때<select data-note id="run0"><option value="">주행 결과 선택</option><option>깃발까지 건넜다</option><option>건너다가 멈췄다</option><option>다리가 끊어지거나 차가 빠졌다</option><option>아직 도로가 이어지지 않았다</option></select></label><label class="formlab">다시 · 나무로 보강했을 때<select data-note id="run1"><option value="">주행 결과 선택</option><option>깃발까지 건넜다</option><option>건너다가 멈췄다</option><option>다리가 끊어지거나 차가 빠졌다</option><option>아직 도로가 이어지지 않았다</option></select></label></div>
 <label class="formlab">어디를 바꾸자 무엇이 달라졌나요?<textarea id="gameNote" data-note placeholder="예) 기울어진 네모에 나무를 비스듬히 놓았더니 차가 …"></textarea></label>
 <p class="answer" id="gameFeedback" role="status"></p></div>
 </section><section id="delivery" aria-label="강마을 배달 작전" hidden>
@@ -202,8 +220,8 @@ body.playing{background:#f5f5ea}
  <h1>강마을 배달 작전</h1>
  <a class="dlJournal" href="#gameJournal">내 기록장 ↗</a>
 </div>
-<details class="wIntro" open>
-<summary>사진으로 먼저 보기　<span>막대가 만나는 곳이 ‘절점’이에요</span></summary>
+<details class="wIntro">
+<summary>막대가 만나는 점이 절점이에요　<span>실물 사진 보기</span></summary>
 <div class="wBody">
 <div class="wTabs" role="group" aria-label="실물 사진 고르기"><button>① 다리의 점과 선</button><button>② 실제 연결 철물</button><button>③ 나무 잇는 법</button></div>
 <div class="wGrid">
@@ -214,7 +232,7 @@ body.playing{background:#f5f5ea}
 <div class="wExplain">
 <div>
 <h3>나무 막대를 따라가 볼까요?</h3>
-<p>사진의 노란 원 안을 보세요. 비스듬한 막대 두 개가 긴 가로 막대와 만나요. 이 자리를 그림에서는 <b>점 하나</b>로 표시해요.</p>
+<p>노란 원 안에서 막대가 만나요. 그림에선 <b>점 G</b>예요.</p>
 <svg viewBox="0 0 410 126" role="img" aria-label="나무 막대들이 겹친 자리를 설계도에서 G라는 점으로 표시한 예시">
 <rect width="410" height="126" rx="12" fill="#edf3e9"/>
 <g stroke="#8d582d" stroke-width="2" fill="#edb86e"><rect x="17" y="76" width="148" height="17" rx="4"/><path d="M24 24L37 14 97 81 84 91Z"/><path d="M145 14L158 24 98 91 85 81Z"/></g>
@@ -223,18 +241,17 @@ body.playing{background:#f5f5ea}
 <path d="M249 21L316 84 382 21M247 84H385" fill="none" stroke="#29564e" stroke-width="6"/>
 <g fill="#ffda78" stroke="#24463f" stroke-width="3"><circle cx="316" cy="84" r="17"/><circle cx="249" cy="21" r="12"/><circle cx="382" cy="21" r="12"/></g>
 <g text-anchor="middle" font-size="15" font-weight="700" fill="#173f38"><text x="316" y="90">G</text><text x="249" y="26">A</text><text x="382" y="26">C</text><text x="91" y="119">겹쳐 붙인 자리</text><text x="316" y="119">게임 속 점</text></g></svg>
-<p><b>점은 절점</b>이에요. <b>선은 막대 한 개</b>를 나타내요. 이런 막대를 부재라고 해요. A에서 G까지 손가락으로 그어 보세요. 비스듬히 놓인 이 막대가 <b>가새</b>예요.</p><div class="wLinks"><a href="https://teachengwebstorageprod.blob.core.windows.net/te-content-prod/cub_polygons_lesson01_presentation_v2_tedl.pdf#page=19" target="_blank" rel="noopener">실제 모형 19쪽 ↗</a><a href="https://teachengwebstorageprod.blob.core.windows.net/te-content-prod/cub_polygons_lesson01_presentation_v2_tedl.pdf#page=22" target="_blank" rel="noopener">절점 확대 22쪽 ↗</a></div>
+<p>선 하나가 막대 하나예요. A와 G를 잇는 비스듬한 막대를 <b>가새</b>라고 해요.</p><div class="wLinks"><a href="https://teachengwebstorageprod.blob.core.windows.net/te-content-prod/cub_polygons_lesson01_presentation_v2_tedl.pdf#page=19" target="_blank" rel="noopener">실제 모형 19쪽 ↗</a><a href="https://teachengwebstorageprod.blob.core.windows.net/te-content-prod/cub_polygons_lesson01_presentation_v2_tedl.pdf#page=22" target="_blank" rel="noopener">절점 확대 22쪽 ↗</a></div>
 </div>
 <div hidden>
 <h3>은색 판 한 장이 무슨 일을 할까요?</h3>
-<p>지붕 아래를 보세요. 나무 여러 개가 만나는 곳마다 작은 금속판이 걸쳐 있어요. <b>목재를 서로 이어 고정하는 일</b>을 접합이라고 해요.</p>
-<p>실제 제품 중에는 금속판의 한쪽에 이빨처럼 튀어나온 부분이 있어요. 이 부분이 여러 나무에 박혀 서로 이어 줘요. 아래 제품 사진에서 튀어나온 부분을 찾아보세요.</p>
+<p>은색 판이 나무들을 붙잡고 있어요. 이렇게 이어 고정하는 일을 <b>접합</b>이라고 해요.</p>
 <a href="https://www.mitek-us.com/products/connector-plates/" target="_blank" rel="noopener noreferrer">MiTek 목재 연결판 제품 보기 ↗</a>
 <p class="small">사진과 같은 용도의 제품 예시예요. 우리 모형에서는 나무를 겹치고 접착제로 고정해요.</p>
 </div>
 <div hidden>
 <h3>닿는 면을 찾아보세요</h3>
-<p>전시된 목재 이음 견본이에요. 오른쪽 나무 상자 모서리에는 두 판의 끝이 손가락처럼 맞물려 있어요. 아래 버튼으로 우리 실험의 세 가지 방법도 비교해 보세요.</p>
+<p>방법을 바꾸며 초록색 부분을 비교해요.</p>
 <div class="wTypes"><button>겹침</button><button>맞댐</button><button>홈맞춤</button></div>
 <div class="wSketch"></div><p class="wDesc" aria-live="polite"></p>
 <a class="wLab" href="#joinLab">이 방법으로 두 막대 이어 보기 →</a>
@@ -423,11 +440,11 @@ body.playing{background:#f5f5ea}
 <div class="dlLevels"><a href="#delivery-1">질문만</a><a href="#delivery-2">질문과 위치</a><a href="#delivery">질문과 위치, 한 동작 예시</a></div>
 </details>
 </section>
-<section id="plan"><span class="tag">한 팀 3명 · 45분씩 6차시</span><h2>24 cm 트러스교 만들기</h2><p>길이 24 cm, 높이 6 cm, 옆면 중심 사이 폭 8 cm인 모형을 만듭니다. 한 팀에서 두 가지 설계를 검토하고 실제 모형은 하나를 완성하세요. 목표는 <b>정해진 하중에서 모양을 유지하고, 관찰한 변화를 설계로 설명하는 것</b>입니다.</p>
+<section id="plan"><span class="tag">한 팀 3명 · 45분씩 6차시</span><h2>24 cm 트러스교 만들기</h2><p>길이 24 cm · 높이 6 cm · 폭 8 cm</p>
 <p><a href="#before">수업 전 10분 · 도로만 놓은 다리와 나무로 보강한 다리 비교하기 →</a></p><div class="six"><a href="#lesson1"><b>1 · 구조 관찰</b><small>사각형이 어떻게 기우는지 예측</small></a><a href="#lab"><b>2 · 가상 설계</b><small>설계 A·B 비교 후 제작안 확정</small></a><a href="#lesson3"><b>3 · 옆면 제작</b><small>가상 접합 후 첫 번째 옆면 제작</small></a><a href="#lesson4"><b>4 · 입체 조립</b><small>같은 옆면 두 장을 가로로 연결</small></a><a href="#lesson5"><b>5 · 하중 시험</b><small>가상 전단·압축 시험 후 실물 관찰</small></a><a href="#lesson6"><b>6 · 결과 발표</b><small>수치·관찰로 개선안 설명</small></a></div>
 <p class="small">이 파일을 같은 기기·브라우저에서 이어 열면 설계와 기록을 불러옵니다. 다른 기기로 옮기거나 공용 기기를 반납하기 전에는 6차시의 ‘설계·시험 기록 인쇄’에서 PDF로 보관하세요.</p></section>
-<section id="lesson1"><span class="tag">1차시 · 45분</span><h2>왜 다리에는 대각선이 있을까?</h2><p class="clock">그림에서 모양 찾기 8분 · 네모 틀 관찰 15분 · 힘의 종류 익히기 12분 · 예측과 역할 정하기 10분</p>
-<p class="call">막대를 따라가다 다른 막대와 만나는 자리가 <b>절점</b>이에요. 그 자리를 어떻게 붙일지는 <a href="#lesson3">목재 접합 사진</a>으로 살펴보세요.</p><div id="gameRecall" class="trail"></div>
+<section id="lesson1"><span class="tag">1차시 · 45분</span><h2>왜 다리에는 대각선이 있을까?</h2><details class="clock"><summary>시간 배분 보기</summary><p>그림에서 모양 찾기 8분 · 네모 틀 관찰 15분 · 힘의 종류 익히기 12분 · 예측과 역할 정하기 10분</p></details>
+<div id="gameRecall" class="trail"></div>
 <div class="picpair"><figure id="realBridge"><svg viewBox="0 0 420 232" role="img" aria-label="철도교의 옆모습. 선로 아래 대각선 부재가 연속된 삼각형을 만든다." style="display:block;width:100%;border-radius:10px">
 <rect width="420" height="232" fill="#d9eeea"/><circle cx="352" cy="43" r="28" fill="#ffdc7f"/>
 <path d="M0 85L65 22L134 89L253 28L380 90L420 52V232H0Z" fill="#a1c8af"/>
@@ -441,15 +458,15 @@ body.playing{background:#f5f5ea}
 <path d="M55 83H171M181 83H326" stroke="#d86b39" stroke-width="7"/>
 <path d="M62 67H163M190 67H289" stroke="#2c535c" stroke-width="14" stroke-dasharray="16 6"/>
 <path d="M68 97h88m41 0h105" stroke="#233832" stroke-width="7" stroke-dasharray="19 10"/>
-</svg><figcaption>철도교 옆모습 · 노란 삼각형 옆에도 같은 모양이 보이나요?</figcaption></figure><div><h3>그림에서 세모를 세 개 찾아보세요</h3><p>차나 기차가 다리를 누르면 막대를 따라 힘이 양쪽 받침으로 전해져요. 이렇게 곧은 막대를 삼각형으로 엮은 뼈대를 <b>트러스</b>라고 불러요.</p><p>그런데 왜 사각형을 그대로 두지 않았을까요? 아래 실험에서 두 틀을 똑같이 밀어 보세요.</p></div></div>
+</svg><figcaption>철도교 옆모습 · 노란 삼각형 옆에도 같은 모양이 보이나요?</figcaption></figure><div><h3>그림에서 세모를 세 개 찾아보세요</h3><p>막대를 삼각형으로 엮은 뼈대가 <b>트러스</b>예요.</p></div></div>
 <div class="tryBox" id="frameLab"><div class="frameHead"><h3>손가락 실험 · 네모 틀 밀기</h3><span class="small">막대 길이는 일정해요</span></div>
 <svg viewBox="0 0 660 216" id="hinges" role="img" aria-label="같은 길이의 막대로 만든 두 사각형. 오른쪽 틀에 대각선을 넣고 옆으로 밀어 비교해 봅니다."></svg>
 <div class="frameTools"><label class="formlab">위쪽 모서리를 왼쪽이나 오른쪽으로 밀기<input type="range" id="pushFrame" min="-50" max="50" value="0" aria-label="네모 틀을 옆으로 밀기"></label><button id="braceFrame" aria-pressed="false">오른쪽에 대각선 넣기</button></div>
-<p class="answer" id="pushResult" role="status"></p><p class="small">여기서는 막대가 휘지 않고 연결점이 자유롭게 돌아간다고 가정해요. 종이띠 4개를 할핀으로 연결해서 손으로 움직여 봐도 좋아요.</p></div><div class="grid3"><div class="card"><h4>절점</h4>막대와 막대가 만나는 점. 설계도에 작은 원으로 표시합니다.</div><div class="card"><h4>인장과 압축</h4>양 끝이 서로 멀어지도록 잡아당기면 인장, 서로 가까워지도록 누르면 압축입니다.</div><div class="card"><h4>하중과 받침</h4>다리를 누르는 힘이 하중입니다. 막대를 따라 전달된 힘은 양 끝 받침에 닿습니다.</div></div>
-<label class="formlab">학급 · 팀 이름<input data-note id="team" placeholder="예) 2학년 3반 나무팀"></label><p><b>팀 역할</b>　첫 설계는 조작·기록·질문을 한 사람씩 맡고, B안을 만들 때 역할을 바꾸세요. 제작 때도 도면 대조와 접합을 번갈아 맡습니다.</p>
+<p class="answer" id="pushResult" role="status"></p></div><div class="grid3"><div class="card"><b>절점</b>　막대가 만나는 점</div><div class="card"><b>인장</b>　← 당김 →</div><div class="card"><b>압축</b>　→ 눌림 ←</div></div>
+<label class="formlab">학급 · 팀 이름<input data-note id="team" placeholder="예) 2학년 3반 나무팀"></label><p>조작 · 기록 · 질문을 한 명씩 맡고 바꿔요.</p>
 <label class="formlab">다음 실험 예측 · 네 칸 중 한 곳만 대각선을 빼면?<textarea id="first" data-note placeholder="가새가 없는 칸을 옆으로 밀면 …할 것 같다. 그 이유는 …이다."></textarea></label></section>
-<section id="lab"><span class="tag">2차시 · 45분</span><h2>같은 차, 다른 다리. 어디가 더 눌릴까?</h2><p class="clock">도구 익히기 7분 · A안 설계 10분 · B안 설계 10분 · 하중 탐구 10분 · 제작안 선택 8분</p>
-<p class="call">그림의 동그라미는 막대를 연결하는 자리인 <b>절점</b>이에요. 이 설계에서 X의 가운데는 두 막대가 지나치기만 해서 점이 없어요.</p><p class="sectionLead">게임에서 차가 지나간 자리에 힘을 줘 봅시다. 이번에는 <b>막대가 어느 방향으로 힘을 받는지</b> 살펴볼 거예요.</p>
+<section id="lab"><span class="tag">2차시 · 45분</span><h2>같은 차, 다른 다리. 어디가 더 눌릴까?</h2><details class="clock"><summary>시간 배분 보기</summary><p>도구 익히기 7분 · A안 설계 10분 · B안 설계 10분 · 하중 탐구 10분 · 제작안 선택 8분</p></details>
+
 <div class="stepLine" id="guideSteps"><span>A안 만들기</span><span>B안 한 칸 바꾸기</span><span>두 안 비교하기</span><span>제작안 정하기</span></div>
 <p id="coach" class="focusMsg" aria-live="polite"></p>
 <details><summary>조작 순서가 헷갈리면 펼쳐 보세요</summary><ol>
@@ -457,16 +474,16 @@ body.playing{background:#f5f5ea}
 <li>‘A안을 B로 복사’를 누르고 B안의 한 칸만 바꾸세요. 예를 들어 둘째 칸을 X로 바꿀 수 있어요.</li>
 <li>‘차 보내기’를 누르거나 힘을 주는 위치를 직접 고르세요. 힘의 크기를 바꿀 땐 두 안을 같은 위치에서 비교해요. N(뉴턴)은 힘을 나타내는 단위예요.</li>
 <li>아래 표에서 막대 수와 힘의 크기를 읽으세요. 원하는 안의 탭을 고른 다음 ‘이 설계로 제작’을 누르면 도면이 남아요.</li>
-</ol></details><div class="lab"><div class="labhead"><h3>트러스 옆면 설계판</h3><div class="switch" role="group" aria-label="설계안 전환"><button id="tabA" aria-pressed="true">A안</button><button id="tabB" aria-pressed="false">B안</button></div></div><div class="labbody"><p class="smallhelp">게임에서 빨강은 한계에 가까워졌다는 뜻이에요. 이 설계판에서는 <b>주황은 눌림, 파랑은 당김</b>이에요. 같은 순간에 더 굵은 선이 더 큰 힘을 받아요. 가새는 칸을 눌러 바꿀 수 있어요.</p><div class="board"><svg id="drawing" viewBox="0 0 680 229" role="img" aria-label="트러스 옆면과 하중 위치"></svg></div><div class="legend"><span><i style="background:#aa4827"></i>압축 · 눌림</span><span><i style="background:#176696"></i>인장 · 당김</span><span><i style="background:#88958c"></i>계산상 힘이 거의 0 / 계산 전</span></div><div id="stability" class="led" role="status"></div>
-<div class="moveTools"><button id="driveCar" class="primary" disabled>차 보내기</button><p id="driveText"></p></div><h4 class="spacer" id="editTitle">A안의 가새 배치</h4><p class="small">화면 왼쪽부터 1~4번 칸입니다. ／는 오른쪽 위로, ＼는 오른쪽 아래로 이어집니다. X의 두 막대는 교차점에서 연결하지 않습니다.</p><div class="cols4" id="bays"></div><div class="toolbar"><button id="example">삼각형 예제 적용</button><button id="copy">A안을 B로 복사</button><button id="restoreDesign" disabled>배치 한 번 되돌리기</button></div>
+</ol></details><div class="lab"><div class="labhead"><h3>트러스 옆면 설계판</h3><div class="switch" role="group" aria-label="설계안 전환"><button id="tabA" aria-pressed="true">A안</button><button id="tabB" aria-pressed="false">B안</button></div></div><div class="labbody"><p class="smallhelp">칸을 눌러 막대를 넣어요. 굵은 선일수록 힘을 많이 받아요.</p><div class="board"><svg id="drawing" viewBox="0 0 680 229" role="img" aria-label="트러스 옆면과 하중 위치"></svg></div><div class="legend"><span><i style="background:#aa4827"></i>압축 · 눌림</span><span><i style="background:#176696"></i>인장 · 당김</span><span><i style="background:#88958c"></i>계산상 힘이 거의 0 / 계산 전</span></div><div id="stability" class="led" role="status"></div>
+<div class="moveTools"><button id="driveCar" class="primary" disabled>차 보내기</button><p id="driveText"></p></div><h4 class="spacer" id="editTitle">A안의 가새 배치</h4><p class="small">X의 한가운데는 붙이지 않아요.</p><div class="cols4" id="bays"></div><div class="toolbar"><button id="example">삼각형 예제 적용</button><button id="copy">A안을 B로 복사</button><button id="restoreDesign" disabled>배치 한 번 되돌리기</button></div>
 <div class="controls"><label class="formlab">멈춰서 누를 위치<select id="where"><option value="1">왼쪽 · 6 cm</option><option value="2" selected>가운데 · 12 cm</option><option value="3">오른쪽 · 18 cm</option></select></label><label class="formlab">차가 옆면에 주는 힘<select id="force"><option  value="5">5 N</option><option selected value="10">10 N</option><option  value="20">20 N</option><option  value="30">30 N</option></select></label></div>
 <div class="results"><div><small>옆면 가새</small><strong id="diagCount"></strong></div><div><small>가장 큰 압축력</small><strong id="maxC"></strong></div><div><small>가장 큰 인장력</small><strong id="maxT"></strong></div></div>
 <details><summary>어느 막대가 얼마의 힘을 받을까?</summary><p class="small">막대 이름의 번호는 왼쪽부터 셉니다. 가로재와 가새는 칸 번호, 세로재는 기둥 번호(1~5)입니다. 힘의 크기는 절댓값으로 표시합니다.</p><div class="memberlist" id="memberlist"></div></details>
 <h3>차가 멈춘 위치에서 두 안 비교하기</h3><div class="scroll"><table><thead><tr><th>설계</th><th>1~4칸 배치</th><th>가새 수</th><th>최대 압축</th><th>최대 인장</th></tr></thead><tbody id="compare"></tbody></table></div><div class="missionCheck" id="forceQuiz" hidden><h4>표를 읽는 도전 · 가장 큰 압축력은 어느 쪽이 클까요?</h4><div class="toolbar"><button data-answer="A">A안</button><button data-answer="B">B안</button><button data-answer="same">두 안이 같아요</button></div><p id="forceAnswer" role="status"></p></div>
 <div class="toolbar"><button class="primary" id="choose">이 설계로 제작</button><a href="#makePlan" class="btn">3차시 도면으로 →</a></div><p id="choiceText" class="saved" role="status"></p></div></div>
 <details><summary>처음이라면　예제 결과와 내 화면 맞춰 보기</summary><p>하중을 <b>가운데 · 10 N</b>으로 놓으세요. A안은 ‘삼각형 예제 적용’, B안은 A안을 복사한 뒤 둘째 칸만 X로 바꿉니다. ‘어느 막대가 얼마의 힘을 받을까?’를 열고 두 안을 번갈아 보세요.</p><div class="scroll"><table><thead><tr><th>둘째 칸에서 읽을 값</th><th>A안 · ＼</th><th>B안 · X</th></tr></thead><tbody><tr><td>오른쪽 아래로 향한 가새 ＼</td><td>인장 7.07 N</td><td>인장 2.80 N</td></tr><tr><td>새로 놓은 가새 ／</td><td>없음</td><td>압축 4.27 N</td></tr><tr><td>옆면 전체의 최대 압축력</td><td>10 N</td><td>10 N</td></tr></tbody></table></div><p>둘째 칸의 기존 가새는 덜 당겨졌고 새 가새는 눌렸어요. 그런데 옆면 전체에서 가장 크게 눌리는 힘은 그대로예요. ‘최대 압축력’은 주어진 하중에서 막대가 <b>얼마나 눌리는지</b>를 뜻합니다. 우리 다리가 얼마나 더 버틸지는 실제 시험에서 살펴보세요.</p></details><details><summary>주행과 숫자는 어떻게 계산할까요?</summary><p class="small">차의 무게를 한 점에 작용하는 힘으로 보고, 이동 중에는 가까운 두 윗절점에 거리에 따라 나눠 줍니다. 주행할 때는 그림과 바로 아래의 현재 압축력이 변해요. 표는 선택한 정지 위치의 값이에요. 차의 속도나 충격은 계산에 넣지 않았어요.</p><p class="small">　이 모형은 옆면 한 장을 계산합니다. 막대는 곧고 같은 재료·단면이며, 절점은 자유롭게 회전한다고 가정합니다. 왼쪽 받침은 위치를 고정하고 오른쪽은 좌우로 움직일 수 있습니다. 화살표는 한 윗절점에 주는 힘입니다. 계산값은 막대가 받는 축방향 힘이며, 접착 강도·좌굴·뒤틀림·파괴 하중은 실제 시험에서 관찰합니다.</p></details>
-<label class="formlab">A·B 비교와 우리 팀의 선택 근거<textarea id="why" data-note placeholder="예) 같은 위치에 10 N을 주고 둘째 칸만 바꿨다. 가새는 …개, 최대 압축은 … N에서 … N이 되었다. 그래서 …안을 골랐다."></textarea></label></section><section id="lesson3"><span class="tag">3차시 · 45분</span><h2>선택한 도면으로 첫 옆면 만들기</h2><p class="clock">가상 접합 7분 · 도면·재료 확인 8분 · 옆면 배치와 접합 25분 · 정리 5분</p>
-<p class="sectionLead">가상으로 잇는 연습을 한 다음, 아래 도면으로 실제 옆면 한 장을 만들어요. 가상 시편은 5차시에 다시 쓸 거예요.</p><div id="joinLab" class="woodlab panel"><span class="tag">가상 실습 · 목재 접합</span><h3>두 막대를 어떻게 이을까요?</h3><p>시험에 쓸 모형을 <b>시편</b>이라고 불러요. 먼저 <b>겹침 이음 → 중심 일치 → 절반에 바르기</b>로 해 보세요. 위치를 정하고, 접착제를 바르고, 집게로 고정하면 같은 조건의 시편 두 개가 준비돼요.</p>
+<label class="formlab">A·B 비교와 우리 팀의 선택 근거<textarea id="why" data-note placeholder="예) 같은 위치에 10 N을 주고 둘째 칸만 바꿨다. 가새는 …개, 최대 압축은 … N에서 … N이 되었다. 그래서 …안을 골랐다."></textarea></label></section><section id="lesson3"><span class="tag">3차시 · 45분</span><h2>선택한 도면으로 첫 옆면 만들기</h2><details class="clock"><summary>시간 배분 보기</summary><p>가상 접합 7분 · 도면·재료 확인 8분 · 옆면 배치와 접합 25분 · 정리 5분</p></details>
+<div id="joinLab" class="woodlab panel"><span class="tag">가상 실습 · 목재 접합</span><h3>두 막대를 어떻게 이을까요?</h3><p>막대 두 개를 붙여 시험용 모형(시편)을 만들어요.</p>
 <div class="woodgrid"><div class="woodboard"><svg id="jointArt" viewBox="0 0 470 218" role="img" aria-label="고정 막대와 움직이는 막대의 접합 과정"></svg></div>
 <div class="woodcontrols"><label class="formlab">접합법<select id="jointType"><option value="lap">겹침 이음</option><option value="butt">맞댐 이음</option><option value="notch">홈맞춤 이음</option></select></label><p id="jointDesc" class="small"></p>
 <label class="formlab">막대 좌우 위치 <output id="offsetLabel"></output><input id="jointShift" type="range" min="-8" max="8" step="1" aria-label="목재 좌우 정렬"></label>
@@ -474,15 +491,22 @@ body.playing{background:#f5f5ea}
 <div class="toolbar"><button class="primary" id="joinNext"></button><button id="joinNew" hidden>조건 바꿔 새로 만들기</button><a id="gotoRig" class="btn" href="#loadLab">5차시 시험대로 →</a></div>
 <p id="joinStatus" class="saved" role="status"></p><p id="jointSource" class="small"></p></div>
 <div class="panel" id="makePlan"><h3>우리 팀 제작 도면</h3><div id="production"></div><div class="toolbar"><button id="printPattern" class="primary" disabled>옆면 본 1:1 인쇄</button><a href="#lab">설계판으로 돌아가기</a></div><p class="small">A4 가로 · 실제 크기 100%로 인쇄하세요. 인쇄물의 5 cm 눈금을 자로 확인한 뒤 사용하세요. 인쇄하기 어려우면 모눈종이에 가로 6 cm 네 칸, 세로 6 cm로 옮기세요.</p></div>
-<h3>준비물</h3><p>팀별 나무 아이스크림 막대, 모눈종이와 자, 연필, 접착용 보호 시트, 집게, 학교에서 정한 접착제와 공예 가위. 시험 때는 보안경, 같은 높이의 받침 두 개, 저울, 가벼운 하중판과 질량을 확인한 작은 추를 씁니다. 재료는 여유분을 준비하고 실제 사용한 양을 기록하세요.</p>
+<details><summary>준비물 보기</summary><p>나무 막대, 모눈종이, 자, 연필, 보호 시트, 집게, 지정 접착제, 공예 가위</p><p>시험용 보안경, 받침 두 개, 저울, 하중판과 추</p></details>
 <div class="grid2"><figure><svg class="sketch" viewBox="0 0 365 165" role="img" aria-label="도면의 절점 중심 위에 막대를 겹쳐 배치"><title>도면의 절점 중심 위에 막대를 겹쳐 배치</title><rect x="19" y="25" width="322" height="105" fill="#fffdf6" stroke="#96aa9e" stroke-dasharray="4 3"/><line x1="43" y1="107" x2="43" y2="50" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="43" y1="107" x2="43" y2="50" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="43" y1="107" x2="109" y2="107" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="43" y1="107" x2="109" y2="107" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="43" y1="50" x2="109" y2="50" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="43" y1="50" x2="109" y2="50" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="43" y1="107" x2="109" y2="50" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="43" y1="107" x2="109" y2="50" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="109" y1="107" x2="109" y2="50" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="109" y1="107" x2="109" y2="50" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="109" y1="107" x2="175" y2="107" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="109" y1="107" x2="175" y2="107" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="109" y1="50" x2="175" y2="50" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="109" y1="50" x2="175" y2="50" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="109" y1="50" x2="175" y2="107" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="109" y1="50" x2="175" y2="107" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="175" y1="107" x2="175" y2="50" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="175" y1="107" x2="175" y2="50" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="175" y1="107" x2="241" y2="107" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="175" y1="107" x2="241" y2="107" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="175" y1="50" x2="241" y2="50" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="175" y1="50" x2="241" y2="50" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="175" y1="50" x2="241" y2="107" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="175" y1="50" x2="241" y2="107" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="241" y1="107" x2="241" y2="50" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="241" y1="107" x2="241" y2="50" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="241" y1="107" x2="307" y2="107" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="241" y1="107" x2="307" y2="107" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="241" y1="50" x2="307" y2="50" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="241" y1="50" x2="307" y2="50" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="241" y1="107" x2="307" y2="50" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="241" y1="107" x2="307" y2="50" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="307" y1="107" x2="307" y2="50" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="307" y1="107" x2="307" y2="50" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><text x="41" y="150" fill="#245b50" font-size="13" font-weight="700">● 절점 중심을 맞추고 이곳에서 겹쳐 붙여요.</text><circle cx="43" cy="50" r="3.1" fill="#75543a"/><circle cx="43" cy="107" r="3.1" fill="#75543a"/><circle cx="109" cy="50" r="3.1" fill="#75543a"/><circle cx="109" cy="107" r="3.1" fill="#75543a"/><circle cx="175" cy="50" r="3.1" fill="#75543a"/><circle cx="175" cy="107" r="3.1" fill="#75543a"/><circle cx="241" cy="50" r="3.1" fill="#75543a"/><circle cx="241" cy="107" r="3.1" fill="#75543a"/><circle cx="307" cy="50" r="3.1" fill="#75543a"/><circle cx="307" cy="107" r="3.1" fill="#75543a"/></svg><figcaption>예시 배치입니다. 우리 팀은 위의 제작 도면에 나온 가새 방향을 따릅니다. 6 cm는 옆면 한 칸의 <b>절점 중심 간격</b>입니다.</figcaption></figure><figure><svg class="sketch" viewBox="0 0 365 165" role="img" aria-label="겹침 접합의 순서"><title>겹침 접합의 순서</title><line x1="25" y1="97" x2="101" y2="97" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="25" y1="97" x2="101" y2="97" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="98" y1="92" x2="150" y2="42" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="98" y1="92" x2="150" y2="42" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><circle cx="99" cy="96" r="3.1" fill="#75543a"/><text x="23" y="140" fill="#245b50" font-size="13" font-weight="700">① 끝을 포개기</text><line x1="210" y1="97" x2="282" y2="97" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="210" y1="97" x2="282" y2="97" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="281" y1="96" x2="329" y2="48" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="281" y1="96" x2="329" y2="48" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><circle cx="281" cy="96" r="3.1" fill="#75543a"/><line x1="279" y1="36" x2="279" y2="75" stroke="#be5738" stroke-width="3" stroke-linecap="round" /><path d="M 274 68 l 5 7 5 -7" fill="none" stroke="#be5738" stroke-width="3"/><text x="204" y="140" fill="#245b50" font-size="13" font-weight="700">② 굳을 때까지 고정</text></svg><figcaption>두 부재의 중심선이 절점에서 만나게 하세요. 글루건과 절단 도구는 선생님이 안내한 자리에서 사용하세요.</figcaption></figure></div>
-<ol><li><b>올려놓기</b>　도면에 보호 시트를 덮고 위·아래 가로재와 세로재부터 놓으세요. 6 cm 간격을 표시하고 실제 막대는 접합부에서 겹칠 길이를 남겨 대어 보세요. 대각선의 중심 간격은 약 8.5 cm입니다.</li><li><b>붙이기</b>　만나는 끝을 포개거나 직선 연결 부위에 짧은 덧댐 조각을 붙이세요. 접착제를 바르기 전 가새 방향과 접촉 면적을 확인하세요.</li><li><b>도면과 맞춰 보기</b>　가새를 도면 방향대로 붙이고 굳을 때까지 평평하게 고정하세요. X를 선택했다면 가운데를 접착하지 않고 네 끝을 절점에 연결하세요.</li></ol><p class="call"><b>다음 차시로 갈 때</b>　양 끝 절점 사이 24 cm, 위·아래 절점 사이 6 cm인지 확인하고 첫 옆면에 팀 이름을 표시하세요.</p></section>
-<section id="lesson4"><span class="tag">4차시 · 45분</span><h2>옆면 두 장을 세워 입체로 조립하기</h2><p class="clock">두 번째 옆면 제작 18분 · 폭 맞추기와 연결 17분 · 접합·수평 확인 7분 · 정리 3분</p>
-<div class="grid2"><figure><svg class="sketch" viewBox="0 0 365 165" role="img" aria-label="옆면 두 장을 가로재로 묶어 입체로 조립"><title>옆면 두 장을 가로재로 묶어 입체로 조립</title><line x1="82" y1="88" x2="82" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="82" y1="88" x2="82" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="82" y1="88" x2="136.75" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="82" y1="88" x2="136.75" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="82" y1="43" x2="136.75" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="82" y1="43" x2="136.75" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="82" y1="88" x2="136.75" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="82" y1="88" x2="136.75" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="136.75" y1="88" x2="136.75" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="136.75" y1="88" x2="136.75" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="136.75" y1="88" x2="191.5" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="136.75" y1="88" x2="191.5" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="136.75" y1="43" x2="191.5" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="136.75" y1="43" x2="191.5" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="136.75" y1="43" x2="191.5" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="136.75" y1="43" x2="191.5" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="191.5" y1="88" x2="191.5" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="191.5" y1="88" x2="191.5" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="191.5" y1="88" x2="246.25" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="191.5" y1="88" x2="246.25" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="191.5" y1="43" x2="246.25" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="191.5" y1="43" x2="246.25" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="191.5" y1="43" x2="246.25" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="191.5" y1="43" x2="246.25" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="246.25" y1="88" x2="246.25" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="246.25" y1="88" x2="246.25" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="246.25" y1="88" x2="301" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="246.25" y1="88" x2="301" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="246.25" y1="43" x2="301" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="246.25" y1="43" x2="301" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="246.25" y1="88" x2="301" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="246.25" y1="88" x2="301" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="301" y1="88" x2="301" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="301" y1="88" x2="301" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="36" y1="114" x2="36" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="36" y1="114" x2="36" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="36" y1="114" x2="90.75" y2="114" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="36" y1="114" x2="90.75" y2="114" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="36" y1="69" x2="90.75" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="36" y1="69" x2="90.75" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="36" y1="114" x2="90.75" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="36" y1="114" x2="90.75" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="90.75" y1="114" x2="90.75" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="90.75" y1="114" x2="90.75" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="90.75" y1="114" x2="145.5" y2="114" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="90.75" y1="114" x2="145.5" y2="114" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="90.75" y1="69" x2="145.5" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="90.75" y1="69" x2="145.5" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="90.75" y1="69" x2="145.5" y2="114" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="90.75" y1="69" x2="145.5" y2="114" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="145.5" y1="114" x2="145.5" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="145.5" y1="114" x2="145.5" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="145.5" y1="114" x2="200.25" y2="114" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="145.5" y1="114" x2="200.25" y2="114" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="145.5" y1="69" x2="200.25" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="145.5" y1="69" x2="200.25" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="145.5" y1="69" x2="200.25" y2="114" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="145.5" y1="69" x2="200.25" y2="114" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="200.25" y1="114" x2="200.25" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="200.25" y1="114" x2="200.25" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="200.25" y1="114" x2="255" y2="114" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="200.25" y1="114" x2="255" y2="114" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="200.25" y1="69" x2="255" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="200.25" y1="69" x2="255" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="200.25" y1="114" x2="255" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="200.25" y1="114" x2="255" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="255" y1="114" x2="255" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="255" y1="114" x2="255" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="36" y1="69" x2="82" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="36" y1="69" x2="82" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="36" y1="114" x2="82" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="36" y1="114" x2="82" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="90.75" y1="69" x2="136.75" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="90.75" y1="69" x2="136.75" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="145.5" y1="69" x2="191.5" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="145.5" y1="69" x2="191.5" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="145.5" y1="114" x2="191.5" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="145.5" y1="114" x2="191.5" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="200.25" y1="69" x2="246.25" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="200.25" y1="69" x2="246.25" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="255" y1="69" x2="301" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="255" y1="69" x2="301" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="255" y1="114" x2="301" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="255" y1="114" x2="301" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="36" y1="69" x2="136.75" y2="43" stroke="#be5738" stroke-width="4" stroke-linecap="round" /><line x1="246.25" y1="43" x2="255" y2="69" stroke="#be5738" stroke-width="4" stroke-linecap="round" /><text x="32" y="150" fill="#245b50" font-size="13" font-weight="700">폭 8 cm · 주황색은 위쪽 가새의 예</text></svg><figcaption>같은 옆면 두 장을 평행하게 세우고 가로재로 묶으세요. 위쪽의 주황색 선은 비틀림을 줄이는 가새 배치 예입니다.</figcaption></figure><div><ol><li>같은 본으로 두 번째 옆면을 만드세요. 두 장을 나란히 놓고 절점 위치가 맞는지 살펴보세요.</li><li>옆면 중심 사이 폭이 8 cm가 되게 임시 받침으로 세우고, 양 끝과 가운데부터 위·아래 가로재로 연결하세요. 선택한 하중 위치의 양쪽 윗절점도 가로재로 이으세요.</li><li>필요한 곳에 위·아래 가새를 넣으세요. 실물에서는 옆면 바깥 방향의 뒤틀림도 생깁니다. 모형을 평면에 올려 네 귀퉁이가 고르게 닿는지 보세요.</li></ol></div></div>
-<div class="tryBox"><h3>친구와 바꿔서 조립 검사하기</h3><div class="workchecks"><label><input type="checkbox" id="check0" data-note>옆면 두 장의 가새 방향이 같아요</label><label><input type="checkbox" id="check1" data-note>폭 8 cm를 맞췄어요</label><label><input type="checkbox" id="check2" data-note>네 모서리가 고르게 닿아요</label></div></div><p class="safety"><b>접착과 시험은 시간 간격을 두세요.</b> 선생님이 알려 준 접착제의 경화 시간이 지난 뒤 시험하세요. 뜨거운 접착면에 손을 대거나 굳기 전 시편에 하중을 올리면 안 됩니다.</p>
+<ol><li>도면에 보호 시트를 깔고 가로·세로 막대를 놓아요.</li><li>만나는 끝을 겹쳐 붙이고 빗금을 도면대로 넣어요. X는 네 끝만 붙여요.</li><li>평평하게 고정해 굳혀요. 길이 24 cm, 높이 6 cm인지 확인해요.</li></ol><a class="btn primary" href="#lesson4">두 장을 어떻게 세울까? →</a></section>
+<section id="lesson4"><span class="tag">4차시 · 45분</span><h2>옆면 두 장으로 다리 만들기</h2><details class="clock"><summary>시간 배분 보기</summary><p>옆면 만들기 18분 · 연결 17분 · 검사 7분 · 정리 3분</p></details><div class="assembly">
+<div id="asTabs" aria-label="조립 순서"></div>
+<div class="asTask"><div aria-live="polite"><h3 id="asTitle"></h3><p id="asAction"></p></div><small id="asSource"></small></div>
+<div class="asScene">
+<svg id="asModel" viewBox="0 0 800 395" role="img" aria-label="조립할 다리 모형"></svg>
+<div class="asCamera"><button data-cam="0">비스듬히</button><button data-cam="1">위에서</button><button data-cam="2">끝에서</button></div>
+</div>
+<div class="asControls"><button id="asBack">← 이전</button><button id="asAgain">↻ 다시 보기</button><button class="primary" id="asNext"></button></div>
+</div>
+<div class="tryBox"><h3>친구와 확인해요</h3><div class="workchecks"><label><input type="checkbox" id="check0" data-note>빗금 방향이 같아요</label><label><input type="checkbox" id="check1" data-note>폭 8 cm를 맞췄어요</label><label><input type="checkbox" id="check2" data-note>네 귀퉁이가 바닥에 닿아요</label></div></div><p class="safety">뜨거운 접착면에 손대지 마세요. 선생님이 정한 시간만큼 굳힌 뒤 시험해요.</p>
 <label class="formlab">제작 기록<textarea id="build" data-note placeholder="실제로 쓴 막대 수, 선택한 이음 방법, 도면과 다르게 만든 곳을 적으세요."></textarea></label></section>
-<section id="lesson5"><span class="tag">5차시 · 45분</span><h2>두 가상 시험을 비교하고 실물에서 관찰하기</h2><p class="clock">가상 전단·압축 시험 10분 · 실물 안전 확인과 예측 7분 · 단계별 실물 시험 20분 · 결과 정리 8분</p>
-<div id="loadLab" class="woodlab panel"><span class="tag">가상 실습 · 하중 시험</span><h3>같은 접합, 다른 시험</h3><p><b>① 전단</b>에서 한쪽만 고정했을 때를 보고, <b>② 압축</b>에서 위아래로 누를 때를 보세요. 두 시험 모두 <b>예측 고르기 → 하중 올리기 → 주황 원 찾기</b> 순서예요. 첫 변화가 나타난 단계가 높을수록 그 조건에서 더 큰 하중을 버틴 거예요.</p>
+<section id="lesson5"><span class="tag">5차시 · 45분</span><h2>두 가상 시험을 비교하고 실물에서 관찰하기</h2><details class="clock"><summary>시간 배분 보기</summary><p>가상 전단·압축 시험 10분 · 실물 안전 확인과 예측 7분 · 단계별 실물 시험 20분 · 결과 정리 8분</p></details>
+<div id="loadLab" class="woodlab panel"><span class="tag">가상 실습 · 하중 시험</span><h3>같은 접합, 다른 시험</h3><p>전단은 한쪽을 고정하고, 압축은 위아래로 눌러요. 처음 변한 곳을 찾아요.</p>
 <label class="formlab">시험대에 놓을 시편 쌍<select id="rigPair"></select></label><div class="toolbar" role="group" aria-label="시험 방법"><button id="rigShear" aria-pressed="true">① 전단 시험</button><button id="rigComp" aria-pressed="false">② 압축 시험</button></div><p id="rigHow"></p>
 <div class="woodboard"><svg id="rigArt" viewBox="0 0 620 245" role="img" aria-label="시험 지지대, 하중 방향과 시편 변형"></svg></div>
 <div class="legend"><span>점선 · 처음 모양</span><span>실선 · 변형을 확대해 표시</span><span>주황 원 · 첫 변화가 보인 곳</span></div>
@@ -491,19 +515,19 @@ body.playing{background:#f5f5ea}
 <div class="missionCheck" id="repeatBox" hidden><h4>다음 도전 · 접착 범위 하나만 바꿔 보세요</h4><p>이번에 끝낸 옆면, 이음 방법, 막대 위치를 그대로 가져가요. 접착 범위만 바꾸고 다시 굳힌 뒤 두 시험을 해 보세요.</p><button id="repeatBond">접착 범위 바꿔 보기 →</button></div><h4>우리 팀 가상 시험 기록</h4><p id="rigInsight" class="answer" aria-live="polite"></p><div class="scroll"><table class="woodtable"><thead><tr><th>시편 쌍 · 도면</th><th>접합 조건</th><th>전단 시험</th><th>압축 시험</th></tr></thead><tbody id="rigRows"></tbody></table></div>
 <label class="formlab">두 시험을 비교한 관찰<textarea data-note id="virtualObservation" placeholder="같은 접합인데 전단에서는 …단계에 …가, 압축에서는 …단계에 …가 먼저 변했다."></textarea></label>
 <details><summary>가상 하중 ‘1단계’는 어떤 뜻인가요?</summary><p>각 단계에서 옆면에 주는 전체 힘을 같은 양씩 늘립니다. 전단 시험은 절반을 고정하고 돌출부에 힘을 주므로 휨도 함께 생깁니다. 압축 시험은 아래 절점들을 받친 상태에서 다섯 윗절점에 힘을 고르게 나눕니다. 막대의 축력은 2차시와 같은 평면 트러스 계산법으로 구합니다.</p><p>계산한 축력을 수업용 접합·목재 한계와 비교해 먼저 한계에 닿는 곳을 표시합니다. 이 모형에서는 넓게 맞닿고 고르게 접착한 자리가 더 큰 힘을 전달하며, 홈을 낸 막대와 긴 압축재는 더 쉽게 휜다고 가정합니다. 여러 부위가 동시에 한계에 닿으면 한 곳을 예로 보여 줍니다. 하중 단계와 화면에서 확대된 변형은 실제 목재의 파괴 질량이나 변형량으로 환산할 수 없습니다.</p></details></div>
-<h3>실물 시험 · 양 끝을 받친 다리</h3><p>이제 우리 팀이 만든 실제 다리를 양 끝에서 받치고 시험합니다. 가상 시험에서 관찰한 접합부나 막대에 표시를 해 두고, 받치는 방식이 달라지면 첫 변화 위치도 달라지는지 살펴보세요.</p>
+<h3 id="realTest">양 끝에 받침 놓기</h3>
 <div class="grid2"><figure><svg class="sketch" viewBox="0 0 365 165" role="img" aria-label="양 끝 받침과 윗절점에 가해지는 시험 하중"><title>양 끝 받침과 윗절점에 가해지는 시험 하중</title><path d="M24 118l16 8 59 -32 -15 -8z" fill="#638774"/><path d="M24 118v19l16 7v-18z" fill="#3e6150"/><path d="M243 118l16 8 59 -32 -15 -8z" fill="#638774"/><path d="M243 118v19l16 7v-18z" fill="#3e6150"/><line x1="82" y1="88" x2="82" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="82" y1="88" x2="82" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="82" y1="88" x2="136.75" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="82" y1="88" x2="136.75" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="82" y1="43" x2="136.75" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="82" y1="43" x2="136.75" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="82" y1="88" x2="136.75" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="82" y1="88" x2="136.75" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="136.75" y1="88" x2="136.75" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="136.75" y1="88" x2="136.75" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="136.75" y1="88" x2="191.5" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="136.75" y1="88" x2="191.5" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="136.75" y1="43" x2="191.5" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="136.75" y1="43" x2="191.5" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="136.75" y1="43" x2="191.5" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="136.75" y1="43" x2="191.5" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="191.5" y1="88" x2="191.5" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="191.5" y1="88" x2="191.5" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="191.5" y1="88" x2="246.25" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="191.5" y1="88" x2="246.25" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="191.5" y1="43" x2="246.25" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="191.5" y1="43" x2="246.25" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="191.5" y1="43" x2="246.25" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="191.5" y1="43" x2="246.25" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="246.25" y1="88" x2="246.25" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="246.25" y1="88" x2="246.25" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="246.25" y1="88" x2="301" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="246.25" y1="88" x2="301" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="246.25" y1="43" x2="301" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="246.25" y1="43" x2="301" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="246.25" y1="88" x2="301" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="246.25" y1="88" x2="301" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="301" y1="88" x2="301" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="301" y1="88" x2="301" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="36" y1="114" x2="36" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="36" y1="114" x2="36" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="36" y1="114" x2="90.75" y2="114" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="36" y1="114" x2="90.75" y2="114" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="36" y1="69" x2="90.75" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="36" y1="69" x2="90.75" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="36" y1="114" x2="90.75" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="36" y1="114" x2="90.75" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="90.75" y1="114" x2="90.75" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="90.75" y1="114" x2="90.75" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="90.75" y1="114" x2="145.5" y2="114" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="90.75" y1="114" x2="145.5" y2="114" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="90.75" y1="69" x2="145.5" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="90.75" y1="69" x2="145.5" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="90.75" y1="69" x2="145.5" y2="114" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="90.75" y1="69" x2="145.5" y2="114" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="145.5" y1="114" x2="145.5" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="145.5" y1="114" x2="145.5" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="145.5" y1="114" x2="200.25" y2="114" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="145.5" y1="114" x2="200.25" y2="114" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="145.5" y1="69" x2="200.25" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="145.5" y1="69" x2="200.25" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="145.5" y1="69" x2="200.25" y2="114" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="145.5" y1="69" x2="200.25" y2="114" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="200.25" y1="114" x2="200.25" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="200.25" y1="114" x2="200.25" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="200.25" y1="114" x2="255" y2="114" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="200.25" y1="114" x2="255" y2="114" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="200.25" y1="69" x2="255" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="200.25" y1="69" x2="255" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="200.25" y1="114" x2="255" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="200.25" y1="114" x2="255" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="255" y1="114" x2="255" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="255" y1="114" x2="255" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="36" y1="69" x2="82" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="36" y1="69" x2="82" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="36" y1="114" x2="82" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="36" y1="114" x2="82" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="90.75" y1="69" x2="136.75" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="90.75" y1="69" x2="136.75" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="145.5" y1="69" x2="191.5" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="145.5" y1="69" x2="191.5" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="145.5" y1="114" x2="191.5" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="145.5" y1="114" x2="191.5" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="200.25" y1="69" x2="246.25" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="200.25" y1="69" x2="246.25" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="255" y1="69" x2="301" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="255" y1="69" x2="301" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="255" y1="114" x2="301" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="255" y1="114" x2="301" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><path d="M137.5 56l45 -26 22 6 -45 26z" fill="#e5a248" stroke="#785739"/><rect x="158.5" y="17" width="26" height="19" rx="2" fill="#cc663d"/><line x1="210.5" y1="6" x2="210.5" y2="32" stroke="#be5738" stroke-width="3" stroke-linecap="round" /><path d="M 205.5 25 l 5 7 5 -7" fill="none" stroke="#be5738" stroke-width="3"/><text x="27" y="152" fill="#245b50" font-size="13" font-weight="700">받침은 양 끝 아래에, 추는 양쪽 옆면 사이에</text></svg><figcaption>그림은 가운데에 하중을 올린 예입니다. 우리 팀은 확정한 도면의 화살표 위치에 하중판을 놓으세요. 하중판은 양쪽 윗절점에 걸치고 무게중심은 폭의 가운데에 둡니다.</figcaption></figure><div><h3>시험 전 준비</h3><p id="testTarget" class="saved"></p><p>다리 양 끝의 <b>아래 절점</b>을 같은 높이의 받침 위에 놓으세요. 저울로 모형, 하중판, 추의 질량을 따로 재고, 정면 사진이나 스케치로 처음 모양을 남기세요.</p></div></div>
 <p class="safety"><b>시험 시작은 선생님 신호에 맞춰요.</b> 보안경을 쓰고 손과 발을 낙하 구역 밖에 두세요. 교사가 허용한 최대 질량과 증가 간격을 먼저 적으세요. 접합부가 벌어지거나 막대가 휘고 모형이 기울면 즉시 멈추고 선생님이 하중을 제거합니다. 상한에 도달해도 종료합니다.</p>
 <div class="grid3"><label class="formlab">모형 질량 (g)<input type="number" min="0" step="any" data-note id="mass"></label><label class="formlab">교사가 정한 최대 총질량 (g)<input type="number" min="0" step="any" data-note id="limit"></label><label class="formlab">한 번에 더하는 질량 (g)<input type="number" min="0" step="any" data-note id="increment"></label></div>
 <label class="formlab">실험 전 예측<textarea id="predict" data-note placeholder="먼저 변할 것 같은 칸·막대·접합부와 그 이유를 적으세요. 예측한 곳을 가리키며 팀원에게 설명하세요."></textarea></label>
-<h3>한 단계씩 올리고 기록하세요</h3><ol><li>추를 올리기 전 하중판만 놓은 단계부터 기록하세요. <b>총질량 = 하중판 + 지금까지 올린 추 전체</b>입니다.</li><li>하중판의 무게중심에 맞춰 추를 얹고 손을 뗀 뒤, 같은 관찰 시간 동안 옆면과 접합부를 보세요. 다음 단계의 총질량이 상한을 넘으면 추가하지 마세요.</li><li>각 행에 상태와 본 것을 적으세요. 마지막까지 정상적으로 지지한 단계와 처음 변화가 보인 단계를 구분하세요. 상한까지 변화가 없었다면 그 결과도 유효합니다.</li></ol>
+<h3>한 단계씩 올리고 기록하세요</h3><ol><li>빈 하중판부터 기록해요. 총질량은 판과 추를 합한 값이에요.</li><li>판 가운데에 추를 하나씩 놓고 같은 시간 동안 관찰해요. 상한을 넘길 추는 올리지 않아요.</li><li>마지막으로 버틴 단계와 처음 변한 단계를 구분해요.</li></ol>
 <div class="scroll"><table class="tests"><thead><tr><th>단계</th><th>총질량 (g)</th><th>상태</th><th>위치 · 관찰 내용</th></tr></thead><tbody id="tests"></tbody></table></div><button id="addRow">기록 행 추가</button><p id="testSummary" class="saved" aria-live="polite"></p>
-<p class="small">시뮬레이션의 N은 옆면 한 장에 준 힘이고, 실험의 g은 양쪽 옆면에 실린 하중판과 추의 총질량입니다. 두 숫자를 그대로 대조하지 마세요. 어느 부위에 큰 힘이 예상됐는지와 실제로 어느 부위가 먼저 변했는지를 비교하세요.</p></section>
-<section id="lesson6"><span class="tag">6차시 · 45분</span><h2>시뮬레이션과 실제 다리 비교하기</h2><p class="clock">기록 읽기 8분 · 증거 고르기 10분 · 개선 설계 12분 · 팀별 공유 12분 · 마무리 3분</p>
-<div id="shareEvidence" class="trail"></div><h3>게임에서 찾은 변화와 실제 다리를 연결해요</h3><p>“처음 게임에서는 ___했어요. 우리 다리에서는 ___을 바꿔 봤고, ___에서 변화를 봤어요.” 한 사람씩 이어 말해 보세요.</p><p>팀 발표는 2분입니다. 확정한 도면을 가리키고, 시험 기록 한 행을 읽은 다음, 다시 만든다면 바꿀 곳 한 군데를 짚어 보세요.</p><div class="grid3"><div class="card"><h4>① 설계 근거</h4>하중 위치와 힘을 붙여 말하세요. A안과 B안에서 비교한 값 한 쌍을 제시하세요.</div><div class="card"><h4>② 실험 증거</h4>몇 g에서 어느 절점이나 막대가 어떻게 달라졌나요? 변화가 없으면 시험한 범위를 말하세요.</div><div class="card"><h4>③ 다음 설계</h4>접합면, 가새, 위·아래 연결 중 하나를 바꾸고 다시 시험할 때 같게 둘 조건을 정하세요.</div></div>
+<p class="small">N과 g은 단위가 달라요. 힘이 몰린 곳과 실제로 변한 곳을 비교해요.</p></section>
+<section id="lesson6"><span class="tag">6차시 · 45분</span><h2>시뮬레이션과 실제 다리 비교하기</h2><details class="clock"><summary>시간 배분 보기</summary><p>기록 읽기 8분 · 증거 고르기 10분 · 개선 설계 12분 · 팀별 공유 12분 · 마무리 3분</p></details>
+<div id="shareEvidence" class="trail"></div><h3>우리 팀의 2분 발표</h3><div class="grid3"><div class="card">① 이 설계를 고른 이유는?</div><div class="card">② 몇 g에서 어디가 변했나요?</div><div class="card">③ 한 곳만 고친다면?</div></div>
 <label class="formlab">예측과 관찰을 잇는 한 문장<textarea id="conclusion" data-note placeholder="화면에서는 …에 … N의 압축이 예상됐다. 실제로 … g에서 …을 관찰했다. 두 결과가 비슷하거나 다른 이유는 …일 수 있다."></textarea></label>
 <label class="formlab">다음 다리의 개선안<textarea id="improve" data-note placeholder="다음에는 …을 바꾸고, 비교를 위해 …는 그대로 두겠다."></textarea></label>
-<div class="toolbar"><button id="printReport" class="primary">설계·시험 기록 인쇄 / PDF</button><a href="#lab" class="btn">두 설계 다시 보기</a></div><p class="small">인쇄 기록에는 수업 전 주행 결과, 현재 A·B 비교, 확정 당시 도면과 하중 조건, 팀이 작성한 관찰 내용이 함께 들어갑니다.</p></section>
+<div class="toolbar"><button id="printReport" class="primary">설계·시험 기록 인쇄 / PDF</button><a href="#lab" class="btn">두 설계 다시 보기</a></div></section>
 <footer class="foot"><details><summary>수업 자료와 계산 방법의 출처</summary><p>수업 전 게임 <a href="#delivery">강마을 배달 작전</a>은 이 수업을 위해 만든 다리 설계 게임입니다. 다른 다리 만들기 활동도 해 보려면 <a href="https://omnibus.tools/bridge-builder" target="_blank" rel="noopener noreferrer">omnibus · Bridge Builder ↗</a>를 열어 보세요.</p><p>교량 모형의 하중을 탐구하는 참고 활동은 아래 원문에서 읽을 수 있어요. 이 수업에서는 팀당 모형 한 개를 양 끝에서 받치고 첫 이상 또는 교사 지정 상한에서 시험을 마칩니다. 6차시 구성, 가상 설계판과 제작 도면은 한국어 수업용으로 제작했습니다. <a href="https://www.teachengineering.org/activities/cub_trusses_lesson01_activity1">Truss Destruction 원문</a></p><p>가상 설계판은 평면 트러스의 직접강성법으로 각 부재의 축력을 계산합니다. <a href="https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_%28Roylance%29/02%3A_Simple_Tensile_and_Shear_Structures/2.01%3A_Trusses">David Roylance, Mechanics of Materials · Trusses</a></p><small>참고 활동 저작권 표기 · Copyright 2013 by Regents of the University of Colorado. The source of this material is the Teach Engineering digital library collection at www.TeachEngineering.org. All rights reserved. 참고 자료의 이용 범위는 원문에서 확인할 수 있어요. <a href="https://www.teachengineering.org/policies/termsofuse">이용 조건</a></small></details></footer></main></div>
 <dialog id="woodZoom"><button>닫기 ×</button><img alt=""></dialog><div id="pattern" aria-hidden="true"></div><div id="report" class="onlyprint" aria-hidden="true"></div><script>const $ = id => document.getElementById(id);
 const modes = ['none','up','down','cross'];
@@ -859,7 +883,7 @@ function renderJoint(){
  $('joinNext').textContent=['① 이 위치에 놓기','② 접착제 바르기','③ 집게로 고정하고 굳히기','접합 완료'][d.stage];
  $('joinNext').disabled=d.stage===3||(!fits&&d.stage===0);
  $('joinNew').hidden=d.stage!==3;
- $('joinStatus').textContent=d.stage===0?(fits?'슬라이더로 막대의 중심을 옮긴 뒤, 사용할 위치를 정하세요.':'홈의 폭과 막대의 폭이 같아요. 중심을 일치시켜야 홈에 들어갑니다.'):d.stage===1?'두 막대가 닿았습니다. 접착 범위를 골라 바르세요.':d.stage===2?'접착제가 묻었습니다. 집게로 고정하고 굳힘을 완료하세요.':'시편 쌍 '+bench.pairs.length+'번 완성. 아래 도면을 보고 옆면을 만드세요. 5차시에는 두 시편을 따로 시험해요.';
+ $('joinStatus').textContent=d.stage===0?(fits?'슬라이더로 막대의 중심을 옮긴 뒤, 사용할 위치를 정하세요.':'홈의 폭과 막대의 폭이 같아요. 중심을 일치시켜야 홈에 들어갑니다.'):d.stage===1?'두 막대가 닿았습니다. 접착 범위를 골라 바르세요.':d.stage===2?'접착제가 묻었습니다. 집게로 고정하고 굳힘을 완료하세요.':'시편 쌍 '+bench.pairs.length+'번 완성. ② 실제 옆면 만들기를 눌러요. 5차시에는 두 시편을 따로 시험해요.';
  const pair=currentPair()||bench.pairs[d.prior];
  const source=pair?pair.source:state.chosen?.key?state.chosen.key+'안':'예제';
  if(d.stage===1&&pair)$('joinStatus').textContent='앞 시편의 모양과 위치를 불러왔어요. 바뀐 접착 범위를 확인하고 접착제를 바르세요.';
@@ -1151,9 +1175,9 @@ const delivery=(()=>{
  const key=storageKey+':delivery-v1', limit=12;
  const slots=[0,1,2,3], simple=['down','up','down','up'];
  const missions=[
-  {load:10,wood:4,cargo:'편지 한 통',goal:'끊긴 두 곳에 도로를 놓아 주세요.',title:'도로를 연결해요',help:'오른쪽 빨간 깃발까지 편지를 배달해요. A를 누르고 옆의 B를 눌러 보세요. 건너편에도 빈 곳이 있나요?'},
-  {load:10,wood:4,cargo:'동화책 한 묶음',goal:'먼저 출발해 보고, 나무로 보강해요.',title:'이대로 건널 수 있을까?',help:'아직 나무를 넣지 말고 출발해 보세요. 차가 움직이면 도로 아래의 네모가 어떻게 변하나요?'},
-  {load:16,wood:6,cargo:'무거운 책 상자',goal:'나무 여섯 개 안에서 배달을 마쳐요.',title:'어느 칸이 힘들까?',help:'짐이 더 무거워졌어요. 먼저 이 다리로 달려 보고, 멈춘 위치와 힘이 몰린 나무의 위치를 비교해 보세요.'}
+  {load:10,wood:4,cargo:'편지 한 통',goal:'끊긴 두 곳에 도로를 놓아 주세요.',title:'도로를 연결해요',help:'A → B를 누르고 건너편도 이어요.'},
+  {load:10,wood:4,cargo:'동화책 한 묶음',goal:'먼저 출발해 보고, 나무로 보강해요.',title:'이대로 건널 수 있을까?',help:'나무 없이 출발! 네모가 어떻게 변하나요?'},
+  {load:16,wood:6,cargo:'무거운 책 상자',goal:'나무 여섯 개 안에서 배달을 마쳐요.',title:'어느 칸이 힘들까?',help:'달려 보고 힘이 몰린 나무를 찾아요.'}
  ];
  const fresh=i=>({road:i===0?[false,true,true,false]:[true,true,true,true],bays:i===1?Array(4).fill('none'):[...simple]});
  const copy=d=>({road:d.road.slice(),bays:d.bays.slice()});
@@ -1305,7 +1329,7 @@ const delivery=(()=>{
  function hints(){
   const wasWin=outcome==='win',hint=$('dlHint');
   $('dlDots').textContent='●'.repeat(step)+'○'.repeat(maxHints-step);
-  $('dlQ').textContent=running?'차가 멈추면 그 자리에서 힌트를 열 수 있어요.':wasWin?['이 다리에서 도로와 나무는 각각 어떤 일을 했나요?','나무 한 개를 뺀다면 어느 칸에서 먼저 변화가 생길까요?','어느 칸의 나무 두 개가 힘을 나눠 받았나요?'][stage]:step?guide.lines[step-1]:['','질문을 읽고 스스로 해결해 봐요. 감점은 없어요.','질문을 읽고 필요하면 위치까지 확인해요. 감점은 없어요.','막히면 한 단계씩 열어 보세요. 힌트를 써도 감점은 없어요.'][maxHints];
+  $('dlQ').textContent=running?'차가 멈추면 그 자리에서 힌트를 열 수 있어요.':wasWin?['이 다리에서 도로와 나무는 각각 어떤 일을 했나요?','나무 한 개를 뺀다면 어느 칸에서 먼저 변화가 생길까요?','어느 칸의 나무 두 개가 힘을 나눠 받았나요?'][stage]:step?guide.lines[step-1]:['','질문을 읽고 스스로 해결해 봐요. 감점은 없어요.','질문을 읽고 필요하면 위치까지 확인해요. 감점은 없어요.','필요할 때 열어요. 감점은 없어요.'][maxHints];
   hint.hidden=wasWin||running;hint.textContent=step===maxHints?'힌트 닫기':['1 · 질문 열기',guide?.type==='win'?'2 · 관찰할 곳':'2 · 한 칸 표시','3 · 한 동작 보기'][step];
   $('dlHide').hidden=!step||step===maxHints||wasWin||running;
  }
@@ -1667,7 +1691,7 @@ for(const item of [intro,second]){
   all('.wTypes button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
   const end=[98,72,90][i];
   one('.wSketch').innerHTML='<svg viewBox="0 0 360 126" role="img" aria-label="'+jointDescriptions[method]+'"><rect width="360" height="126" rx="10" fill="#f2f2e5"/><path d="M26 72H'+(i===2?'158V90H202V72H':'')+'334V112H26Z" fill="#c79052" stroke="#78512e" stroke-width="2"/><rect x="158" y="12" width="44" height="'+(end-12)+'" fill="#ffe1a5" stroke="#78512e" stroke-width="2"/><path d="M166 20v38m20-32v35" stroke="#d0a05d" stroke-width="2"/><path d="'+['M158 72H202V98H158Z','M158 72H202','M158 72V90H202V72'][i]+'" fill="'+(i===0?'#72bba7':'none')+'" stroke="#00664d" stroke-width="5"/><path d="M207 '+(end-2)+'L240 46H265" fill="none" stroke="#125445" stroke-width="2"/><text x="242" y="38" font-size="15" fill="#125445" font-weight="bold">닿는 곳</text></svg>';
-  one('.wDesc').textContent=['막대 한 개를 다른 막대 위에 포개요. 초록색 네모만큼 넓은 면끼리 닿아요. 다리 모형에서 먼저 해 볼 방법이에요.','짧은 막대의 끝을 긴 막대 옆면에 대요. 위에서 보면 닿는 곳이 가느다란 선처럼 보여요.','긴 막대에 파인 홈에 다른 막대 끝을 끼워요. 홈의 바닥과 양옆이 닿아요.'][i];
+  one('.wDesc').textContent=['넓은 면끼리 포개요.','끝을 옆면에 대요.','홈에 끝을 끼워요.'][i];
  }
  all('.wTabs button').forEach((b,i)=>b.onclick=()=>photo(i));
  all('.wTypes button').forEach((b,i)=>b.onclick=()=>showJoint(i));
@@ -1687,4 +1711,129 @@ for(const item of [intro,second]){
 }
 document.querySelectorAll('.wOriginal img').forEach(img=>img.parentElement.onclick=()=>enlarge(img.src,img.alt));
 })();
+
+(()=>{
+const svg=$('asModel'),tau=Math.PI/2;
+const labels=['두 장','세우기','아래 잇기','위 잇기','보강'];
+const titles=['같은 옆면을 두 장 만들어요','두 장을 세워요','바닥에 막대 3개를 붙여요','위쪽도 서로 이어요','윗면에 대각선을 더해요'];
+const jobs=['같은 도면으로 한 장 더 만들어요. 두 장의 밑변을 마주 놓아요.','임시 받침으로 고정해요. 양쪽 막대의 중심끼리 8 cm예요.','주황색처럼 양 끝과 가운데를 가로질러 붙여요.','','주황색처럼 양 끝 칸에 막대를 비스듬히 붙여요.'];
+let step=0,cam=0,yaw=-.48,tilt=.42,raf=0,t=1,drag;
+const buttons=[...document.querySelectorAll('[data-cam]')];
+$('asTabs').innerHTML=labels.map((s,i)=>'<button>'+(i+1)+' '+s+'</button>').join('');
+const tabs=[...$('asTabs').children];
+function view(i){
+ cam=i;yaw=[-.48,0,-tau][i];tilt=[step===0?.98:step===4?.86:.43,tau,0][i];
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+}
+function draw(){
+ if(step===1&&cam===0)tilt=.43+.55*(1-t);const chosen=state.chosen,where=chosen?.where||2,bays=chosen?.bays||['down','up','down','up'];
+ const all=[],dots=[],parts=[],notes=[],a=step===0?0:step===1?t*tau:tau;
+ const joint=(x,s,h)=>[x,h*Math.sin(a),s*(4+h*Math.cos(a))];
+ const project=([x,y,z])=>{
+ const u=x*Math.cos(yaw)+z*Math.sin(yaw),v=z*Math.cos(yaw)-x*Math.sin(yaw);
+ return [u,v*Math.sin(tilt)-y*Math.cos(tilt),v*Math.cos(tilt)+y*Math.sin(tilt)];
+ };
+ const rod=(p,q,kind=0,n=0)=>{
+  const hot=step===kind&&kind>1;
+  const f=hot?Math.min(1,Math.max(0,t*1.7-n*.2)):1;
+  const b=q.map((u,i)=>p[i]+(u-p[i])*f);
+  all.push(project(p),project(q));
+  if(f)parts.push([project(p),project(b),hot?'#f4882a':kind===0?'#e2b16b':kind===1?'#71b6a0':'#389588',hot]);
+  if(hot)dots.push(p,q);
+ };
+ for(const s of [-1,1]){
+  const node=(i,h)=>joint(i*6-12,s,h);
+  for(let i=0;i<5;i++){
+   rod(node(i,0),node(i,6));
+   if(i===4)continue;
+   for(const h of [0,6])rod(node(i,h),node(i+1,h));
+   if(['up','cross'].includes(bays[i]))rod(node(i,0),node(i+1,6),1);
+   if(['down','cross'].includes(bays[i]))rod(node(i,6),node(i+1,0),1);
+  }
+ }
+ if(step>=2)[-12,12,0].forEach((x,i)=>rod(joint(x,-1,0),joint(x,1,0),2,i));
+ if(step>=3)[...new Set([-12,12,0,where*6-12])].forEach((x,i)=>rod(joint(x,-1,6),joint(x,1,6),3,i));
+ if(step===4)for(const x of [-12,12])rod(joint(x,-1,6),joint(x/2,1,6),4,x>0?1:0);
+ const range=i=>[Math.min(...all.map(p=>p[i])),Math.max(...all.map(p=>p[i]))];
+ const [l,r]=range(0),[u,b]=range(1),scale=Math.min(680/(r-l),298/(b-u),40);
+ const xy=p=>[400+(p[0]-(l+r)/2)*scale,194+(p[1]-(u+b)/2)*scale];
+ let html='';
+ const line=(p,q,c,w)=>'<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+ const tag=(x,y,label,color='#154c40')=>'<rect x="'+(x-56)+'" y="'+(y-18)+'" width="112" height="36" rx="12" fill="'+color+'"/><text x="'+x+'" y="'+(y+8)+'" font-size="23" text-anchor="middle" font-weight="bold" fill="white">'+label+'</text>';
+ parts.sort((a,b)=>(a[0][2]+a[1][2])-(b[0][2]+b[1][2]));
+ for(const [p,q,c,hot] of parts){
+ const P=xy(p),Q=xy(q),w=hot?15:11;
+ html+=line([P[0],P[1]+3],[Q[0],Q[1]+3],'#183d3428',w+4)+line(P,Q,hot?'#a84513':c==='#e2b16b'?'#895b30':'#19594e',w+3)+line(P,Q,c,w)+line([P[0],P[1]-2],[Q[0],Q[1]-2],'#ffffff55',2);
+ }
+ for(const p of dots){const [x,y]=xy(project(p));html+='<circle cx="'+x+'" cy="'+y+'" r="8" fill="#fff2b0" stroke="#ae4010" stroke-width="4"/>';}
+ if(step===0&&cam===0)for(const s of [-1,1]){const [x,y]=xy(project(joint(-12,s,3)));html+=tag(Math.max(60,x-83),y,s<0?'첫째 면':'둘째 면');}
+ if(step===1&&cam>=0){
+ const [x,y]=xy(project(joint(12,-1,0))),[xx,yy]=xy(project(joint(12,1,0)));
+ const dx=cam===0?37:0,dy=cam===0?17:cam===2?38:0;
+ html+=line([x,y],[x+dx,y+dy],'#174e42',2)+line([xx,yy],[xx+dx,yy+dy],'#174e42',2)+line([x+dx,y+dy],[xx+dx,yy+dy],'#174e42',4)+tag(Math.min(738,(x+xx)/2+dx),Math.min(373,(y+yy)/2+dy),'8 cm');
+ }
+ svg.innerHTML=html;
+}
+function show(n,animate=true){
+ cancelAnimationFrame(raf);step=n;view(0);
+ const w=state.chosen?.where||2;
+ jobs[3]=w===2?'아래와 같은 세 곳에 붙여요. 가운데 막대 위에 하중판을 놓을 거예요.':'아래와 같은 세 곳에 붙이고 왼쪽에서 '+w*6+' cm인 곳도 이어요.';
+ $('asSource').textContent=(state.chosen?'우리 팀 '+state.chosen.key+'안':'예시 모형')+' · 끌어서 회전';
+ $('asTitle').textContent=titles[n];$('asAction').textContent=jobs[n];
+ svg.setAttribute('aria-label',titles[n]+'. '+jobs[n]);
+ tabs.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(n===i)));
+ $('asBack').disabled=!n;$('asAgain').hidden=n===0;
+ $('asNext').textContent=n===4?'완성 검사 ↓':labels[n+1]+' →';
+ const start=performance.now();
+ function tick(now){const f=Math.min(1,Math.max(0,(now-start)/1350));t=f*f*(3-2*f);draw();if(f<1)raf=requestAnimationFrame(tick);}
+ if(animate&&n&&(animate==='replay'||!matchMedia('(prefers-reduced-motion: reduce)').matches))tick(start);else{t=1;draw();}
+}
+tabs.forEach((btn,i)=>btn.onclick=()=>show(i));
+buttons.forEach((btn,i)=>btn.onclick=()=>{view(i);draw();});
+$('asAgain').onclick=()=>show(step,'replay');
+$('asNext').onclick=()=>step<4?show(step+1):$('check0').closest('.tryBox').scrollIntoView({block:'center'});
+$('asBack').onclick=()=>show(step-1);
+svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,tilt];};
+svg.onpointermove=e=>{if(!drag)return;cam=-1;buttons.forEach(b=>b.setAttribute('aria-pressed','false'));yaw=drag[2]+(e.clientX-drag[0])*.012;tilt=Math.min(tau,Math.max(-1,drag[3]-(e.clientY-drag[1])*.01));draw();};
+svg.onlostpointercapture=()=>drag=null;
+window.addEventListener('hashchange',()=>{if(!$('lesson4').hidden)show(step,false);});
+show(0,false);
+})();
+
+
+
+(()=>{
+ for(const [id,start,second,a,b] of [
+ ['lesson3','joinLab','makePlan','가상으로 붙이기','실제 옆면 만들기'],
+ ['lesson5','loadLab','realTest','가상 시험','실물 시험']
+ ]){
+ const section=$(id),first=$(start),last=$(second);
+ const nav=document.createElement('div');
+ nav.className='workTabs';
+ nav.innerHTML='<button>① '+a+'</button><button>② '+b+'</button>';
+ const one=[],two=[];
+ for(const el of section.children){
+ if(el===last||two.length){if(!el.classList.contains('nextStep'))two.push(el);}
+ else if(el===first||el.classList.contains('wIntro'))one.push(el);
+ }
+ one[0].before(nav);
+ const next=document.createElement('button');next.className='primary goPart';next.textContent='② '+b+' →';
+ first.after(next);one.push(next);
+ const choose=(flag,focus=false)=>{
+  if(flag&&id==='lesson5')stopPlayback();
+  one.forEach(el=>el.hidden=flag);two.forEach(el=>el.hidden=!flag);
+  [...nav.children].forEach((el,i)=>el.setAttribute('aria-pressed',String(Boolean(i)===flag)));
+  if(focus)nav.scrollIntoView({block:'start',behavior:'instant'});
+ };
+ nav.children[0].onclick=()=>choose(false,true);
+ nav.children[1].onclick=next.onclick=()=>choose(true,true);
+ function sync(){
+  if(section.hidden)return;
+  choose(two.some(el=>el.contains(document.getElementById(location.hash.slice(1)))));
+ }
+ window.addEventListener('hashchange',sync);
+ choose(false);sync();
+ }
+})();
+
 </script></body></html>
