@@ -268,6 +268,49 @@ main .clock p{margin:4px 0}main .clock summary{font-weight:500}
  .forcePair svg{width:116%;margin-left:-8%}
 }
 
+
+.forcePair{grid-template-columns:repeat(3,minmax(0,1fr))}
+.forcePair article:nth-child(2){background:#fff1df;border-color:#f0d9ba}
+.forcePair article:nth-child(2) b{background:#aa4827}
+#bridgeForces{scroll-margin-top:90px;margin:18px 0 6px;border-top:2px solid #dae6df;padding-top:18px}
+#tripSource{flex-shrink:0;color:#346352;font-weight:bold}
+#tripScene{width:100%;display:block;border-radius:14px}
+.tripMode,#tripChoices{display:flex;gap:6px;margin:10px auto}
+#tripChoices[hidden]{display:none}
+#tripChoices{width:78%}
+.tripMode button,#tripChoices button{flex:1;padding:8px 1px;font-size:.94rem}
+#bridgeForces button[aria-pressed=true]{background:#155b4e;color:white}
+#tripRange{min-width:20px;flex:1;accent-color:#175e4e;cursor:ew-resize;height:40px}
+#tripKey,#tripTip{text-align:center;font-size:.96rem;margin:10px 0;line-height:1.55}
+#tripTip{font-weight:bold}
+#tripPlay{min-width:140px}
+@media(max-width:675px){
+ .forcePair h4{font-size:.8rem}.forcePair p{font-size:.77rem;padding:4px 2px}
+ .forcePair svg{width:146%;margin-left:-23%}
+ #tripKey,#tripTip,.tripMode button{font-size:.84rem}
+ #tripPlay{min-width:0}
+}
+
+#bridgeForces{scroll-margin-top:0}
+#tripTip{min-height:3.1em}
+#tripChoices{min-height:42px}
+
+@media(min-width:830px){
+ #bridgeForces{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:8px 18px;align-items:center}
+ #bridgeForces .forceHead,#bridgeForces>small{grid-column:1/-1}
+ #bridgeForces .forceTools{display:contents}
+ #tripScene{grid-column:1;grid-row:2/6}
+ #tripChoices{grid-column:1;grid-row:6;margin:0 auto}
+ #bridgeForces .forceTools label{grid-column:1;grid-row:7}
+ #bridgeForces .tripMode,#tripKey,#tripTip,#tripPlay,#tripMiddle{grid-column:2;margin:0;width:100%}
+ #bridgeForces .tripMode{grid-row:2}
+ #tripKey{grid-row:3;text-wrap:balance}
+ #tripTip{grid-row:4;text-wrap:balance}
+ #tripPlay{grid-row:5}
+ #tripMiddle{grid-row:6}
+ #tripChoices[hidden]{display:flex;visibility:hidden}
+}
+
 </style></head><body><a class="skip" href="#before">수업 전 미션으로 이동</a><header class="courseHeader"><div class="wrap bar"><a class="brand" href="#before"><svg viewBox="0 0 46 26" aria-hidden="true"><path d="M2 23 12 4l11 19L34 4l10 19M2 23h42M12 4h22" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>트러스교 실험실</a><span>중2 기술·가정　/　건설기술</span><small id="storeMsg" role="status"></small></div>
 <div class="wrap"><nav class="chapters" aria-label="수업 순서"><a href="#before">수업 전 게임</a><a href="#lesson1">1　구조 관찰</a><a href="#lab">2　가상 설계</a><a href="#lesson3">3　목재 접합</a><a href="#lesson4">4　다리 조립</a><a href="#lesson5">5　하중 시험</a><a href="#lesson6">6　발표</a><a href="#plan">전체 순서</a></nav></div></header>
 <div class="wrap bodygrid"><main>
@@ -560,7 +603,7 @@ main .clock p{margin:4px 0}main .clock summary{font-weight:500}
 <li>‘차 보내기’를 누르거나 힘을 주는 위치를 직접 고르세요. 힘의 크기를 바꿀 땐 두 안을 같은 위치에서 비교해요. N(뉴턴)은 힘을 나타내는 단위예요.</li>
 <li>아래 표에서 막대 수와 힘의 크기를 읽으세요. 원하는 안의 탭을 고른 다음 ‘이 설계로 제작’을 누르면 도면이 남아요.</li>
 </ol></details><div class="lab"><div class="labhead"><h3>트러스 옆면 설계판</h3><div class="switch" role="group" aria-label="설계안 전환"><button id="tabA" aria-pressed="true">A안</button><button id="tabB" aria-pressed="false">B안</button></div></div><div class="labbody"><p class="smallhelp">칸을 눌러 막대를 넣어요. 굵은 선일수록 힘을 많이 받아요.</p><div class="board"><svg id="drawing" viewBox="0 0 680 229" role="img" aria-label="트러스 옆면과 하중 위치"></svg></div><div class="legend"><span><i style="background:#aa4827"></i>압축 · 눌림</span><span><i style="background:#176696"></i>인장 · 당김</span><span><i style="background:#88958c"></i>계산상 힘이 거의 0 / 계산 전</span></div><div id="stability" class="led" role="status"></div>
-<div class="moveTools"><button id="driveCar" class="primary" disabled>차 보내기</button><p id="driveText"></p></div><h4 class="spacer" id="editTitle">A안의 가새 배치</h4><p class="small">X의 한가운데는 붙이지 않아요.</p><div class="cols4" id="bays"></div><div class="toolbar"><button id="example">삼각형 예제 적용</button><button id="copy">A안을 B로 복사</button><button id="restoreDesign" disabled>배치 한 번 되돌리기</button></div>
+<div class="moveTools"><button id="driveCar" class="primary" disabled>차 보내기</button><p id="driveText"></p><a href="#bridgeForces">차가 지나갈 때 세 가지 힘 보기 →</a></div><h4 class="spacer" id="editTitle">A안의 가새 배치</h4><p class="small">X의 한가운데는 붙이지 않아요.</p><div class="cols4" id="bays"></div><div class="toolbar"><button id="example">삼각형 예제 적용</button><button id="copy">A안을 B로 복사</button><button id="restoreDesign" disabled>배치 한 번 되돌리기</button></div>
 <div class="controls"><label class="formlab">멈춰서 누를 위치<select id="where"><option value="1">왼쪽 · 6 cm</option><option value="2" selected>가운데 · 12 cm</option><option value="3">오른쪽 · 18 cm</option></select></label><label class="formlab">차가 옆면에 주는 힘<select id="force"><option  value="5">5 N</option><option selected value="10">10 N</option><option  value="20">20 N</option><option  value="30">30 N</option></select></label></div>
 <div class="results"><div><small>옆면 가새</small><strong id="diagCount"></strong></div><div><small>가장 큰 압축력</small><strong id="maxC"></strong></div><div><small>가장 큰 인장력</small><strong id="maxT"></strong></div></div>
 <details><summary>어느 막대가 얼마의 힘을 받을까?</summary><p class="small">막대 이름의 번호는 왼쪽부터 셉니다. 가로재와 가새는 칸 번호, 세로재는 기둥 번호(1~5)입니다. 힘의 크기는 절댓값으로 표시합니다.</p><div class="memberlist" id="memberlist"></div></details>
@@ -612,13 +655,47 @@ main .clock p{margin:4px 0}main .clock summary{font-weight:500}
 <svg id="pressDemo" viewBox="0 0 400 274" role="img" aria-label="위에서 누르고 아래에서 받치면 위아래 두 점 사이가 짧아져요."></svg>
 <p id="pressTip"></p>
 </article>
+<article><h4><b>인장</b> 서로 멀어져요</h4>
+<svg id="pullDemo" viewBox="0 0 400 274" role="img" aria-label="양 끝을 잡아당기면 두 점 사이가 길어져요."></svg>
+<p id="pullTip"></p></article>
 </div>
 <div class="forceTools">
 <button id="forcePlay" class="primary">▶ 움직임 보기</button>
 <label><span>처음</span><input type="range" id="forceAmount" aria-label="힘의 크기 조절" min="0" max="100" value="0"><span>세게</span></label>
 <button id="forceZero">처음 모양</button>
 </div>
-<div class="forceFoot"><small>점선은 처음 모양이에요. 변화를 크게 그렸어요.</small><div><button id="forceToShear">전단 시험 →</button><button id="forceToComp">압축 시험 →</button></div></div>
+<small>점선은 처음 모양이에요. 변화를 크게 그렸어요.</small>
+<div id="bridgeForces">
+<div class="forceHead"><h3>차가 지나가면 어디에 힘이 걸릴까요?</h3><small id="tripSource"></small></div>
+<div class="tripMode"><button id="tripBars" aria-pressed="true">막대의 인장·압축</button><button id="tripCut" aria-pressed="false">다리의 전단</button></div>
+<div id="tripKey"><b style="color:#176696">← → 인장</b>　<b style="color:#aa4827">→ ← 압축</b>　진할수록 큰 힘</div>
+<svg id="tripScene" viewBox="0 0 720 322" role="img" aria-label="차의 위치에 따라 막대와 다리 단면에 작용하는 힘이 바뀌는 옆모습">
+<rect width="720" height="322" fill="#e9f5fa"/>
+<path fill="#d7ebdf" d="M0 155Q75 65 160 145T350 147T550 145T720 115V322H0Z"/>
+<path fill="#a5dae0" d="M0 280H720V322H0Z"/>
+<path stroke="#e7fcff" stroke-width="5" stroke-linecap="round" d="M135 298h70m10 0h15m230 10h45m30-15h60"/>
+<path fill="#8b9f99" d="M0 88H55V270H115V322H0ZM720 88H665V270H605V322H720Z"/>
+<path fill="#41565a" d="M61 268l19-29 19 29Zm560-7 19-22 19 22Z"/>
+<circle fill="#41565a" cx="632" cy="265" r="5"/><circle fill="#41565a" cx="648" cy="265" r="5"/>
+<path stroke="#40555c" stroke-width="12" d="M0 89H720"/>
+<g id="tripMembers"></g><g id="tripNodes"></g>
+<g id="tripSlice" display="none">
+<path stroke="#fff" stroke-width="10" d="M0 78V270"/><path stroke="#006458" stroke-width="4" stroke-dasharray="8 6" d="M0 78V270"/>
+<g id="tripSides" fill="#007364" stroke="white" stroke-width="3" stroke-linejoin="round"><path d="M-34 -46h16v59h14l-22 33-22-33h14Z"/><path transform="rotate(180)" d="M-34 -46h16v59h14l-22 33-22-33h14Z"/></g>
+<rect x="-43" y="274" width="86" height="40" rx="13" fill="#07594c"/><text id="tripPanel" y="303" fill="white" font-size="26" font-weight="bold" text-anchor="middle"></text>
+</g>
+<g id="tripTruck"><path transform="translate(0 -81) scale(.8)" fill="#253e46" d="M-6 3H6V12H14L0 24-14 12H-6Z"/></g>
+</svg>
+<div id="tripChoices" hidden><button>1칸</button><button>2칸</button><button>3칸</button><button>4칸</button></div>
+<p id="tripTip"></p>
+<div class="forceTools"><button class="primary" id="tripPlay">▶ 차 보내기</button>
+<label>출발<input id="tripRange" type="range" min="0" max="400" value="200" aria-label="차 위치 바꾸기">도착</label>
+<button id="tripMiddle">가운데 정지</button></div>
+<small>차의 무게를 한 점에 모아 계산한 모형이에요. 막대는 양 끝에서만 연결돼요.</small>
+</div>
+<div class="forceFoot"><small>이제 나무를 직접 시험해 보세요.</small>
+
+<div><button id="forceToShear">전단 시험 →</button><button id="forceToComp">압축 시험 →</button></div></div>
 </div>
 <div id="forceTest" hidden>
 <button id="forceBack">← 힘의 방향 다시 보기</button>
@@ -1060,8 +1137,8 @@ function explainRig(a,mode,level,trial){
  drawTrial(a,mode,level);
 }
 // Introductory diagrams use enlarged deformations, independent of trial results.
-function forceDiagram(shear){
- const id=shear?'shearDemo':'pressDemo',svg=$(id),tone=shear?'#155d50':'#205e82';
+function forceDiagram(shear,pull=false){
+ const id=shear?'shearDemo':pull?'pullDemo':'pressDemo',svg=$(id),tone=shear?'#155d50':pull?'#176696':'#aa4827';
  const points=shear?[[122,137],[278,137]]:[[200,70],[200,204]];
  const ring=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="12" fill="'+tone+'" stroke="white" stroke-width="4"/>';
  svg.innerHTML='<defs><linearGradient id="'+id+'grain" x2="0" y2="1"><stop stop-color="#ffe4ae"/><stop offset=".55" stop-color="#f1be75"/><stop offset="1" stop-color="#d99851"/></linearGradient></defs>'+
@@ -1078,23 +1155,120 @@ function forceDiagram(shear){
  '<path class="forceArrow" d="M-6 -49H6V-20H17L0 0 -17 -20H-6Z"/><path class="forceArrow" d="M-6 -49H6V-20H17L0 0 -17 -20H-6Z"/></g>';
  const timber=svg.querySelector('.forceTimber'),mark=svg.querySelector('.forceMark'),dots=svg.querySelector('.forceDots').children,arrows=svg.querySelectorAll('.forceArrow');
  return f=>{
-  const slip=shear?f*.41:0,shrink=shear?1:1-.31*f;
+  const slip=shear?f*.41:0,shrink=shear?1:1+(pull?.26:-.31)*f;
   const yy=(x,y)=>137+(y-137)*shrink+slip*(x-200);
   timber.setAttribute('transform','matrix(1 '+slip+' 0 '+shrink+' 0 '+yy(0,0)+')');
   mark.setAttribute('d',points.map(([x,y],i)=>(i?'L':'M')+x+' '+yy(x,y)).join(''));
   points.forEach(([x,y],i)=>dots[i].setAttribute('cy',yy(x,y)));
   const put=(i,x,y,r)=>arrows[i].setAttribute('transform','translate('+x+' '+y+') rotate('+r+') scale('+(1+.17*f)+')');
-  if(shear){put(0,80,116-42*f,180);put(1,320,158+42*f,0);}
+  if(pull){
+   const scale=(yy(200,62)-14)/49;
+   arrows[0].setAttribute('transform','translate(200 4) rotate(180) scale(.95 '+scale+')');
+   arrows[1].setAttribute('transform','translate(200 270) scale(.95 '+scale+')');
+  }else if(shear){put(0,80,116-42*f,180);put(1,320,158+42*f,0);}
   else{put(0,200,yy(200,62)-5,0);put(1,200,yy(200,212)+9,180);}
  };
 }
+function setupTravel(){
+ const scene=$('tripScene'),range=$('tripRange'),play=$('tripPlay'),truck=$('tripTruck'),slice=$('tripSlice'),choices=$('tripChoices');
+ const van=$('dlVan').cloneNode(true);
+ van.removeAttribute('id');van.removeAttribute('transform');
+ van.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+ truck.append(van);
+ let loads,groups,x=2,cut=false,panel=1,frame=null,used=false;
+ const attr=(n,k,v)=>n.setAttribute(k,v);
+ function prepare(){
+  const plan=state.designs[state.active],valid=analyze(plan,2,1).stable;
+  const bays=valid?plan:state.chosen?.bays||sampleBays;
+  $('tripSource').textContent=valid?state.active+'안':state.chosen?'제작안':'예제 다리';
+  // Linear elastic response between successive deck nodes.
+  loads=[0,1,2,3,4].map(i=>analyze(bays,i,1));
+  const {members,points}=loads[0];
+  const xy=points.map(([a,b])=>[80+a*140/60,241-b*140/60]);
+  $('tripMembers').innerHTML=members.map(m=>{
+   const [a,b]=xy[m.a],[c,d]=xy[m.b],angle=Math.atan2(d-b,c-a)*180/Math.PI;
+   return '<g transform="translate('+((a+c)/2)+' '+((b+d)/2)+') rotate('+angle+')"><path d="M'+(-m.L*7/6)+' 0H'+m.L*7/6+'" stroke="#82979b" stroke-width="16"/><path fill="white" d="M-42 0l13-7v4h21v6h-21v4ZM42 0L29-7v4H8v6h21v4Z"/><title></title></g>';
+  }).join('');
+  groups=Array.from($('tripMembers').children);
+  $('tripNodes').innerHTML=xy.map(([a,b])=>'<circle cx="'+a+'" cy="'+b+'" r="9" stroke="#304954" stroke-width="4" fill="#fffaf0"/>').join('');
+  paint(x);
+ }
+ function paint(pos){
+  x=pos;range.value=Math.round(x*100);
+  attr(truck,'transform','translate('+(80+140*x)+' 82)');
+  const k=Math.min(3,Math.floor(x)),t=x-k;
+  let pull=0,push=0;
+  groups.forEach((g,i)=>{
+   const m=loads[k].members[i],f=m.force*(1-t)+loads[k+1].members[i].force*t;
+   const [bar,arrows,title]=g.children,mag=Math.abs(f),on=mag>.001;
+   if(f>.001)pull++;if(f<-.001)push++;
+   attr(bar,'stroke',cut||!on?'#72868b':f>0?'#176696':'#aa4827');
+   attr(bar,'stroke-opacity',cut?.42:on?.46+.54*Math.min(mag,1):.29);
+   attr(arrows,'display',cut||!on?'none':'inline');
+   if(on&&!cut)attr(arrows,'d',f>0?'M-42 0l13-7v4h21v6h-21v4ZM42 0L29-7v4H8v6h21v4Z':'M-6 0l-13-7v4h-23v6h23v4ZM6 0L19-7v4H42v6H19v4Z');
+   const label=m.name+' · '+(!on?'힘이 거의 없어요':f>0?'인장':'압축');
+   if(title.textContent!==label)title.textContent=label;
+  });
+  // Left reaction minus all nodal loads on the left of this section.
+  const v=1-x/4-Math.max(0,Math.min(1,panel+1-x)),zero=Math.abs(v)<.001;
+  attr(slice,'transform','translate('+(150+panel*140)+' 0)');
+  attr($('tripSides'),'transform','translate(0 171) rotate('+(v<0?180:0)+') scale('+(.52+Math.abs(v)*.8)+')');
+  attr($('tripSides'),'display',zero?'none':'inline');
+  $('tripPanel').textContent=(panel+1)+'칸';
+  const tip=cut?(zero?'지금은 점선에서 전단력이 0이에요.':(v>0?'왼쪽 ↓  오른쪽 ↑':'왼쪽 ↑  오른쪽 ↓')+'　양쪽이 어긋나지 않게 비스듬한 막대가 버텨요.'):
+   '인장 '+pull+'개 · 압축 '+push+'개　'+(x===2?'위쪽 가로 막대와 아래쪽을 비교해 보세요.':'차를 옮기며 화살표를 살펴보세요.');
+  if($('tripTip').textContent!==tip)$('tripTip').textContent=tip;
+  attr(range,'aria-valuetext','다리의 '+Math.round(x*25)+'% 지점. '+tip);
+ }
+ function mode(show){
+  cut=show;choices.hidden=!cut;attr(slice,'display',cut?'inline':'none');
+  attr($('tripBars'),'aria-pressed',!cut);attr($('tripCut'),'aria-pressed',cut);
+  $('tripKey').innerHTML=cut?'<b style="color:#07594c">점선에서 나눠 보면</b> 양쪽은 서로 어떻게 밀까요?':'<b style="color:#176696">← → 인장</b>　<b style="color:#aa4827">→ ← 압축</b>　진할수록 큰 힘';
+  Array.from(choices.children).forEach((b,i)=>attr(b,'aria-pressed',i===panel));
+  paint(x);
+ }
+ function stop(){
+  cancelAnimationFrame(frame);frame=null;
+  play.textContent=x>=4?'↻ 다시 주행':used&&x?'▶ 계속 주행':'▶ 차 보내기';
+ }
+ function run(){
+  if(!used)x=0;
+  used=true;
+  const start=performance.now()-(x>=4?0:x*3500);
+  play.textContent='Ⅱ 잠깐 멈춤';
+  function tick(now){
+   paint(Math.min(4,Math.max(0,(now-start)/3500)));
+   if(x>=4)stop();else frame=requestAnimationFrame(tick);
+  }
+  frame=requestAnimationFrame(tick);
+ }
+ function seek(pos){used=true;paint(pos);stop();}
+ $('tripBars').onclick=()=>mode(false);
+ $('tripCut').onclick=()=>{if(x===4||x===0)seek(2);mode(true);};
+ Array.from(choices.children).forEach((b,i)=>b.onclick=()=>{panel=i;mode(true);});
+ range.oninput=()=>seek(+range.value/100);
+ $('tripMiddle').onclick=()=>seek(2);
+ play.onclick=()=>frame===null?run():stop();
+ prepare();mode(false);
+ new IntersectionObserver(entries=>{
+  if(entries.at(-1).intersectionRatio<.4){stop();return;}
+  prepare();
+  if(!used&&!reducedLoad.matches)run();
+ },{threshold:.4}).observe(scene);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+}
+
+
+
 function setupForces(){
  const intro=$('forceIntro'),test=$('forceTest'),range=$('forceAmount'),play=$('forcePlay');
- const shear=forceDiagram(true),press=forceDiagram(false);
+ setupTravel();
+ const shear=forceDiagram(true),press=forceDiagram(false),pull=forceDiagram(false,true);
  let frame=null,started=false,elapsed=0,origin=0;
  function update(value){
   const v=Number(value)/100;range.value=value;
-  shear(v);press(v);
+  shear(v);press(v);pull(v);
+  $("pullTip").textContent=v===0?"두 점 사이를 보세요.":v<.85?"양 끝을 잡아당겨요.":"두 점 사이가 길어졌어요.";
   const rest=v===0;
   $('shearTip').textContent=rest?'두 점의 높이가 같아요.':v<.85?'왼쪽은 위로, 오른쪽은 아래로!':'가로선이 비스듬해졌어요.';
   $('pressTip').textContent=rest?'두 점 사이를 보세요.':v<.85?'위아래에서 마주 보고 밀어요.':'두 점 사이가 짧아졌어요.';
@@ -1140,7 +1314,7 @@ function setupForces(){
    if(!started){started=true;if(!reducedLoad.matches)run();}
   }
  },{threshold:.25});
- update(reducedLoad.matches?100:0);watch.observe(intro);
+ update(reducedLoad.matches?100:0);watch.observe(intro.querySelector('.forcePair'));
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
 }
 
@@ -1320,6 +1494,9 @@ function showSection(){
  delivery.visit();
  if(current.id!=='lesson5'){stopPlayback();retryBase=null;renderRig();}
  if(current.id!=='lab')stopCar();
+ if(target===$('bridgeForces')||target===$('loadLab')){
+  stopPlayback();$('loadLab').hidden=false;$('forceTest').hidden=true;$('forceIntro').hidden=false;
+ }
  recallNotes();
  if(target&&current!==target)target.scrollIntoView({behavior:'instant',block:'start'});
  else window.scrollTo({top:0,behavior:'instant'});
