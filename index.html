@@ -238,6 +238,36 @@ main .clock p{margin:4px 0}main .clock summary{font-weight:500}
 @media(max-width:830px){.loadView{grid-template-columns:1fr;gap:2px}.loadRig .woodboard svg{max-height:220px}.loadHeader label{width:100%}#rigHow{padding:0 0 8px}#rigPair{flex:1;max-width:100%;min-width:0;width:0}#loadLab{padding:10px}.loadTop b{font-size:.95rem}#rigPrediction strong{font-size:.91rem}.loadTools button{flex:1}#rigFocus{padding-top:6px}.loadView{margin:10px 0}#closeUp{max-height:150px}}
 #rigPrediction button>*{pointer-events:none}#rigPrediction button{touch-action:manipulation}#rigPrompt{min-height:1.5em}#rigStatus:empty{display:none}
 
+
+#forceIntro{--ever:#16493d;--sand:#f2f4e9}
+.forceHead,.forceTools,.forceFoot,.forceFoot>div,.forceTools label{display:flex;align-items:center;gap:10px;justify-content:space-between}
+#forceIntro h3{font-size:1.24rem;margin:0;line-height:1.4}
+#forceSkip,#forceBack{background:transparent;border:0;font-size:.89rem;text-decoration:underline;text-underline-offset:4px;flex-shrink:0}
+#forceBack{padding:1px 0 9px}
+.forcePair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 15px}
+.forcePair article{background:#edf4ed;border:1px solid #d0dfd0;border-radius:14px;overflow:hidden;min-width:0}
+.forcePair article+article{background:#edf4f8;border-color:#c8dce5}
+.forcePair svg{display:block;width:100%;max-height:270px}
+.forcePair h4,.forcePair p{text-align:center;margin:0;padding:10px 3px}
+.forcePair h4{font-size:1.05rem;color:#294a42;line-height:1.5}
+.forcePair b{display:inline-block;border-radius:6px;background:#1b6152;color:#fff;padding:3px 10px;margin-right:5px}
+.forcePair article+article b{background:#245e7a}
+.forcePair p{font-weight:700;background:#ffffffa8;font-size:.96rem;line-height:1.5}
+.forceTools{gap:16px}.forceTools label{flex:1;min-width:0;white-space:nowrap;font-size:.89rem;font-weight:700}
+#forceAmount{width:100%;min-width:30px;height:36px;cursor:ew-resize;accent-color:#236957;padding:0;touch-action:pan-y}
+#forcePlay{min-width:136px}#forcePlay,#forceZero,.forceFoot button{min-height:44px}
+.forceFoot{margin-top:14px;border-top:1px solid #d6e0d5;padding-top:12px;flex-wrap:wrap}
+.forceFoot button{background:#ffdc80;color:#293d2a;border:1px solid #dba845}
+.forceFoot button:hover{background:#ffebad}
+@media(max-width:675px){
+ .forcePair{gap:6px;margin-top:12px}.forcePair b{display:block;width:max-content;margin:0 auto 4px}.forcePair h4{font-size:.9rem;letter-spacing:-.04em;padding:8px 1px 0}
+ .forcePair p{font-size:.81rem;padding:8px 4px;min-height:4.3em;display:flex;align-items:center;justify-content:center}
+ #forceIntro h3{font-size:1rem}#forceSkip{padding:5px 0;font-size:.79rem}
+ .forceTools{flex-wrap:wrap;gap:6px}.forceTools label{order:-1;flex:1 0 100%}.forceTools button,.forceFoot button{flex:1;padding:6px 3px;font-size:.88rem}
+ .forceFoot>div{width:100%}.forceFoot small{font-size:.76rem}.forceFoot{gap:10px}
+ .forcePair svg{width:116%;margin-left:-8%}
+}
+
 </style></head><body><a class="skip" href="#before">수업 전 미션으로 이동</a><header class="courseHeader"><div class="wrap bar"><a class="brand" href="#before"><svg viewBox="0 0 46 26" aria-hidden="true"><path d="M2 23 12 4l11 19L34 4l10 19M2 23h42M12 4h22" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>트러스교 실험실</a><span>중2 기술·가정　/　건설기술</span><small id="storeMsg" role="status"></small></div>
 <div class="wrap"><nav class="chapters" aria-label="수업 순서"><a href="#before">수업 전 게임</a><a href="#lesson1">1　구조 관찰</a><a href="#lab">2　가상 설계</a><a href="#lesson3">3　목재 접합</a><a href="#lesson4">4　다리 조립</a><a href="#lesson5">5　하중 시험</a><a href="#lesson6">6　발표</a><a href="#plan">전체 순서</a></nav></div></header>
 <div class="wrap bodygrid"><main>
@@ -567,8 +597,32 @@ main .clock p{margin:4px 0}main .clock summary{font-weight:500}
 </div>
 <div class="tryBox"><h3>친구와 확인해요</h3><div class="workchecks"><label><input type="checkbox" id="check0" data-note>빗금 방향이 같아요</label><label><input type="checkbox" id="check1" data-note>폭 8 cm를 맞췄어요</label><label><input type="checkbox" id="check2" data-note>네 귀퉁이가 바닥에 닿아요</label></div></div><p class="safety">뜨거운 접착면에 손대지 마세요. 선생님이 정한 시간만큼 굳힌 뒤 시험해요.</p>
 <label class="formlab">제작 기록<textarea id="build" data-note placeholder="실제로 쓴 막대 수, 선택한 이음 방법, 도면과 다르게 만든 곳을 적으세요."></textarea></label></section>
-<section id="lesson5"><span class="tag">5차시 · 45분</span><h2>두 가상 시험을 비교하고 실물에서 관찰하기</h2><details class="clock"><summary>시간 배분 보기</summary><p>가상 전단·압축 시험 10분 · 실물 안전 확인과 예측 7분 · 단계별 실물 시험 20분 · 결과 정리 8분</p></details>
+<section id="lesson5"><span class="tag">5차시 · 45분</span><h2>나무에 힘을 주면 어떻게 될까요?</h2><details class="clock"><summary>시간 배분 보기</summary><p>가상 전단·압축 시험 10분 · 실물 안전 확인과 예측 7분 · 단계별 실물 시험 20분 · 결과 정리 8분</p></details>
 <div id="loadLab" class="woodlab panel">
+<div id="forceIntro">
+<div class="forceHead"><h3>화살표를 따라 나무가 어떻게 변할까요?</h3><button id="forceSkip">시험대로 →</button></div>
+<div class="forcePair">
+<article>
+<h4><b>전단</b> 서로 어긋나요</h4>
+<svg id="shearDemo" viewBox="0 0 400 274" role="img" aria-label="왼쪽은 위로, 오른쪽은 아래로 힘을 받아 나무에 그은 가로선이 기울어져요."></svg>
+<p id="shearTip"></p>
+</article>
+<article>
+<h4><b>압축</b> 서로 가까워져요</h4>
+<svg id="pressDemo" viewBox="0 0 400 274" role="img" aria-label="위에서 누르고 아래에서 받치면 위아래 두 점 사이가 짧아져요."></svg>
+<p id="pressTip"></p>
+</article>
+</div>
+<div class="forceTools">
+<button id="forcePlay" class="primary">▶ 움직임 보기</button>
+<label><span>처음</span><input type="range" id="forceAmount" aria-label="힘의 크기 조절" min="0" max="100" value="0"><span>세게</span></label>
+<button id="forceZero">처음 모양</button>
+</div>
+<div class="forceFoot"><small>점선은 처음 모양이에요. 변화를 크게 그렸어요.</small><div><button id="forceToShear">전단 시험 →</button><button id="forceToComp">압축 시험 →</button></div></div>
+</div>
+<div id="forceTest" hidden>
+<button id="forceBack">← 힘의 방향 다시 보기</button>
+
 <div class="loadHeader"><div class="toolbar" role="group" aria-label="시험 방법"><button id="rigShear" aria-pressed="true">① 전단 시험</button><button id="rigComp" aria-pressed="false">② 압축 시험</button></div><label>모형 <select id="rigPair"></select></label></div>
 <div class="loadView">
 <div class="loadRig"><h3 id="rigHow"></h3>
@@ -595,7 +649,7 @@ main .clock p{margin:4px 0}main .clock summary{font-weight:500}
 
 <div class="missionCheck" id="repeatBox" hidden><h4>다음 도전 · 접착 범위 하나만 바꿔 보세요</h4><p>이번에 끝낸 옆면, 이음 방법, 막대 위치를 그대로 가져가요. 접착 범위만 바꾸고 다시 굳힌 뒤 두 시험을 해 보세요.</p><button id="repeatBond">접착 범위 바꿔 보기 →</button></div><h4>우리 팀 가상 시험 기록</h4><p id="rigInsight" class="answer" aria-live="polite"></p><div class="scroll"><table class="woodtable"><thead><tr><th>시편 쌍 · 도면</th><th>접합 조건</th><th>전단 시험</th><th>압축 시험</th></tr></thead><tbody id="rigRows"></tbody></table></div>
 <label class="formlab">두 시험을 비교한 관찰<textarea data-note id="virtualObservation" placeholder="같은 접합인데 전단에서는 …단계에 …가, 압축에서는 …단계에 …가 먼저 변했다."></textarea></label>
-<details><summary>가상 하중 ‘1단계’는 어떤 뜻인가요?</summary><p>각 단계에서 옆면에 주는 전체 힘을 같은 양씩 늘립니다. 전단 시험은 절반을 고정하고 돌출부에 힘을 주므로 휨도 함께 생깁니다. 압축 시험은 아래 절점들을 받친 상태에서 다섯 윗절점에 힘을 고르게 나눕니다. 막대의 축력은 2차시와 같은 평면 트러스 계산법으로 구합니다.</p><p>계산한 축력을 수업용 접합·목재 한계와 비교해 먼저 한계에 닿는 곳을 표시합니다. 이 모형에서는 넓게 맞닿고 고르게 접착한 자리가 더 큰 힘을 전달하며, 홈을 낸 막대와 긴 압축재는 더 쉽게 휜다고 가정합니다. 여러 부위가 동시에 한계에 닿으면 한 곳을 예로 보여 줍니다. 하중 단계와 화면에서 확대된 변형은 실제 목재의 파괴 질량이나 변형량으로 환산할 수 없습니다.</p></details></div>
+<details><summary>가상 하중 ‘1단계’는 어떤 뜻인가요?</summary><p>각 단계에서 옆면에 주는 전체 힘을 같은 양씩 늘립니다. 전단 시험은 절반을 고정하고 돌출부에 힘을 주므로 휨도 함께 생깁니다. 압축 시험은 아래 절점들을 받친 상태에서 다섯 윗절점에 힘을 고르게 나눕니다. 막대의 축력은 2차시와 같은 평면 트러스 계산법으로 구합니다.</p><p>계산한 축력을 수업용 접합·목재 한계와 비교해 먼저 한계에 닿는 곳을 표시합니다. 이 모형에서는 넓게 맞닿고 고르게 접착한 자리가 더 큰 힘을 전달하며, 홈을 낸 막대와 긴 압축재는 더 쉽게 휜다고 가정합니다. 여러 부위가 동시에 한계에 닿으면 한 곳을 예로 보여 줍니다. 하중 단계와 화면에서 확대된 변형은 실제 목재의 파괴 질량이나 변형량으로 환산할 수 없습니다.</p></details></div></div>
 <h3 id="realTest">양 끝에 받침 놓기</h3>
 <div class="grid2"><figure><svg class="sketch" viewBox="0 0 365 165" role="img" aria-label="양 끝 받침과 윗절점에 가해지는 시험 하중"><title>양 끝 받침과 윗절점에 가해지는 시험 하중</title><path d="M24 118l16 8 59 -32 -15 -8z" fill="#638774"/><path d="M24 118v19l16 7v-18z" fill="#3e6150"/><path d="M243 118l16 8 59 -32 -15 -8z" fill="#638774"/><path d="M243 118v19l16 7v-18z" fill="#3e6150"/><line x1="82" y1="88" x2="82" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="82" y1="88" x2="82" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="82" y1="88" x2="136.75" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="82" y1="88" x2="136.75" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="82" y1="43" x2="136.75" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="82" y1="43" x2="136.75" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="82" y1="88" x2="136.75" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="82" y1="88" x2="136.75" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="136.75" y1="88" x2="136.75" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="136.75" y1="88" x2="136.75" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="136.75" y1="88" x2="191.5" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="136.75" y1="88" x2="191.5" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="136.75" y1="43" x2="191.5" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="136.75" y1="43" x2="191.5" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="136.75" y1="43" x2="191.5" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="136.75" y1="43" x2="191.5" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="191.5" y1="88" x2="191.5" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="191.5" y1="88" x2="191.5" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="191.5" y1="88" x2="246.25" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="191.5" y1="88" x2="246.25" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="191.5" y1="43" x2="246.25" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="191.5" y1="43" x2="246.25" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="191.5" y1="43" x2="246.25" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="191.5" y1="43" x2="246.25" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="246.25" y1="88" x2="246.25" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="246.25" y1="88" x2="246.25" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="246.25" y1="88" x2="301" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="246.25" y1="88" x2="301" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="246.25" y1="43" x2="301" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="246.25" y1="43" x2="301" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="246.25" y1="88" x2="301" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="246.25" y1="88" x2="301" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="301" y1="88" x2="301" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="301" y1="88" x2="301" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="36" y1="114" x2="36" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="36" y1="114" x2="36" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="36" y1="114" x2="90.75" y2="114" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="36" y1="114" x2="90.75" y2="114" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="36" y1="69" x2="90.75" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="36" y1="69" x2="90.75" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="36" y1="114" x2="90.75" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="36" y1="114" x2="90.75" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="90.75" y1="114" x2="90.75" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="90.75" y1="114" x2="90.75" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="90.75" y1="114" x2="145.5" y2="114" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="90.75" y1="114" x2="145.5" y2="114" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="90.75" y1="69" x2="145.5" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="90.75" y1="69" x2="145.5" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="90.75" y1="69" x2="145.5" y2="114" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="90.75" y1="69" x2="145.5" y2="114" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="145.5" y1="114" x2="145.5" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="145.5" y1="114" x2="145.5" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="145.5" y1="114" x2="200.25" y2="114" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="145.5" y1="114" x2="200.25" y2="114" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="145.5" y1="69" x2="200.25" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="145.5" y1="69" x2="200.25" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="145.5" y1="69" x2="200.25" y2="114" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="145.5" y1="69" x2="200.25" y2="114" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="200.25" y1="114" x2="200.25" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="200.25" y1="114" x2="200.25" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="200.25" y1="114" x2="255" y2="114" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="200.25" y1="114" x2="255" y2="114" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="200.25" y1="69" x2="255" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="200.25" y1="69" x2="255" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="200.25" y1="114" x2="255" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="200.25" y1="114" x2="255" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="255" y1="114" x2="255" y2="69" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="255" y1="114" x2="255" y2="69" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="36" y1="69" x2="82" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="36" y1="69" x2="82" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="36" y1="114" x2="82" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="36" y1="114" x2="82" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="90.75" y1="69" x2="136.75" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="90.75" y1="69" x2="136.75" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="145.5" y1="69" x2="191.5" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="145.5" y1="69" x2="191.5" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="145.5" y1="114" x2="191.5" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="145.5" y1="114" x2="191.5" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="200.25" y1="69" x2="246.25" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="200.25" y1="69" x2="246.25" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="255" y1="69" x2="301" y2="43" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="255" y1="69" x2="301" y2="43" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><line x1="255" y1="114" x2="301" y2="88" stroke="#785739" stroke-width="9" stroke-linecap="round" /><line x1="255" y1="114" x2="301" y2="88" stroke="#e3b87a" stroke-width="6" stroke-linecap="round" /><path d="M137.5 56l45 -26 22 6 -45 26z" fill="#e5a248" stroke="#785739"/><rect x="158.5" y="17" width="26" height="19" rx="2" fill="#cc663d"/><line x1="210.5" y1="6" x2="210.5" y2="32" stroke="#be5738" stroke-width="3" stroke-linecap="round" /><path d="M 205.5 25 l 5 7 5 -7" fill="none" stroke="#be5738" stroke-width="3"/><text x="27" y="152" fill="#245b50" font-size="13" font-weight="700">받침은 양 끝 아래에, 추는 양쪽 옆면 사이에</text></svg><figcaption>그림은 가운데에 하중을 올린 예입니다. 우리 팀은 확정한 도면의 화살표 위치에 하중판을 놓으세요. 하중판은 양쪽 윗절점에 걸치고 무게중심은 폭의 가운데에 둡니다.</figcaption></figure><div><h3>시험 전 준비</h3><p id="testTarget" class="saved"></p><p>다리 양 끝의 <b>아래 절점</b>을 같은 높이의 받침 위에 놓으세요. 저울로 모형, 하중판, 추의 질량을 따로 재고, 정면 사진이나 스케치로 처음 모양을 남기세요.</p></div></div>
 <p class="safety"><b>시험 시작은 선생님 신호에 맞춰요.</b> 보안경을 쓰고 손과 발을 낙하 구역 밖에 두세요. 교사가 허용한 최대 질량과 증가 간격을 먼저 적으세요. 접합부가 벌어지거나 막대가 휘고 모형이 기울면 즉시 멈추고 선생님이 하중을 제거합니다. 상한에 도달해도 종료합니다.</p>
@@ -1001,11 +1055,99 @@ function explainRig(a,mode,level,trial){
   b.setAttribute('aria-pressed',String(yes));
   b.querySelector('small').textContent=yes?'✓ 내 예상':b.dataset.guess==='joint'?'① 선택':'② 선택';
  }
- $('rigStageText').textContent=mode==='shear'?'오른쪽 양동이에 추를 넣으면 어떻게 될까요?':'위에서 더 세게 누르면 어떻게 될까요?';
- $("rigStageText").hidden=!locked; if(locked)cancelAnimationFrame(pairMovie);
+ $('rigStageText').textContent=mode==='shear'?'고정한 쪽과 추를 단 쪽이 어긋나려 해요. 다리는 휘기도 해요.':'위아래 판이 가까워져요. 가늘고 긴 막대는 옆으로 휠 수도 있어요.';
+ $('rigStageText').hidden=false; if(locked)cancelAnimationFrame(pairMovie);
  drawTrial(a,mode,level);
 }
+// Introductory diagrams use enlarged deformations, independent of trial results.
+function forceDiagram(shear){
+ const id=shear?'shearDemo':'pressDemo',svg=$(id),tone=shear?'#155d50':'#205e82';
+ const points=shear?[[122,137],[278,137]]:[[200,70],[200,204]];
+ const ring=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="12" fill="'+tone+'" stroke="white" stroke-width="4"/>';
+ svg.innerHTML='<defs><linearGradient id="'+id+'grain" x2="0" y2="1"><stop stop-color="#ffe4ae"/><stop offset=".55" stop-color="#f1be75"/><stop offset="1" stop-color="#d99851"/></linearGradient></defs>'+
+ '<g class="forceTimber">'+
+ '<rect x="110" y="66" width="180" height="151" rx="5" fill="#97562f"/>'+
+ '<rect x="110" y="62" width="180" height="150" rx="5" fill="url(#'+id+'grain)" stroke="#855128" stroke-width="3"/>'+
+ '<path d="M116 69H284M116 115Q155 119 197 111T284 109M116 184Q196 177 220 183T285 190" fill="none" stroke="#fff0bf" stroke-width="3"/>'+
+ '<path d="M116 82Q167 91 211 81T284 83M116 107C160 108 207 94 243 97S270 102 284 99M116 156Q163 149 188 159C219 174 250 142 284 150M116 166Q164 158 192 170T284 166M116 202Q156 196 177 200T284 197" fill="none" stroke="#bc7636" opacity=".63" stroke-width="2.4"/>'+
+ '<ellipse cx="158" cy="98" rx="19" ry="4" fill="none" stroke="#ce8f4d" stroke-width="2"/><ellipse cx="158" cy="98" rx="9" ry="2.4" fill="#c08245"/></g>'+
+ '<rect x="110" y="62" width="180" height="150" rx="5" stroke="#523d2f" stroke-width="2.3" fill="none" stroke-dasharray="7 6" opacity=".67"/>'+
+ '<path stroke="'+tone+'" class="forceMark" stroke-width="5" fill="none"/>'+
+ '<g class="forceDots">'+points.map(([x,y])=>ring(x,y)).join('')+'</g>'+
+ '<g fill="#c34721" stroke="#952f12" stroke-width="1.4" stroke-linejoin="round">'+
+ '<path class="forceArrow" d="M-6 -49H6V-20H17L0 0 -17 -20H-6Z"/><path class="forceArrow" d="M-6 -49H6V-20H17L0 0 -17 -20H-6Z"/></g>';
+ const timber=svg.querySelector('.forceTimber'),mark=svg.querySelector('.forceMark'),dots=svg.querySelector('.forceDots').children,arrows=svg.querySelectorAll('.forceArrow');
+ return f=>{
+  const slip=shear?f*.41:0,shrink=shear?1:1-.31*f;
+  const yy=(x,y)=>137+(y-137)*shrink+slip*(x-200);
+  timber.setAttribute('transform','matrix(1 '+slip+' 0 '+shrink+' 0 '+yy(0,0)+')');
+  mark.setAttribute('d',points.map(([x,y],i)=>(i?'L':'M')+x+' '+yy(x,y)).join(''));
+  points.forEach(([x,y],i)=>dots[i].setAttribute('cy',yy(x,y)));
+  const put=(i,x,y,r)=>arrows[i].setAttribute('transform','translate('+x+' '+y+') rotate('+r+') scale('+(1+.17*f)+')');
+  if(shear){put(0,80,116-42*f,180);put(1,320,158+42*f,0);}
+  else{put(0,200,yy(200,62)-5,0);put(1,200,yy(200,212)+9,180);}
+ };
+}
+function setupForces(){
+ const intro=$('forceIntro'),test=$('forceTest'),range=$('forceAmount'),play=$('forcePlay');
+ const shear=forceDiagram(true),press=forceDiagram(false);
+ let frame=null,started=false,elapsed=0,origin=0;
+ function update(value){
+  const v=Number(value)/100;range.value=value;
+  shear(v);press(v);
+  const rest=v===0;
+  $('shearTip').textContent=rest?'두 점의 높이가 같아요.':v<.85?'왼쪽은 위로, 오른쪽은 아래로!':'가로선이 비스듬해졌어요.';
+  $('pressTip').textContent=rest?'두 점 사이를 보세요.':v<.85?'위아래에서 마주 보고 밀어요.':'두 점 사이가 짧아졌어요.';
+  range.setAttribute('aria-valuetext',rest?'힘을 주기 전':v===1?'힘을 가장 세게 줄 때':'힘을 주는 중 '+Math.round(v*100)+'%');
+ }
+ function pause(){
+  if(frame!==null)cancelAnimationFrame(frame);
+  frame=null;play.textContent=elapsed?'▶ 계속 보기':Number(range.value)>0?'↻ 다시 보기':'▶ 움직임 보기';
+ }
+ function run(){
+  origin=performance.now()-elapsed;play.textContent='Ⅱ 잠깐 멈춤';
+  const tick=now=>{
+   elapsed=Math.max(0,now-origin);
+   const v=elapsed<4100?smoothLoad((elapsed-550)/2550):elapsed<5900?1-smoothLoad((elapsed-4100)/1700):smoothLoad((elapsed-5900)/2150);
+   update(Math.round(v*100));
+   if(elapsed>=8150){elapsed=0;pause();return;}
+   frame=requestAnimationFrame(tick);
+  };
+  tick(performance.now());
+ }
+ function scrub(value){started=true;elapsed=0;pause();update(value);play.textContent=Number(value)?'↻ 다시 보기':'▶ 움직임 보기';}
+ play.onclick=()=>{started=true;if(frame===null)run();else pause();};
+ range.oninput=()=>scrub(range.value);
+ $('forceZero').onclick=()=>scrub(0);
+ function openTest(mode){
+  pause();stopPlayback();
+  if(mode){bench.mode=mode;storeBench();}
+  intro.hidden=true;test.hidden=false;renderRig();
+  $('loadLab').scrollIntoView({block:'start',behavior:'instant'});
+  $(bench.mode==='shear'?'rigShear':'rigComp').focus({preventScroll:true});
+ }
+ $('forceToShear').onclick=()=>openTest('shear');
+ $('forceToComp').onclick=()=>openTest('comp');
+ $('forceSkip').onclick=()=>openTest();
+ $('forceBack').onclick=()=>{
+  stopPlayback();renderRig();test.hidden=true;intro.hidden=false;
+  $('loadLab').scrollIntoView({block:'start',behavior:'instant'});
+  play.focus({preventScroll:true});elapsed=0;run();
+ };
+ const watch=new IntersectionObserver(entries=>{
+  for(const e of entries){
+   if(!e.isIntersecting){pause();continue;}
+   if(!started){started=true;if(!reducedLoad.matches)run();}
+  }
+ },{threshold:.25});
+ update(reducedLoad.matches?100:0);watch.observe(intro);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
+}
+
+
+
 function startExplainer(){
+ setupForces();
  $('watchPair').onclick=()=>compareMotion(true);
  $('rigReplay').onclick=()=>playTrial(true);
  sampleMotion($('exampleJoint'),'joint',1);sampleMotion($('exampleBuckle'),'buckle',1);
@@ -1038,12 +1180,16 @@ function rigPicture(a,mode,level,progress=1){
   s+=seg(bx,nY,bx,y,'#86643d',3)+arrow(bx+32,y-50,y-7);
   s+='<path d="M'+(bx-22)+' '+y+'h44l-6 31h-32z" fill="#efbf78" stroke="#8c6536" stroke-width="2"/>';
   if(load>0)s+=rect(bx-14,y+28-ratio*24,28,ratio*24,'#725044');
-  s+=label(411,231,'추를 넣어요',17,'#77421e','middle');
+  s+=label(411,231,'아래로 당겨요',17,'#77421e','middle');
+  s+=seg(257,204,257,168,'#ab492a',4)+seg(250,177,257,168,'#ab492a',4)+seg(264,177,257,168,'#ab492a',4)+label(242,227,'받쳐요',16,'#77421e','middle');
  }else{
-  s+=rect(64,145,471,15,'#819889')+rect(83,159,28,32,'#a0b4a5')+rect(484,159,28,32,'#a0b4a5');
+  s+=rect(64,145,471,15,'#819889');
   s+=rect(69,nY-13,462,10,'#82988a');
   for(let i=5;i<10;i++)s+=arrow(X(i),9,Y(i)-16);
-  s+=label(300,213,'위에서 고르게 눌러요',18,'#4b614e','middle');
+  for(let i=0;i<5;i++){
+   const x=X(i);s+=seg(x,205,x,165,'#ab492a',3)+seg(x-5,172,x,165,'#ab492a',3)+seg(x+5,172,x,165,'#ab492a',3);
+  }
+  s+=label(300,231,'아래에서 받쳐요',17,'#4b614e','middle');
  }
  for(const b of m.members)s+=seg(x0(b.a),y0(b.a),x0(b.b),y0(b.b),'#7f887f',1.5,'5 3');
  const fm=a.first.member;
@@ -1096,7 +1242,7 @@ function renderRig(){
  const a=benchAnalysis(used,mode),trial=pair?.[mode],level=trial?.level||0,done=level>=a.stop;
  $('rigShear').setAttribute('aria-pressed',String(mode==='shear'));
  $('rigComp').setAttribute('aria-pressed',String(mode==='comp'));
- $('rigHow').textContent=mode==='shear'?'왼쪽을 잡고 오른쪽에 추를 걸어요.':'두 판 사이에 놓고 눌러요.';
+ $('rigHow').textContent=mode==='shear'?'왼쪽은 고정하고, 오른쪽에 추를 걸어요.':'두 판 사이에 놓고 눌러요.';
  explainRig(a,mode,level,trial);
  $('rigAdd').disabled=!pair||!trial.guess||done||playback!==null;
  $('rigPlay').disabled=!pair||!trial.guess||done;
