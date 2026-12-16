@@ -204,7 +204,40 @@ main .clock p{margin:4px 0}main .clock summary{font-weight:500}
 @media(max-width:410px){.asTray{padding:7px 4px;gap:4px}#asStick .stickBar{width:64px}#asCount{font-size:.8rem}#asHint,#asUndo{padding:7px 5px;font-size:.78rem}#asReset{font-size:.75rem}}
 
 .assembly{user-select:none;-webkit-user-select:none}.asCamera{align-items:center}.asCamera small{font-size:.79rem}.asCamera button{white-space:nowrap}.asTray #asStick:disabled{border-style:solid;cursor:default}.asTray #asStick:disabled .stickBar{display:none}@media(max-width:590px){.asCamera small{display:none}.asCamera{gap:4px}.asCamera button{padding:5px 10px}}
-#rigLocked{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;background:#eef4e8;padding:10px 12px;border-radius:9px;margin:12px 0}#rigQuestion select{border:2px solid #33745f;background:#fffdf4;min-height:46px;font-weight:700}#rigStatus{font-weight:bold;color:#1e5645}#rigPair{font-size:.94rem}#rigQuestion{margin:12px 0}
+
+#loadLab{padding:16px;background:#fffef8}
+.loadHeader,.loadTop,.loadTools,#rigFocus{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.loadHeader{flex-wrap:wrap;border-bottom:1px solid var(--edge);padding-bottom:11px}
+.loadHeader label{font-size:.86rem;display:flex;align-items:center;gap:6px;min-width:0}
+.loadHeader .toolbar{margin:0}
+#rigPair{width:auto;max-width:min(360px,68vw);font-size:.88rem}
+.loadView{display:grid;grid-template-columns:1.14fr 1fr;gap:18px;margin:15px 0 10px}
+.loadView>*{min-width:0}
+#rigHow,.loadTop b{font-size:1.01rem;font-weight:800;letter-spacing:-.04em;margin:0}
+#rigHow{padding:8px 0 14px}
+.loadRig .woodboard{background:#edf4eb}
+#rigStageText,#rigPrompt,#zoomNote{font-size:.9rem;line-height:1.45;margin:7px 0}
+#rigPrediction{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#rigPrediction button{padding:5px 3px 8px;border:2px solid #c4d6cb;border-radius:12px;background:#f8f9ef;color:#163e36;line-height:1.45}
+#rigPrediction button:hover{border-color:#499677}
+#rigPrediction [aria-pressed=true]{background:#e1f3de;border-color:#18634e}
+#rigPrediction svg{width:100%;display:block;max-height:130px}
+#rigPrediction small{display:block;font-size:.8rem;margin-top:4px;color:#35624e}
+#rigPrediction [aria-pressed=true] small{font-weight:bold;color:#0e513e}
+#loadLab .loadTop button,#rigReplay{font-size:.8rem;padding:6px 9px;flex-shrink:0}
+#loadLab #rigLocked{display:block;margin:0;padding:0 10px 10px}
+#rigLocked .loadTop{border-bottom:1px solid #b6d1b9;padding:8px 0}
+#rigFocus{padding-top:14px;font-size:.95rem}
+#closeUp{width:47%;flex-shrink:0}
+#rigFocus>div{flex:1}
+#zoomTitle{color:#9b3918}
+.loadTools{justify-content:flex-start;flex-wrap:wrap;margin:10px 0}
+.loadTools button{min-height:44px}
+#loadLab #rigStatus{margin:0;min-height:0;flex:1 1 220px;line-height:1.5;font-size:.92rem}
+#loadLab .legend{display:none}
+@media(max-width:830px){.loadView{grid-template-columns:1fr;gap:2px}.loadRig .woodboard svg{max-height:220px}.loadHeader label{width:100%}#rigHow{padding:0 0 8px}#rigPair{flex:1;max-width:100%;min-width:0;width:0}#loadLab{padding:10px}.loadTop b{font-size:.95rem}#rigPrediction strong{font-size:.91rem}.loadTools button{flex:1}#rigFocus{padding-top:6px}.loadView{margin:10px 0}#closeUp{max-height:150px}}
+#rigPrediction button>*{pointer-events:none}#rigPrediction button{touch-action:manipulation}#rigPrompt{min-height:1.5em}#rigStatus:empty{display:none}
+
 </style></head><body><a class="skip" href="#before">수업 전 미션으로 이동</a><header class="courseHeader"><div class="wrap bar"><a class="brand" href="#before"><svg viewBox="0 0 46 26" aria-hidden="true"><path d="M2 23 12 4l11 19L34 4l10 19M2 23h42M12 4h22" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>트러스교 실험실</a><span>중2 기술·가정　/　건설기술</span><small id="storeMsg" role="status"></small></div>
 <div class="wrap"><nav class="chapters" aria-label="수업 순서"><a href="#before">수업 전 게임</a><a href="#lesson1">1　구조 관찰</a><a href="#lab">2　가상 설계</a><a href="#lesson3">3　목재 접합</a><a href="#lesson4">4　다리 조립</a><a href="#lesson5">5　하중 시험</a><a href="#lesson6">6　발표</a><a href="#plan">전체 순서</a></nav></div></header>
 <div class="wrap bodygrid"><main>
@@ -535,13 +568,31 @@ main .clock p{margin:4px 0}main .clock summary{font-weight:500}
 <div class="tryBox"><h3>친구와 확인해요</h3><div class="workchecks"><label><input type="checkbox" id="check0" data-note>빗금 방향이 같아요</label><label><input type="checkbox" id="check1" data-note>폭 8 cm를 맞췄어요</label><label><input type="checkbox" id="check2" data-note>네 귀퉁이가 바닥에 닿아요</label></div></div><p class="safety">뜨거운 접착면에 손대지 마세요. 선생님이 정한 시간만큼 굳힌 뒤 시험해요.</p>
 <label class="formlab">제작 기록<textarea id="build" data-note placeholder="실제로 쓴 막대 수, 선택한 이음 방법, 도면과 다르게 만든 곳을 적으세요."></textarea></label></section>
 <section id="lesson5"><span class="tag">5차시 · 45분</span><h2>두 가상 시험을 비교하고 실물에서 관찰하기</h2><details class="clock"><summary>시간 배분 보기</summary><p>가상 전단·압축 시험 10분 · 실물 안전 확인과 예측 7분 · 단계별 실물 시험 20분 · 결과 정리 8분</p></details>
-<div id="loadLab" class="woodlab panel"><span class="tag">가상 실습 · 하중 시험</span><h3>같은 접합, 다른 시험</h3><p>예측을 고른 뒤 하중을 올려요. 주황색 원이 첫 변화예요.</p>
-<label class="formlab">시험할 모형<select id="rigPair"></select></label><div class="toolbar" role="group" aria-label="시험 방법"><button id="rigShear" aria-pressed="true">① 전단 시험</button><button id="rigComp" aria-pressed="false">② 압축 시험</button></div><p id="rigHow"></p>
-<div class="woodboard"><svg id="rigArt" viewBox="0 0 620 245" role="img" aria-label="시험 지지대, 하중 방향과 시편 변형"></svg></div>
-<div class="legend"><span>점선 · 처음 모양</span><span>실선 · 변형을 확대해 표시</span><span>주황 원 · 첫 변화가 보인 곳</span></div>
-<label class="formlab" id="rigQuestion">어디가 먼저 변할까요?<select id="rigPrediction"><option value="">예측 선택</option><option value="joint">접합부가 벌어지거나 밀린다</option><option value="buckle">눌린 막대가 옆으로 휜다</option></select></label>
-<div id="rigLocked" hidden><b id="rigGuess"></b><button id="rigRetry">같은 조건으로 다시 예측</button></div>
-<div class="toolbar"><button id="rigAdd" class="primary">하중 1단계 추가</button><button id="rigPlay">첫 변화까지 재생</button><a class="btn" href="#joinLab">접합 작업대로 ↑</a></div><p id="rigStatus" class="saved" role="status"></p>
+<div id="loadLab" class="woodlab panel">
+<div class="loadHeader"><div class="toolbar" role="group" aria-label="시험 방법"><button id="rigShear" aria-pressed="true">① 전단 시험</button><button id="rigComp" aria-pressed="false">② 압축 시험</button></div><label>모형 <select id="rigPair"></select></label></div>
+<div class="loadView">
+<div class="loadRig"><h3 id="rigHow"></h3>
+<div class="woodboard"><svg id="rigArt" viewBox="0 0 620 245" role="img" aria-label="힘이 작용하는 위치와 다리의 변화"></svg></div>
+<p id="rigStageText"></p>
+</div>
+<div id="rigQuestion">
+<div class="loadTop"><b>무엇이 먼저 변할까요?</b><button id="watchPair">▶ 움직임 보기</button></div>
+<p id="rigPrompt">두 그림을 보고 하나를 눌러 보세요.</p>
+<div id="rigPrediction" role="group" aria-label="두 가지 변화 중 하나 예상하기">
+<button data-guess="joint"><svg id="exampleJoint" aria-hidden="true" viewBox="0 0 224 152"></svg><strong>붙인 곳이 떨어져요</strong><small>① 선택</small></button>
+<button data-guess="buckle"><svg id="exampleBuckle" aria-hidden="true" viewBox="0 0 224 152"></svg><strong>막대가 휘어요</strong><small>② 선택</small></button>
+</div>
+</div>
+<div id="rigLocked" hidden>
+<div class="loadTop"><b id="rigGuess"></b><button id="rigRetry">다시 예상하기</button></div>
+<div id="rigFocus"><svg id="closeUp" viewBox="0 0 224 152" aria-hidden="true"></svg><div><b id="zoomTitle"></b><p id="zoomNote"></p><button id="rigReplay" hidden>↻ 천천히 다시 보기</button></div></div>
+</div>
+</div>
+<div class="loadTools"><button id="rigPlay" class="primary">▶ 시험 시작</button><button id="rigAdd">한 단계씩</button><p id="rigStatus" role="status"></p></div>
+<a href="#joinLab" class="small">다른 모형 만들기 →</a>
+
+
+
 <div class="missionCheck" id="repeatBox" hidden><h4>다음 도전 · 접착 범위 하나만 바꿔 보세요</h4><p>이번에 끝낸 옆면, 이음 방법, 막대 위치를 그대로 가져가요. 접착 범위만 바꾸고 다시 굳힌 뒤 두 시험을 해 보세요.</p><button id="repeatBond">접착 범위 바꿔 보기 →</button></div><h4>우리 팀 가상 시험 기록</h4><p id="rigInsight" class="answer" aria-live="polite"></p><div class="scroll"><table class="woodtable"><thead><tr><th>시편 쌍 · 도면</th><th>접합 조건</th><th>전단 시험</th><th>압축 시험</th></tr></thead><tbody id="rigRows"></tbody></table></div>
 <label class="formlab">두 시험을 비교한 관찰<textarea data-note id="virtualObservation" placeholder="같은 접합인데 전단에서는 …단계에 …가, 압축에서는 …단계에 …가 먼저 변했다."></textarea></label>
 <details><summary>가상 하중 ‘1단계’는 어떤 뜻인가요?</summary><p>각 단계에서 옆면에 주는 전체 힘을 같은 양씩 늘립니다. 전단 시험은 절반을 고정하고 돌출부에 힘을 주므로 휨도 함께 생깁니다. 압축 시험은 아래 절점들을 받친 상태에서 다섯 윗절점에 힘을 고르게 나눕니다. 막대의 축력은 2차시와 같은 평면 트러스 계산법으로 구합니다.</p><p>계산한 축력을 수업용 접합·목재 한계와 비교해 먼저 한계에 닿는 곳을 표시합니다. 이 모형에서는 넓게 맞닿고 고르게 접착한 자리가 더 큰 힘을 전달하며, 홈을 낸 막대와 긴 압축재는 더 쉽게 휜다고 가정합니다. 여러 부위가 동시에 한계에 닿으면 한 곳을 예로 보여 줍니다. 하중 단계와 화면에서 확대된 변형은 실제 목재의 파괴 질량이나 변형량으로 환산할 수 없습니다.</p></details></div>
@@ -778,7 +829,7 @@ function initialize(){
 }
 const jointNames={lap:'겹침',butt:'맞댐',notch:'홈맞춤'};
 const jointDescriptions={lap:'두 막대의 넓은 면을 포갭니다. 포개지는 접착 자리를 확인하세요.',butt:'위 막대의 끝면을 아래 막대의 옆면에 댑니다. 접착할 수 있는 끝면이 좁아요.',notch:'아래 막대의 홈에 위 막대 끝을 맞춥니다. 맞물리는 면과 홈 옆에 남은 나무 두께를 보세요.'};
-const eventNames={joint:'접합부 미끄러짐·벌어짐',buckle:'압축재 휨',wood:'인장재 파단'};
+const eventNames={joint:'붙인 곳이 벌어짐',buckle:'막대가 휨',wood:'막대가 끊어짐'};
 const sampleBays=['up','down','up','down'];
 const benchKey=storageKey+'/wood-fixtures-v1';
 const freshDraft=()=>({type:'lap',shift:4,coverage:.5,stage:0});
@@ -875,8 +926,106 @@ function jointPicture(d){
  art+=label(17,202,'연두색 · 접착 자리',14)+label(255,202,'진한 초록 · 도포한 부분',14);
  $('jointArt').innerHTML=art;
 }
-function rigPicture(a,mode,level){
- const m=a.model,failed=level>=a.stop,ratio=Math.min(level/a.first.at,1);
+// The small drawings explain the two outcomes. The full bridge uses the tested member.
+const plainEvent={joint:'붙인 곳이 떨어져요',buckle:'막대가 휘어요',wood:'막대가 끊어져요'};
+const reducedLoad=matchMedia('(prefers-reduced-motion: reduce)');
+let pairMovie=0,loadMovie=0;
+const smoothLoad=x=>{const u=Math.max(0,Math.min(x,1));return u*u*(3-2*u);};
+function sampleMotion(el,kind,v){
+ const split=kind==='joint',wood=kind==='wood';
+ const top=split?40:40+v*12,mid=112+v*17;
+ const bar=(x,y,w,h)=>rect(x,y,w,h,'#e4b067','#82562e',6)+seg(x+7,y+5,x+w-8,y+5,'#ffe0a4',2);
+ let art=rect(12,127,200,8,'#769588')+bar(67,111,90,16);
+ art+=seg(112,36,112,113,'#598d7a',3,'5 5');
+ if(split){
+  const shift=55*v;
+  art+=bar(72+shift,24,80,16)+rect(102+shift,38,20,5,'#39836c');
+  art+=seg(60+shift,14,137+shift,14,'#b74221',4)+seg(126+shift,7,137+shift,14,'#b74221',4)+seg(126+shift,21,137+shift,14,'#b74221',4);
+ }else{
+  art+=bar(67,top-16,90,16)+arrow(112,3+v*10,top-19);
+ }
+ const path=wood?'M112 '+top+'V'+(76-v*9)+' M112 '+(76+v*9)+'V111':'M112 '+top+' Q'+(112+v*(split?0:34))+' '+((top+111)/2)+' 112 111';
+ const paint=(w,c)=>'<path d="'+path+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>';
+ art+=paint(23,'#80502b')+paint(19,'#edb86d')+paint(3,'#ffda9b');
+ if(!split)for(const y of [top,111])art+='<circle cx="112" cy="'+y+'" r="10" fill="#f3c57d" stroke="#875029" stroke-width="2"/><circle cx="112" cy="'+y+'" r="4" fill="#426956"/>';
+ if(v>.02){
+  const cx=split?125:mid,cy=split?40:(top+111)/2;
+  art+='<circle cx="'+cx+'" cy="'+cy+'" r="28" stroke="#d5501f" stroke-width="4" fill="#ffb236" fill-opacity=".12" opacity="'+Math.min(1,3*v)+'"/>';
+ }
+ el.innerHTML=art;
+}
+function compareMotion(manual=false){
+ cancelAnimationFrame(pairMovie);
+ const start=performance.now();
+ const tick=now=>{
+  const t=(now-start)/1000,u=smoothLoad((t-.65)/1.8);
+  sampleMotion($('exampleJoint'),'joint',u);
+  sampleMotion($('exampleBuckle'),'buckle',u);
+  $('rigPrompt').textContent=t<.65?'처음엔 둘 다 붙어 있어요.':t<2.45?'붙인 곳과 막대 가운데를 비교해요.':'내 생각과 맞는 그림을 눌러요.';
+  if(t<2.5)pairMovie=requestAnimationFrame(tick);
+ };
+ tick(start+(reducedLoad.matches&&!manual?3000:0));
+}
+function drawTrial(a,mode,level,progress=1){
+ const finished=level>=a.stop,kind=a.first.kind;
+ rigPicture(a,mode,level,progress);
+ if(!level)return;
+ const v=finished?smoothLoad((progress-.38)/.53):0;
+ sampleMotion($('closeUp'),finished?kind:'buckle',v);
+ $('zoomTitle').textContent=!finished?'아직 버티고 있어요':progress<.38?'어디가 변할까요?':progress<.83?'변화가 시작돼요':plainEvent[kind];
+ $('zoomNote').textContent=!finished?'처음 모양과 비교해요.':progress<.38?'주황색 원을 찾아요.':progress<.83?'막대 끝과 가운데를 봐요.':kind==='joint'?'붙어 있던 두 나무 사이에 틈이 생겼어요.':kind==='buckle'?'양 끝은 붙어 있고 가운데만 옆으로 휘었어요.':'당겨진 나무가 중간에서 끊어졌어요.';
+ $('rigStageText').textContent=finished?(progress<.38?'힘을 조금씩 더해요.':a.stop+'단계 · '+a.first.member.name+'에서 처음 변했어요.'):'하중 '+level+'단계 · 점선은 처음 모양이에요.';
+}
+function playTrial(manual=false){
+ const pair=viewedPair();if(!pair)return;
+ const mode=bench.mode,level=pair[mode].level,a=benchAnalysis(pair,mode);
+ cancelAnimationFrame(loadMovie);
+ if(!level||reducedLoad.matches&&!manual)return;
+ const start=performance.now(),duration=level>=a.stop?(manual?5000:3300):450;
+ const tick=now=>{
+  const f=Math.min(1,(now-start)/duration);
+  drawTrial(a,mode,level,f);
+  if(f<1)loadMovie=requestAnimationFrame(tick);
+ };
+ tick(start);
+}
+function explainRig(a,mode,level,trial){
+ cancelAnimationFrame(loadMovie);
+ const locked=level>0,finished=level>=a.stop;
+ $('rigQuestion').hidden=locked;$('rigLocked').hidden=!locked;
+ $('rigGuess').textContent='내 예상 · '+(plainEvent[trial?.guess]||'');
+ $('rigRetry').disabled=playback!==null;
+ $('rigReplay').hidden=!finished;
+ for(const b of document.querySelectorAll('[data-guess]')){
+  const yes=b.dataset.guess===trial?.guess;
+  b.setAttribute('aria-pressed',String(yes));
+  b.querySelector('small').textContent=yes?'✓ 내 예상':b.dataset.guess==='joint'?'① 선택':'② 선택';
+ }
+ $('rigStageText').textContent=mode==='shear'?'오른쪽 양동이에 추를 넣으면 어떻게 될까요?':'위에서 더 세게 누르면 어떻게 될까요?';
+ $("rigStageText").hidden=!locked; if(locked)cancelAnimationFrame(pairMovie);
+ drawTrial(a,mode,level);
+}
+function startExplainer(){
+ $('watchPair').onclick=()=>compareMotion(true);
+ $('rigReplay').onclick=()=>playTrial(true);
+ sampleMotion($('exampleJoint'),'joint',1);sampleMotion($('exampleBuckle'),'buckle',1);
+ const watch=new IntersectionObserver(entries=>{
+  for(const e of entries){
+   if(e.isIntersecting)compareMotion();else cancelAnimationFrame(pairMovie);
+  }
+ },{threshold:.25});
+ watch.observe($('rigPrediction'));
+}
+
+
+
+
+
+function rigPicture(a,mode,level,progress=1){
+ const m=a.model,failed=level>=a.stop;
+ const damage=failed?smoothLoad((progress-.38)/.53):0;
+ const load=failed?level*smoothLoad(progress/.48):Math.max(0,level-1+progress);
+ const ratio=Math.min(load/a.first.at,1);
  const max=Math.max(...m.displacements.map(Math.abs),1e-8);
  const x0=i=>86+m.points[i][0]*1.78,y0=i=>141-m.points[i][1]*1.18;
  const X=i=>x0(i)+ratio*13*m.displacements[2*i]/max,Y=i=>y0(i)-ratio*13*m.displacements[2*i+1]/max;
@@ -885,30 +1034,35 @@ function rigPicture(a,mode,level){
  if(mode==='shear'){
   s+=rect(65,145,235,17,'#8ca393')+rect(77,161,12,45,'#a4b8a6')+rect(269,161,12,45,'#a4b8a6');
   s+=rect(70,57,230,8,'#859d8d')+label(75, 40,'왼쪽 절반 고정',15);
-  const bx=X(8);s+=seg(bx,nY,bx,176,'#86643d',2)+arrow(bx+13,151,173);
-  s+='<path d="M'+(bx-21)+' 177h42l-6 29h-30z" fill="#cd944f" stroke="#8c6536"/>';
-  if(level)s+=rect(bx-14,196-Math.min(level,7),28,Math.min(level,7)+3,'#806d55');
-  s+=label(325,230,'돌출 구간 중간에 양동이 하중',14);
+  const bx=X(8),y=161+nY-y0(8);
+  s+=seg(bx,nY,bx,y,'#86643d',3)+arrow(bx+32,y-50,y-7);
+  s+='<path d="M'+(bx-22)+' '+y+'h44l-6 31h-32z" fill="#efbf78" stroke="#8c6536" stroke-width="2"/>';
+  if(load>0)s+=rect(bx-14,y+28-ratio*24,28,ratio*24,'#725044');
+  s+=label(411,231,'추를 넣어요',17,'#77421e','middle');
  }else{
   s+=rect(64,145,471,15,'#819889')+rect(83,159,28,32,'#a0b4a5')+rect(484,159,28,32,'#a0b4a5');
   s+=rect(69,nY-13,462,10,'#82988a');
-  for(let i=5;i<10;i++)s+=arrow(X(i),25,Y(i)-16);
-  s+=label(153,211,'아래 판은 받치고 위 판은 고르게 누름',15);
+  for(let i=5;i<10;i++)s+=arrow(X(i),9,Y(i)-16);
+  s+=label(300,213,'위에서 고르게 눌러요',18,'#4b614e','middle');
  }
  for(const b of m.members)s+=seg(x0(b.a),y0(b.a),x0(b.b),y0(b.b),'#7f887f',1.5,'5 3');
  const fm=a.first.member;
  for(const b of m.members){
   const first=failed&&b===fm, x=X(b.a),y=Y(b.a),xx=X(b.b),yy=Y(b.b);
-  const color=first?'#aa452b':'#896439';
-  if(first&&a.first.kind==='buckle')s+='<path d="M'+x+' '+y+' Q'+((x+xx)/2+15)+' '+((y+yy)/2+7)+' '+xx+' '+yy+'" fill="none" stroke="'+color+'" stroke-width="6"/>';
+  const color=first&&progress>.27?'#b64019':'#896439';
+  const len=Math.hypot(xx-x,yy-y)||1,dx=-(yy-y)/len,dy=(xx-x)/len;
+  if(first&&a.first.kind==='buckle')s+='<path d="M'+x+' '+y+' Q'+((x+xx)/2+dx*damage*28)+' '+((y+yy)/2+dy*damage*28)+' '+xx+' '+yy+'" fill="none" stroke="'+color+'" stroke-width="6"/>';
   else if(first&&a.first.kind==='wood'){
-   s+=seg(x,y,x+(xx-x)*.46,y+(yy-y)*.46,color,6)+seg(x+(xx-x)*.54,y+(yy-y)*.54,xx,yy,color,6);
-  }else s+=seg(x,y,first&&a.first.kind==='joint'?xx+(x-xx)*.09:xx,first&&a.first.kind==='joint'?yy+(y-yy)*.09:yy,color,6);
+   s+=seg(x,y,x+(xx-x)*(.5-.08*damage),y+(yy-y)*(.5-.08*damage),color,6)+seg(x+(xx-x)*(.5+.08*damage),y+(yy-y)*(.5+.08*damage),xx,yy,color,6);
+  }else s+=seg(x,y,first&&a.first.kind==='joint'?xx+(x-xx)*.24*damage:xx,first&&a.first.kind==='joint'?yy+(y-yy)*.24*damage:yy,color,6);
  }
  for(let i=0;i<10;i++)s+='<circle cx="'+X(i)+'" cy="'+Y(i)+'" r="3.8" stroke="#805c36" fill="#fff5df"/>';
- if(failed){
-  let sx=a.first.kind==='joint'?X(fm.b):(X(fm.a)+X(fm.b))/2,sy=a.first.kind==='joint'?Y(fm.b):(Y(fm.a)+Y(fm.b))/2;
-  s+='<circle cx="'+sx+'" cy="'+sy+'" r="13" fill="none" stroke="#b74727" stroke-width="3"/>';
+ if(failed&&progress>.24){
+  const ax=X(fm.a),ay=Y(fm.a),bx=X(fm.b),by=Y(fm.b),len=Math.hypot(bx-ax,by-ay)||1;
+  const turn=a.first.kind==='buckle'?14*damage:0;
+  const f=a.first.kind==='joint'?.92:.5;
+  const sx=ax+(bx-ax)*f-turn*(by-ay)/len,sy=ay+(by-ay)*f+turn*(bx-ax)/len;
+  s+='<circle cx="'+sx+'" cy="'+sy+'" r="23" fill="#ffb139" fill-opacity=".15" stroke="#d34e1c" stroke-width="4"/>';
  }
  $('rigArt').innerHTML=s;
 }
@@ -942,32 +1096,25 @@ function renderRig(){
  const a=benchAnalysis(used,mode),trial=pair?.[mode],level=trial?.level||0,done=level>=a.stop;
  $('rigShear').setAttribute('aria-pressed',String(mode==='shear'));
  $('rigComp').setAttribute('aria-pressed',String(mode==='comp'));
- $('rigHow').textContent=mode==='shear'?'왼쪽을 고정하고 오른쪽에 추를 걸어요.':'아래를 받치고 위에서 고르게 눌러요.';
- const oldGuess=$('rigPrediction').querySelector('option[value=wood]');
- if(oldGuess)oldGuess.remove();
- if(trial?.guess==='wood')$('rigPrediction').add(new Option('당겨진 막대가 끊어진다 · 이전 기록','wood'));
- $('rigPrediction').value=trial?.guess||'';
- $('rigQuestion').hidden=level>0;
- $('rigPrediction').disabled=level>0;
- $('rigLocked').hidden=!level;
- $('rigGuess').textContent=level?'내 예측 · '+eventNames[trial.guess]:'';
- $('rigRetry').disabled=playback!==null;
+ $('rigHow').textContent=mode==='shear'?'왼쪽을 잡고 오른쪽에 추를 걸어요.':'두 판 사이에 놓고 눌러요.';
+ explainRig(a,mode,level,trial);
  $('rigAdd').disabled=!pair||!trial.guess||done||playback!==null;
  $('rigPlay').disabled=!pair||!trial.guess||done;
- $('rigPlay').textContent=playback===null?'첫 변화까지 재생':'재생 잠시 멈춤';
- $('rigStatus').textContent=!pair?(retryBase?'이전 기록은 남아요. 새 예측을 고르세요.':'연습용 모형으로 바로 시작할 수 있어요. 예측을 골라요.'):
- '모형 '+(bench.view+1)+'번 · '+level+'단계　'+(done?a.first.member.name+'에서 '+eventNames[a.first.kind]+'. '+(trial.guess===a.first.kind?'예측과 같아요.':'예측과 달라요.'):
- !trial.guess?'예측을 골라요.':level===0?'하중을 올려 보세요.':playback!==null?'변화를 살펴보세요.':'계속 하중을 올려 보세요.');
- $('rigRows').innerHTML=historyRows();rigPicture(a,mode,level);comparePairs();
+ $('rigPlay').textContent=playback!==null?'Ⅱ 잠깐 멈추기':done?'시험 끝':level?'▶ 계속하기':'▶ 시험 시작';
+ $('rigStatus').textContent=done?(trial.guess===a.first.kind?'예상대로 변했어요.':'내 예상과 실제 움직임을 비교해요.'):
+ !trial?.guess?(retryBase?'이전 기록을 남겼어요. 그림을 다시 골라요.':''):
+ !level?'준비됐어요. 시험 시작을 눌러요.':playback!==null?'힘을 더하고 있어요.':'계속하려면 버튼을 눌러요.';
+ $('rigRows').innerHTML=historyRows();comparePairs();
 }
 function advanceBench(){
  const pair=viewedPair();if(!pair)return;
  const mode=bench.mode,test=pair[mode],a=benchAnalysis(pair,mode);
  if(!test.guess||test.level>=a.stop)return;
  test.level++;if(test.level>=a.stop)stopPlayback();
- storeBench();renderRig();
+ storeBench();renderRig();playTrial();
 }
 function initializeBench(){
+ startExplainer();
  for(const [id,key] of [['jointType','type'],['jointShift','shift'],['glueCoverage','coverage']]){
   $(id).addEventListener('input',()=>{bench.draft[key]=key==='type'?$(id).value:Number($(id).value);storeBench();renderJoint();if(!currentPair())renderRig();});
  }
@@ -990,10 +1137,11 @@ function initializeBench(){
  $('rigPair').onchange=()=>{stopPlayback();retryBase=null;bench.view=Number($('rigPair').value);storeBench();renderRig();};
  $('rigRetry').onclick=()=>{
   stopPlayback();retryBase=viewedPair();bench.view=-1;
-  renderRig();$('rigPrediction').focus();
+  renderRig();document.querySelector('[data-guess]').focus();
  };
- $('rigPrediction').onchange=()=>{
-  const guess=$('rigPrediction').value;
+ for(const button of document.querySelectorAll('[data-guess]'))button.onclick=()=>{
+  const guess=button.dataset.guess;
+  cancelAnimationFrame(pairMovie);sampleMotion($('exampleJoint'),'joint',1);sampleMotion($('exampleBuckle'),'buckle',1);$('rigPrompt').textContent='다른 그림을 누르면 바꿀 수 있어요.';
   let pair=viewedPair();
   if(!pair&&guess){
    pair=freshTests(previewPair());bench.pairs.push(pair);
@@ -1005,7 +1153,7 @@ function initializeBench(){
  $('rigAdd').onclick=advanceBench;
  $('rigPlay').onclick=()=>{
   if(playback!==null){stopPlayback();renderRig();return;}
-  $('rigArt').scrollIntoView({block:'center',behavior:'instant'});playback=setInterval(advanceBench,650);advanceBench();
+  playback=setInterval(advanceBench,800);advanceBench();$('rigArt').closest('.loadView').scrollIntoView({block:'nearest',behavior:'instant'});
  };
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&playback!==null){stopPlayback();renderRig();}});
  $('choose').addEventListener('click',()=>{renderJoint();renderRig();});
